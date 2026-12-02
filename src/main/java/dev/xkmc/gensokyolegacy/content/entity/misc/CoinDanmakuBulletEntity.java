@@ -1,6 +1,8 @@
 package dev.xkmc.gensokyolegacy.content.entity.misc;
 
 import dev.xkmc.danmakuapi.content.entity.ItemBulletEntity;
+import dev.xkmc.gensokyolegacy.content.entity.characters.maiden.ReimuEntity;
+import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
 import dev.xkmc.gensokyolegacy.content.item.currency.CoinItem;
 import dev.xkmc.l2serial.serialization.SerialClass;
 import dev.xkmc.l2serial.serialization.SerialClass.SerialField;
@@ -48,6 +50,12 @@ public class CoinDanmakuBulletEntity extends ItemBulletEntity {
 
 	@Override
 	public void onHitEntity(EntityHitResult pResult) {
+		if (pResult.getEntity() instanceof YoukaiEntity e && !this.level().isClientSide) {
+			this.discard();
+			if (!(e instanceof ReimuEntity))
+				dropCoin();
+			return;
+		}
 		dropCoin();
 		super.onHitEntity(pResult);
 	}
@@ -65,6 +73,8 @@ public class CoinDanmakuBulletEntity extends ItemBulletEntity {
 		if (stack.isEmpty()) return;
 		ItemEntity item = new ItemEntity(level(), getX(), getY(), getZ(), stack.copy());
 		item.setDefaultPickUpDelay();
+		var owner = getOwner();
+		if (owner != null) item.setThrower(owner.getUUID());
 		level().addFreshEntity(item);
 	}
 

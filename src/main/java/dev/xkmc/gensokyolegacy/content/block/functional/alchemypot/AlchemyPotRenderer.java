@@ -15,7 +15,7 @@ import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 /**
  * Draws the tank contents: the fluid box (stage colour over fluid tint) and the items still floating on it.
  *
- * @see "doc/design/alchemy_pot.md"
+ * @see "doc/design/item/alchemy_pot.md"
  */
 public class AlchemyPotRenderer implements BlockEntityRenderer<AlchemyPotBlockEntity> {
 

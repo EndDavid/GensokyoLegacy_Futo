@@ -33,5 +33,31 @@ public class LivingEvent extends Event {
 		}
 
 	}
+	/** Fired when a mob evaluates whether it can see a living entity; multiply the visibility modifier. */
+	public static class LivingVisibilityEvent extends LivingEvent {
+
+		private final LivingEntity lookingEntity;
+		private double visibilityModifier;
+
+		public LivingVisibilityEvent(LivingEntity entity, LivingEntity lookingEntity, double visibilityModifier) {
+			super(entity);
+			this.lookingEntity = lookingEntity;
+			this.visibilityModifier = visibilityModifier;
+		}
+
+		/** The entity doing the looking (the mob whose sight is being tested). */
+		public LivingEntity getLookingEntity() {
+			return lookingEntity;
+		}
+
+		public double getVisibilityModifier() {
+			return visibilityModifier;
+		}
+
+		public void modifyVisibility(double modifier) {
+			visibilityModifier *= modifier;
+		}
+
+	}
 
 }

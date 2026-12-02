@@ -3,6 +3,8 @@ package dev.xkmc.gensokyolegacy.init.data.structure.helper;
 import com.mojang.datafixers.util.Pair;
 import dev.xkmc.gensokyolegacy.content.worldgen.structure.FlatCheckStructure;
 import dev.xkmc.gensokyolegacy.content.worldgen.structure.GLSinglePiece;
+import dev.xkmc.gensokyolegacy.content.worldgen.structure.SecondaryStructure;
+import dev.xkmc.gensokyolegacy.content.worldgen.structure.terrain.TerrainPredicate;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -30,15 +33,93 @@ public record StructFlatJigsawBuilding(
 		int maxDepth,
 		List<Part> parts,
 		Map<MobCategory, StructureSpawnOverride> spawns,
-		int heightTolerance,
+		TerrainPredicate terrain,
 		int maxDistanceFromCenter,
-		int safetyRadius
+		int safetyRadius,
+		Role role
 ) implements StructBuilding {
+
+	public StructFlatJigsawBuilding(int maxDepth, List<Part> parts, Map<MobCategory, StructureSpawnOverride> spawns,
+									TerrainPredicate terrain, int maxDistanceFromCenter, int safetyRadius) {
+		this(maxDepth, parts, spawns, terrain, maxDistanceFromCenter, safetyRadius, Role.PRIMARY);
+	}
+
+	public static Builder builder(int maxDepth) {
+		return new Builder(maxDepth);
+	}
 
 	public record Part(
 			String id, boolean rigid,
 			List<StructureProcessor> processors
 	) {
+
+	}
+
+	/**
+	 * Appends parts in call order, so the first added part stays the root and the declaration order is preserved.
+	 */
+	public static class Builder {
+
+		private final int maxDepth;
+		private final List<Part> parts = new ArrayList<>();
+		private Map<MobCategory, StructureSpawnOverride> spawns = Map.of();
+		private TerrainPredicate terrain;
+		private int maxDistanceFromCenter;
+		private int safetyRadius;
+		private Role role = Role.PRIMARY;
+
+		private Builder(int maxDepth) {
+			this.maxDepth = maxDepth;
+		}
+
+		public Builder part(String id, boolean rigid) {
+			return part(id, rigid, List.of());
+		}
+
+		public Builder part(String id, boolean rigid, List<StructureProcessor> processors) {
+			parts.add(new Part(id, rigid, processors));
+			return this;
+		}
+
+		public Builder rigid(String... ids) {
+			for (var id : ids) part(id, true);
+			return this;
+		}
+
+		public Builder flexible(String... ids) {
+			for (var id : ids) part(id, false);
+			return this;
+		}
+
+		public Builder spawns(Map<MobCategory, StructureSpawnOverride> spawns) {
+			this.spawns = spawns;
+			return this;
+		}
+
+		public Builder terrain(TerrainPredicate terrain) {
+			this.terrain = terrain;
+			return this;
+		}
+
+		public Builder maxDistanceFromCenter(int maxDistanceFromCenter) {
+			this.maxDistanceFromCenter = maxDistanceFromCenter;
+			return this;
+		}
+
+		public Builder safetyRadius(int safetyRadius) {
+			this.safetyRadius = safetyRadius;
+			return this;
+		}
+
+		public Builder role(Role role) {
+			this.role = role;
+			return this;
+		}
+
+		public StructFlatJigsawBuilding build() {
+			return new StructFlatJigsawBuilding(maxDepth, List.copyOf(parts), spawns, terrain,
+					maxDistanceFromCenter, safetyRadius, role);
+		}
 
 	}
 
@@ -70,10 +151,20 @@ public record StructFlatJigsawBuilding(
 	public void registerStructure(BootstapContext<Structure> ctx, ResourceLocation id, HolderSet.Named<Biome> biome, SetContext set) {
 		var pool = ctx.lookup(Registries.TEMPLATE_POOL)
 				.getOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, id.withSuffix("/" + parts().get(0).id())));
+		var settings = new Structure.StructureSettings(biome, spawns(),
+				GenerationStep.Decoration.UNDERGROUND_DECORATION,
+				terrain().needsBeardifier() ? TerrainAdjustment.NONE : TerrainAdjustment.BEARD_THIN);
+		var ref = StructBuilding.setRef(set);
+		if (role == Role.SECONDARY) {
+			ctx.register(ResourceKey.create(Registries.STRUCTURE, id), new SecondaryStructure(
+					settings, pool, maxDepth(), false, maxDistanceFromCenter(), terrain(),
+					ref, set.setIndex(), set.setCount()
+			));
+			return;
+		}
 		ctx.register(ResourceKey.create(Registries.STRUCTURE, id), new FlatCheckStructure(
-				new Structure.StructureSettings(biome, spawns(), GenerationStep.Decoration.UNDERGROUND_DECORATION, TerrainAdjustment.BEARD_THIN),
-				pool, maxDepth(), false, maxDistanceFromCenter(), heightTolerance(),
-				StructBuilding.setRef(set), safetyRadius(), set.setIndex(), set.setCount()
+				settings, pool, maxDepth(), false, maxDistanceFromCenter(), terrain(),
+				ref, safetyRadius(), set.setIndex(), set.setCount()
 		));
 	}
 

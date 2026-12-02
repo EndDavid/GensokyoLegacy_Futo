@@ -8,9 +8,12 @@ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyTicker;
 import dev.xkmc.gensokyolegacy.content.attachment.party.food.FoodResultCache;
 import dev.xkmc.gensokyolegacy.content.attachment.party.network.PartyGiftToClient;
 import dev.xkmc.gensokyolegacy.content.cooldown.CooldownClock;
+import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerManager;
+import dev.xkmc.gensokyolegacy.content.item.treasure.network.TreasureTowerToClient;
 import dev.xkmc.gensokyolegacy.content.rpg.core.ServerCharacterDialogManager;
 import dev.xkmc.gensokyolegacy.content.rpg.network.QuestLootToClient;
 import dev.xkmc.gensokyolegacy.content.rpg.reward.LootReader;
+import dev.xkmc.gensokyolegacy.content.worldgen.structure.RegionMemo;
 import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
 import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
 import net.minecraft.server.level.ServerLevel;
@@ -18,12 +21,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.ChunkWatchEvent;
 import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+
+import java.util.ArrayList;
 
 @EventBusSubscriber(modid = GensokyoLegacy.MODID)
 public class GLMetaEventHandlers {
@@ -31,16 +38,34 @@ public class GLMetaEventHandlers {
 	@SubscribeEvent
 	public static void reload(OnDatapackSyncEvent event) {
 		var sp = event.getPlayer();
+		var server = sp != null ? sp.server : net.minecraftforge.server.ServerHolder.get();
 		if (sp == null) {
 			ServerCharacterDialogManager.clearCache();
 			FoodResultCache.invalidate();
-		} else {
-			var server = sp.getServer();
-			if (server != null) {
-				GensokyoLegacy.HANDLER.toClientPlayer(new PartyGiftToClient(PartyGiftReader.all(server)), sp);
-				GensokyoLegacy.HANDLER.toClientPlayer(new QuestLootToClient(LootReader.questRewards(server)), sp);
-			}
+			RegionMemo.clearAll();
 		}
+		if (server == null) return;
+		if (sp != null) {
+			GensokyoLegacy.HANDLER.toClientPlayer(new PartyGiftToClient(PartyGiftReader.all(server)), sp);
+			GensokyoLegacy.HANDLER.toClientPlayer(new QuestLootToClient(LootReader.questRewards(server)), sp);
+		}
+		// the tower's recipes derive from tags and worldgen, so every client gets the fresh copy
+		var recipes = new ArrayList<>(TreasureTowerManager.get(server).recipes());
+		var tower = new TreasureTowerToClient(recipes);
+		if (sp != null) GensokyoLegacy.HANDLER.toClientPlayer(tower, sp);
+		else for (ServerPlayer player : event.getPlayers())
+			GensokyoLegacy.HANDLER.toClientPlayer(tower, player);
+	}
+
+	@SubscribeEvent
+	public static void onServerStopped(ServerStoppedEvent event) {
+		RegionMemo.clearAll();
+	}
+
+	@SubscribeEvent
+	public static void onTagsUpdated(TagsUpdatedEvent event) {
+		if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
+			TreasureTowerManager.clear();
 	}
 
 	@SubscribeEvent
@@ -75,6 +100,7 @@ public class GLMetaEventHandlers {
 		if (!(chunk.getLevel() instanceof ServerLevel sl)) return;
 		// A party lives on its chunk and outlives the server, but the ticker entry does not: only PartySend fills
 		// ACTIVE, so a restored party has state with nothing to advance it. Re-register on chunk load, post-NBT read.
+		// This event fires off the main thread, so use the chunk from the event: getChunkNow would return null.
 		var party = PartyAttachment.of(chunk);
 		if (party.active()) PartyTicker.register(sl, chunk.getPos());
 		String key = Long.toHexString(chunk.getPos().toLong());

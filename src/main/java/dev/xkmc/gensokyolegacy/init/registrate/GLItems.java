@@ -27,7 +27,15 @@ import dev.xkmc.gensokyolegacy.content.item.dagger.DaggerGloveModel;
 import dev.xkmc.gensokyolegacy.content.item.debug.DebugGlasses;
 import dev.xkmc.gensokyolegacy.content.item.debug.DebugWand;
 import dev.xkmc.gensokyolegacy.content.item.debug.DoorDebugItem;
+import dev.xkmc.gensokyolegacy.content.item.debug.InteriorWandData;
+import dev.xkmc.gensokyolegacy.content.item.debug.InteriorWandItem;
+import dev.xkmc.gensokyolegacy.content.item.debug.InteriorWandMode;
+import dev.xkmc.gensokyolegacy.content.item.debug.StructureMirrorData;
+import dev.xkmc.gensokyolegacy.content.item.debug.StructureMirrorStick;
 import dev.xkmc.gensokyolegacy.content.item.debug.StructureWand;
+import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollItem;
+import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollMode;
+import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollModel;
 import dev.xkmc.gensokyolegacy.content.item.doll.*;
 import dev.xkmc.gensokyolegacy.content.item.ghost.BoneFluteItem;
 import dev.xkmc.gensokyolegacy.content.item.ghost.ButterflyDanmakuItem;
@@ -44,10 +52,12 @@ import dev.xkmc.gensokyolegacy.content.item.hexbrew.StarDanmakuItem;
 import dev.xkmc.gensokyolegacy.content.item.ingredient.FairyDustItem;
 import dev.xkmc.gensokyolegacy.content.item.ingredient.FairyIceItem;
 import dev.xkmc.gensokyolegacy.content.item.ingredient.FrozenFrogItem;
+import dev.xkmc.gensokyolegacy.content.item.ingredient.MysticalThreadItem;
 import dev.xkmc.gensokyolegacy.content.item.nue.NueTridentItem;
 import dev.xkmc.gensokyolegacy.content.item.nue.UfoItem;
 import dev.xkmc.gensokyolegacy.content.item.talisman.core.GLTalismans;
 import dev.xkmc.gensokyolegacy.content.item.tool.*;
+import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTower;
 import dev.xkmc.gensokyolegacy.content.item.umbrella.BorderUmbrellaItem;
 import dev.xkmc.gensokyolegacy.content.item.umbrella.data.BorderUmbrellaMode;
 import dev.xkmc.gensokyolegacy.content.item.umbrella.data.BorderUmbrellaSlots;
@@ -75,6 +85,8 @@ import net.minecraft.world.entity.animal.FrogVariant;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import io.github.fabricators_of_create.porting_lib.models.generators.ModelFile;
+import net.minecraftforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
+import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 
 import java.util.Locale;
 import java.util.UUID;
@@ -87,6 +99,7 @@ public class GLItems {
 	public static final ItemEntry<FairyDustItem> FAIRY_DUST;
 	public static final ItemEntry<FrozenFrogItem> FROZEN_FROG_COLD, FROZEN_FROG_WARM, FROZEN_FROG_TEMPERATE;
 	public static final ItemEntry<Item> MYSTICAL_STRAW;
+	public static final ItemEntry<MysticalThreadItem> MYSTICAL_THREAD;
 
 	public static final ItemEntry<CoinItem> COIN;
 	public static final ItemEntry<CoinStackItem> COIN_STACK;
@@ -111,17 +124,22 @@ public class GLItems {
 	public static final ItemEntry<Hakkero> MINI_HAKKERO;
 	public static final ItemEntry<CentiPickaxe> CENTIPICKAXE;
 	public static final ItemEntry<Dowser> DOWSER;
-	public static final ItemEntry<Item> DOWSER_LEFT, DOWSER_RIGHT;
 	public static final ItemEntry<MermaidPearl> MERMAID_PEARL;
 	public static final ItemEntry<CatBell> CAT_BELL;
+	public static final ItemEntry<NitoriWrenchItem> NITORI_WRENCH;
+	public static final ItemEntry<TreasureTower> TREASURE_TOWER;
 	public static final ItemEntry<IronDaggerItem> IRON_DAGGER;
 	public static final ItemEntry<DaggerGloveItem> DAGGER_GLOVE;
 
 	public static final ItemEntry<AnchorItem> MINAMITSU_ANCHOR;
+	public static final ItemEntry<DevilScrollItem> DEVILS_SCROLL;
 	public static final ItemEntry<DanmakuItem> ANCHOR_WET;
 	public static final ItemEntry<DropletDanmakuItem> DROPLET;
 	public static final ItemEntry<NueTridentItem> NUE_TRIDENT;
-	public static final ItemEntry<UfoItem> UFO;
+	public static final ItemEntry<UfoItem> BLUE_UFO, RED_UFO, GREEN_UFO;
+	public static final ItemEntry<GiftBoxItem> GIFT_BOX;
+
+	public static final ResourceLocation GIFT_BOX_LOOT = GensokyoLegacy.loc("gift_box");
 
 	public static final ItemEntry<DrinkGiftItem> TENGU_SAKE, GHOST_SAKE, LUCKY_TEA, ZUN_BEER, GOLDEN_LOTUS_TEA;
 	public static final ItemEntry<GourdItem> IBUKI_GOURD;
@@ -133,6 +151,8 @@ public class GLItems {
 	public static final ItemEntry<DebugGlasses> DEBUG_GLASSES;
 	public static final ItemEntry<DebugWand> DEBUG_WAND;
 	public static final ItemEntry<StructureWand> STRUCTURE_WAND;
+	public static final ItemEntry<StructureMirrorStick> STRUCTURE_MIRROR_STICK;
+	public static final ItemEntry<InteriorWandItem> INTERIOR_WAND;
 	public static final ItemEntry<DoorDebugItem> DOOR_DEBUG_WAND;
 	public static final ItemEntry<PartyWand> PARTY_WAND;
 
@@ -160,6 +180,7 @@ public class GLItems {
 	public static final ItemEntry<StarDanmakuItem> STAR;
 	public static final ItemEntry<ButterflyDanmakuItem> PINK_BUTTERFLY, BLUE_BUTTERFLY;
 	public static final ItemEntry<StarWandItem> STAR_WAND;
+	public static final ItemEntry<WaterPistolItem> WATER_PISTOL;
 	public static final ItemEntry<StrangeGlassesItem> STRANGE_GLASSES;
 
 	/**
@@ -201,9 +222,20 @@ public class GLItems {
 			DC.enumVal("yuyuko_fan_mode", EnumCodec.of(YuyukoFanMode.class, YuyukoFanMode.values()));
 	public static final DCVal<AnchorMode> ANCHOR_MODE =
 			DC.enumVal("anchor_mode", EnumCodec.of(AnchorMode.class, AnchorMode.values()));
+	public static final DCVal<DevilScrollMode> DEVILS_SCROLL_MODE =
+			DC.enumVal("devils_scroll_mode", EnumCodec.of(DevilScrollMode.class, DevilScrollMode.values()));
 	public static final DCVal<UUID> ANCHOR_LINK = DC.uuid("anchor_link");
+	public static final DCVal<DowserHalf> DOWSER_HALF =
+			DC.enumVal("dowser_half", EnumCodec.of(DowserHalf.class, DowserHalf.values()));
 	public static final DCVal<DCStack> UFO_CONTENT = DC.stack("ufo_content");
+	public static final DCVal<ResourceLocation> UFO_LOOT = DC.loc("ufo_loot");
+	public static final DCVal<FluidStack> WATER_PISTOL_TANK =
+			DC.reg("water_pistol_tank", FluidStack.CODEC, false);
 	public static final DCVal<PartyWandData> PARTY_WAND_DATA = DC.reg("party_wand", PartyWandData.CODEC, false);
+	public static final DCVal<StructureMirrorData> STRUCTURE_MIRROR = DC.reg("structure_mirror", StructureMirrorData.CODEC, false);
+	public static final DCVal<InteriorWandData> INTERIOR_WAND_DATA = DC.reg("interior_wand", InteriorWandData.CODEC, false);
+	public static final DCVal<InteriorWandMode> INTERIOR_WAND_MODE =
+			DC.enumVal("interior_wand_mode", EnumCodec.of(InteriorWandMode.class, InteriorWandMode.values()));
 
 
 	static {
@@ -326,6 +358,10 @@ public class GLItems {
 			MYSTICAL_STRAW = reg.item("mystical_straw", Item::new)
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/ingredient/" + ctx.getName())))
 					.register();
+			MYSTICAL_THREAD = reg.item("mystical_thread", MysticalThreadItem::new)
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/ingredient/" + ctx.getName())))
+					.lang("Mystical Thread")
+					.register();
 			FAIRY_DUST = reg.item("fairy_dust", FairyDustItem::new)
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/ingredient/" + ctx.getName())))
 					.lang("Fairy Dust").register();
@@ -370,7 +406,7 @@ public class GLItems {
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Tengu Sake").register();
 
 			// amplifiers are 0-based, so strength III is 2 and resistance I is 0
@@ -380,7 +416,7 @@ public class GLItems {
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Ghost Sake").register();
 
 			// Suika's gourd: the ghost sake poured into something with no bottom. Same drink and effects, and
@@ -417,7 +453,7 @@ public class GLItems {
 
 					
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Obscure Magic Book").register();
 
 			// Reimu's own lucky tea: the only DRINK gift, so a character who spurns spirits can still
@@ -425,7 +461,7 @@ public class GLItems {
 			// looting on an item, so this reads as luck at digging rather than as speed.
 			LUCKY_TEA = reg.item("lucky_tea", p -> new DrinkGiftItem(p.food(sake(
 							new MobEffectInstance(GLEffects.LOOTING.get(), 3600, 0),
-							new MobEffectInstance(GLEffects.SPIRITUAL.get(), 3600, 0)))))
+							new MobEffectInstance(GLEffects.HAKUREI_BLESS.get(), 3600, 0)))))
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.lang("Hakurei's Lucky Tea").register();
@@ -443,7 +479,7 @@ public class GLItems {
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Zun Beer").register();
 
 			// The two food gifts are actual meals, so they carry nutrition and the player can eat them
@@ -454,7 +490,7 @@ public class GLItems {
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Magic Candy").register();
 
 			KAPPA_BENTO = reg.item("kappa_bento", p -> new Item(p
@@ -478,8 +514,13 @@ public class GLItems {
 					.model((ctx, pvd) -> pvd.handheld(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
 
 					.tag(GLTagGen.MORICHIKA_OFFERS)
-
+					.tag(GLTagGen.MORICHIKA_GIFTS)
 					.lang("Fancy Fan").register();
+
+			// the box rolls its loot table on opening; a zero seed means a fresh roll each time
+			GIFT_BOX = reg.item("gift_box", p -> new GiftBoxItem(p.stacksTo(16).rarity(Rarity.UNCOMMON)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/gift/" + ctx.getName())))
+					.lang("Gift Box").register();
 		}
 
 		// tools
@@ -505,22 +546,21 @@ public class GLItems {
 					.lang("Centipeck").register();
 
 			DOWSER = reg.item("dowser", Dowser::new)
-					.model((ctx, pvd) -> pvd.handheld(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.model((ctx, pvd) -> {
+						var base = pvd.handheld(ctx, pvd.modLoc("item/tool/" + ctx.getName()));
+						// both halves are the same item: the component picks the model, emitted ascending for the bake
+						for (var half : DowserHalf.values()) {
+							String name = half.name().toLowerCase(Locale.ROOT);
+							base.override()
+									.predicate(GensokyoLegacy.loc("dowser_half"), half.ordinal() + 1)
+									.model(pvd.withExistingParent("item/" + ctx.getName() + "_" + name, "item/handheld")
+											.texture("layer0", pvd.modLoc("item/tool/" + ctx.getName() + "_" + name)))
+									.end();
+						}
+					})
 					.tag(GLTagGen.MORICHIKA_OFFERS)
 
 					.lang("Nazrin's Dowser").register();
-
-			DOWSER_LEFT = reg.item("dowser_left", Item::new)
-					.model((ctx, pvd) -> pvd.handheld(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
-					.removeTab(TAB.key())
-					.tag(GLTagGen.WEBSITE_HIDDEN)
-					.lang("Nazrin's Dowser (Left Half)").register();
-
-			DOWSER_RIGHT = reg.item("dowser_right", Item::new)
-					.model((ctx, pvd) -> pvd.handheld(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
-					.removeTab(TAB.key())
-					.tag(GLTagGen.WEBSITE_HIDDEN)
-					.lang("Nazrin's Dowser (Right Half)").register();
 
 			MERMAID_PEARL = reg.item("mermaid_pearl", MermaidPearl::new)
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
@@ -533,6 +573,18 @@ public class GLItems {
 					.tag(GLTagGen.MORICHIKA_OFFERS)
 
 					.lang("Cat Bell").register();
+
+			NITORI_WRENCH = reg.item("nitori_wrench", NitoriWrenchItem::new)
+					.model((ctx, pvd) -> pvd.handheld(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.lang("Nitori's Wrench").tab(TAB.key())
+					.register();
+
+			TREASURE_TOWER = reg.item("treasure_tower", TreasureTower::new)
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.lang("Treasure Tower")
+					.tab(TAB.key())
+					.tag(L2ISTagGen.SELECTABLE, GLTagGen.SPIRITUAL_TOOLS)
+					.register();
 
 			BORDER_UMBRELLA = reg.item("border_umbrella", BorderUmbrellaItem::new)
 					.model((ctx, pvd) -> {
@@ -709,6 +761,11 @@ public class GLItems {
 					.lang("Star Wand").tab(TAB.key())
 					.register();
 
+			WATER_PISTOL = reg.item("water_pistol", p -> new WaterPistolItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.lang("Water Pistol").tab(TAB.key())
+					.register();
+
 			// 3D model hand-written in models/custom, so only wire up the parent here. SeparateTransformsModelBuilder
 			// with gui_light: front is the modelled dagger (every display but the gui), the gui the flat 16x16 icon.
 			// The melee bonus is one below the danmaku damage so that base 1 + bonus equals the thrown hit.
@@ -744,6 +801,12 @@ public class GLItems {
 					.tag(ItemTags.PICKAXES)
 					.lang("Minamitsu's Anchor").tab(TAB.key())
 					.tag(L2ISTagGen.SELECTABLE, GLTagGen.SPIRITUAL_TOOLS)
+					.register();
+
+			DEVILS_SCROLL = reg.item("devils_scroll", DevilScrollItem::new)
+					.model(DevilScrollModel::model)
+					.tag(ItemTags.SWORDS, L2ISTagGen.SELECTABLE)
+					.lang("Devil's Scroll").tab(TAB.key())
 					.register();
 
 			// the water twin: never held, only drawn by an unbound storm anchor, which must switch models
@@ -790,9 +853,21 @@ public class GLItems {
 					.lang("Nue's Trident").tab(TAB.key())
 					.register();
 
-			UFO = reg.item("ufo", p -> new UfoItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)))
+			// the three colours are cosmetic: one wrapper class, one set of components, one tooltip
+			BLUE_UFO = reg.item("blue_ufo", p -> new UfoItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)))
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
-					.lang("UFO").tab(TAB.key())
+					.lang("Blue UFO").tab(TAB.key())
+					.tag(GLTagGen.UFO)
+					.register();
+			RED_UFO = reg.item("red_ufo", p -> new UfoItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.lang("Red UFO").tab(TAB.key())
+					.tag(GLTagGen.UFO)
+					.register();
+			GREEN_UFO = reg.item("green_ufo", p -> new UfoItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/tool/" + ctx.getName())))
+					.lang("Green UFO").tab(TAB.key())
+					.tag(GLTagGen.UFO)
 					.register();
 
 			STRANGE_GLASSES_HEAD = reg.item("strange_glasses_head", p -> new Item(p))
@@ -857,6 +932,17 @@ public class GLItems {
 			STRUCTURE_WAND = reg.item("structure_wand", p -> new StructureWand(p.stacksTo(1)))
 					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/debug/" + ctx.getName())))
 					.tag(GLTagGen.DEBUG_ITEMS)
+					.defaultLang().register();
+
+			STRUCTURE_MIRROR_STICK = reg.item("structure_mirror_stick", p -> new StructureMirrorStick(p.stacksTo(1)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/debug/debug_wand")))
+					.tag(GLTagGen.DEBUG_ITEMS)
+					.defaultLang().register();
+
+			INTERIOR_WAND = reg.item("interior_wand", p -> new InteriorWandItem(p.stacksTo(1)))
+					.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/debug/debug_wand")))
+					.tag(GLTagGen.DEBUG_ITEMS)
+					.tag(L2ISTagGen.SELECTABLE)
 					.defaultLang().register();
 
 			DOOR_DEBUG_WAND = reg.item("door_debug_wand", p -> new DoorDebugItem(p.stacksTo(1)))

@@ -16,6 +16,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class RegistrateItemModelProvider extends ItemModelProvider implements RegistrateProvider {
 
     private final AbstractRegistrate<?> parent;
+    /** Anonymous nested models (Forge Registrate's {@code nested()}); datagen is disabled in this port,
+     *  so a unique placeholder name is enough to keep model-generation code compiling. */
+    private int nestedCount;
 
     public RegistrateItemModelProvider(AbstractRegistrate<?> parent, PackOutput packOutput, ExistingFileHelper existingFileHelper) {
         super(packOutput, parent.getModid(), existingFileHelper);
@@ -43,6 +46,10 @@ public class RegistrateItemModelProvider extends ItemModelProvider implements Re
 
     public String name(NonNullSupplier<? extends ItemLike> item) {
         return ForgeRegistries.ITEMS.getKey(item.get().asItem()).getPath();
+    }
+
+    public ItemModelBuilder nested() {
+        return getBuilder("nested_" + (nestedCount++));
     }
 
     public ResourceLocation itemTexture(NonNullSupplier<? extends ItemLike> item) {

@@ -1,0 +1,29 @@
+package net.minecraftforge.event.furnace;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.eventbus.api.Event;
+
+/** Fired when a furnace asks how long an item burns; a positive burn time overrides vanilla. */
+public class FurnaceFuelBurnTimeEvent extends Event {
+
+	private final ItemStack itemStack;
+	private int burnTime;
+
+	public FurnaceFuelBurnTimeEvent(ItemStack itemStack, int burnTime) {
+		this.itemStack = itemStack;
+		this.burnTime = burnTime;
+	}
+
+	public ItemStack getItemStack() {
+		return itemStack;
+	}
+
+	public int getBurnTime() {
+		return burnTime;
+	}
+
+	public void setBurnTime(int burnTime) {
+		this.burnTime = burnTime;
+	}
+
+}

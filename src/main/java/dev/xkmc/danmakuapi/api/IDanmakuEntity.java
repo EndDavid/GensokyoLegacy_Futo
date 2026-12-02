@@ -11,6 +11,7 @@ import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import io.github.fabricators_of_create.porting_lib.entity.PartEntity;
 import org.jetbrains.annotations.Nullable;
@@ -36,6 +37,11 @@ public interface IDanmakuEntity extends GrazingEntity {
 
 	default SimplifiedProjectile self() {
 		return (SimplifiedProjectile) this;
+	}
+
+	/** Forward direction in radians; added by danmaku API 3.0.6.2 and used by the ported movers. */
+	default Vec3 rot() {
+		return self().rot();
 	}
 
 	/**

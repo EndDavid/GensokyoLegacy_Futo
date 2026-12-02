@@ -1,6 +1,7 @@
 package net.minecraftforge.common.capabilities;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.util.LazyOptional;
 
 import java.util.Objects;
 
@@ -36,4 +37,9 @@ public final class Capability<T> {
 		return Objects.hashCode(name);
 	}
 
+	/** Forge's helper: return the handler when this capability matches, otherwise empty. */
+	@SuppressWarnings("unchecked")
+	public <X> LazyOptional<X> orEmpty(Capability<X> capability, LazyOptional<X> handler) {
+		return (Object) this == capability ? handler : LazyOptional.empty();
+	}
 }

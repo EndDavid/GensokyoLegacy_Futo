@@ -99,7 +99,7 @@ public class TouhouHatItem extends Item implements Equipable, dev.emi.trinkets.a
 	 * names a hidden holder item whose item model is the head geometry file — the same file, with
 	 * the same {@code display.head} transform (see {@code strange_glasses_head} for the glasses).
 	 *
-	 * @see "doc/design/hats.md"
+	 * @see "doc/design/item/hats.md"
 	 */
 	public boolean isModeledHat() {
 		return false;

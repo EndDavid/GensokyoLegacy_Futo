@@ -114,3 +114,11 @@ accessible field net/minecraft/client/renderer/entity/LivingEntityRenderer layer
 # Forge patched KeyMapping so every mapping sharing a key receives the state change.
 accessible method net/minecraft/client/KeyMapping setDown (Z)V
 accessible field net/minecraft/client/KeyMapping ALL Ljava/util/Map;
+
+# 1.0.8.3 sync: Forge access transformer exposed these; Fabric needs the access widener.
+accessible field net/minecraft/world/entity/item/ItemEntity age I
+accessible field net/minecraft/world/entity/item/ItemEntity lifespan I
+accessible field net/minecraft/world/level/levelgen/structure/pools/SinglePoolElement template Lcom/mojang/datafixers/util/Either;
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/TagMatchTest tag Lnet/minecraft/tags/TagKey;
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/BlockMatchTest block Lnet/minecraft/world/level/block/Block;
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/BlockStateMatchTest blockState Lnet/minecraft/world/level/block/state/BlockState;
