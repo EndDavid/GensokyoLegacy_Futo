@@ -59,3 +59,29 @@
 5076e14 sync: adopt upstream 1.0.8.3 LenientRegistryFileCodec for Dialog.HOLDER
 926b4d7 baseline: 1.0.7.2 port verified + 1.0.8.3 sync preparation  (tag: port-1.0.7.2-verified)
 ```
+
+## 5. 第二轮进展（事件接线与内容实测）
+
+### 已完成
+
+- **新事件全部接线**：`LivingFallEvent`/`LivingKnockBackEvent`/`LivingVisibilityEvent`/`FurnaceFuelBurnTimeEvent`/`TagsUpdatedEvent`/`ServerStoppedEvent`/`ViewportEvent.ComputeCameraAngles` + `ItemExpireEvent`（ItemEntityMixin）。
+- **新事件处理器注册**：`SubscriberRegistry` 是硬编码列表，第一轮漏掉了 `TreasureBasketEventHandlers`/`DevilScrollEventHandlers`/`MissingTowerEventHandlers`/`StructureScan`/`StrayDollLinkRenderer`；本轮补齐后事件订阅从 22 增至 **26**，宝藏篮收集、恶魔卷轴、缺失宝塔、结构扫描才真正开始工作。
+- **Treasure Basket 实测通过**：内容 harness 放置篮子、生成 age=5990 的物品；expire 事件触发，物品进入篮子槽位：`expired=1 slots=[0=1xmystical_thread]`。
+- **新事件触发验证**：`fall`、`knockback`、`visibility` 计数器在 harness 中均有增长。
+- **REI 补齐**：新增 `Quest Rewards`、`Treasure Tower` 两个分类（共 8 个 mod 分类，REI 总 31 个 category，190 displays）。
+- **新内容 smoke harness（`-Pglcontent=true`）**：一次 spawn 4 个新角色 + 2 个塔实体、发放 11 个新物品、放置 donation box / treasure basket，并打开 `TreasureBasketScreen`；无客户端异常。
+- **回归**：rpg（FirstDialogScreen + 强制任务选项）、menu（Hakkero/Talisman/Doll/Trade 四屏）、reach（base 0/6/3）全部通过。
+- **专服 + 真实客户端 join**：`players=1`，无 datapack 解码错误。
+- **构建**：`./gradlew build --offline` 通过，产出 `gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（版本已从 0.7.2-futo 升至 1.0.8.3-futo）。
+- **Nitori Wrench**：补了 `onItemUseFirst` 的 Fabric UseBlockCallback 桥（Forge-only 钩子）。
+
+### 仍待完成（下一轮）
+
+| # | 项 | 说明 |
+|---|---|---|
+| 1 | 结构放置/世界生成实测 | `/place structure gensokyolegacy:myouren_temple` 在 dev 存档中 `Failed to place structure`（biome/terrain 条件不满足；连旧结构 cirno_nest 同样失败，属位置条件，需新世界/正确群系验证）。结构 JSON 注册/解析、structure_set、模板已确认加载。 |
+| 2 | `PieceBeardifierModifier` 真正接入 `Beardifier` | 目前只补了接口，vanilla 不会按 piece 的 TerrainAdjustment 做 beardifier，视觉上可能与上游有差异。 |
+| 3 | `WaterPistol#initCapabilities` / Forge item capability | 自身装水/射击可用；对其它 mod 的流体 capability 尚未接 Fabric 桥。 |
+| 4 | 新内容逐项玩法验证 | donation box 投币、treasure tower 施法、devil scroll 三模式、nitori trade、4 角色对话/交易/任务、REI 两个新页视觉。 |
+| 5 | 专服新 packet/tags 同步 | join 通过；`TreasureTowerToClient`、`TagsUpdatedEvent` 的塔刷新还需断言数据。 |
+| 6 | 构建产物安装到实例 | 目前只构建，未覆盖实例 jar。 |

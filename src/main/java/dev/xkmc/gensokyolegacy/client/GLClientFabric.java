@@ -1563,6 +1563,10 @@ public class GLClientFabric implements ClientModInitializer {
 				reimu.moveTo(sp.getX() + dir.getStepX() * 2.0, sp.getY(), sp.getZ() + dir.getStepZ() * 2.0,
 						sp.getYRot(), 0);
 				sp.serverLevel().addFreshEntity(reimu);
+				// earlier dev harnesses may have left items in the save's inventory; a non-empty
+				// hand makes TalkModule decline the interaction
+				sp.getInventory().clearContent();
+				sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
 				var res = reimu.interact(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
 				log.info("rpgtest: spawned Reimu at {} result={}", reimu.blockPosition(), res);
 			});
@@ -1837,10 +1841,19 @@ public class GLClientFabric implements ClientModInitializer {
 						oldItem.blockPosition(), oldItem.getAge());
 				var place = System.getProperty("gl.place");
 				if (place != null) {
+					var placePos = base;
+					var biomeKey = net.minecraft.resources.ResourceKey.create(
+							net.minecraft.core.registries.Registries.BIOME,
+							new net.minecraft.resources.ResourceLocation("gensokyolegacy", "myouren_temple_barrens"));
+					var biome = level.findClosestBiome3d(h -> h.is(biomeKey), base, 4096, 32, 64);
+					if (biome != null) {
+						placePos = biome.getFirst();
+						log.info("contenttest: nearest myouren barrens={} biome={}", placePos, biome.getSecond());
+					}
 					int surface = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
-							base.getX(), base.getZ());
+							placePos.getX(), placePos.getZ());
 					var out = srv.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),
-							"place structure gensokyolegacy:" + place + " " + base.getX() + " " + (surface + 1) + " " + base.getZ());
+							"place structure gensokyolegacy:" + place + " " + placePos.getX() + " " + (surface + 1) + " " + placePos.getZ());
 					log.info("contenttest: placed structure {} result={}", place, out);
 				}
 				log.info("contenttest: eventtest fall={} knockback={} visibility={} itemAge={}",

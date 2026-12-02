@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -28,6 +29,13 @@ public final class InteractBridge {
 
 	public static void register() {
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			// Forge's IForgeItem#onItemUseFirst hook; Fabric has no counterpart, so the one item
+			// that needs it is called here before any block interaction.
+			var stack = player.getItemInHand(hand);
+			if (stack.getItem() instanceof dev.xkmc.gensokyolegacy.content.item.tool.NitoriWrenchItem wrench) {
+				var first = wrench.onItemUseFirst(stack, new UseOnContext(player, hand, hit));
+				if (first != InteractionResult.PASS) return first;
+			}
 			var event = new PlayerInteractEvent.RightClickBlock(player, hand, hit.getBlockPos(),
 					hit.getDirection(), hit.getLocation());
 			rightBlock++;
