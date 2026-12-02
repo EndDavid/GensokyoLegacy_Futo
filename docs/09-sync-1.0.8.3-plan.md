@@ -6,6 +6,7 @@
 > Git：已有基线 commit `a80599d init`（但工作树上有本轮未提交的修复，开工前先提交干净并打 tag）
 > 原始数据与 diffs：`port/sync-1.0.8.3/`（`README.md` 说明如何复现）
 > **上游源码已取得**：`_src183/`（GitHub `Signifier-Dollhouse/GensokyoLegacy`，backport 分支，commit `6ca3207 1.0.8.3 release`，mod_version=1.0.8.3+1.20.1）。代理已打通，GitHub 仓库与 wiki 均可访问（wiki 是 `gh-page` 分支上的 JSON 内容浏览器）。
+> **执行进展**：[10-sync-1.0.8.3-progress.md](10-sync-1.0.8.3-progress.md)（开工首轮已完成 bulk merge + 资源导入 + 专服/客户端启动）。
 > 精确源码 diff：`port/sync-1.0.8.3/upstream-source-diff/1.0.7.2-to-1.0.8.3-java.patch`（基线 commit `289b466 1.0.7.2 release`）。
 
 ---

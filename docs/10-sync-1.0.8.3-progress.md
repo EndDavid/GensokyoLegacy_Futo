@@ -1,0 +1,61 @@
+# 10：1.0.8.3 同步执行进展
+
+> 日期：2026-12-02（开工首轮）
+> 基线：`port-1.0.7.2-verified`（commit `926b4d7`）
+> 当前 HEAD：见 `git log --oneline`；本文件随每轮更新。
+> 计划与背景：[09-sync-1.0.8.3-plan.md](09-sync-1.0.8.3-plan.md)、[O 同类错误审计](audit/O-similar-error-audit.md)。
+
+## 1. 已完成
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 上游源码 | `_src183/`：GitHub `Signifier-Dollhouse/GensokyoLegacy` **backport** 分支，commit `6ca3207 1.0.8.3 release`，`mod_version=1.0.8.3+1.20.1` | `git log -1` |
+| 精确源码 diff | `port/sync-1.0.8.3/upstream-source-diff/1.0.7.2-to-1.0.8.3-java.patch`（384 文件，+15703/−2097） | — |
+| 三方合并清单 | `port/sync-1.0.8.3/merge/`：Java auto 214 / manual 39 / new 126；资源 auto 223 / new 460 / delete 74 / manual 3（lang） | `merge-status.json`、`resources-status.json` |
+| Java 合并 | 全部 auto/new 已导入；manual 39 用 `git merge-file` 三方合并（34 干净 + 5 手工解决冲突）；新增/修正 shim + access widener | commit `672ec16` |
+| 上游 codec 对齐 | 采用上游 `LenientRegistryFileCodec` 替换我们的 `LazyDialogHolder`/`RpgRegistryAccess`/`RpgClientRegistryAccess`；`Dialog.HOLDER` 恢复上游写法 | commit `5076e14` |
+| 资源合并 | 683 个资源导入（auto 223 + new 460）、删除 74 个上游删除项；lang 以新 jar 为底合并 port 私有 key；myouren_temple/small_graveyard 结构模板与 worldgen 已就位 | commit `3bb7db0` |
+| 客户端补丁 | 新 item properties：Devil Scroll 模式、Dowser half、Locust Plaque alternate；角色层 `DevilScrollLayer` | commit `3bb7db0` |
+| 编译 | `./gradlew compileJava --offline` **0 error** | 本地 |
+| 专服启动 | `./gradlew runServer --offline`：注册 stage 完成，世界生成完成，`Done (1.915s)!`；无 `Cannot load class`/datapack 解码错误 | `run/evidence/sync-1.0.8.3/server-start.log` |
+| 客户端启动 | `./gradlew runClient --offline -Pquickplay=GlassesTest`：资源重载、REI、34 个实体渲染器、5 个模型层、4 个 tooltip 注册完成，进入世界并正常存档退出（认证 401 为 dev 环境既有问题） | `run/evidence/sync-1.0.8.3/client-start.log` |
+
+### 本轮新增的系统性适配
+
+- 新增/补齐 Forge API shim：`Tags`、`PieceBeardifierModifier`、`TagsUpdatedEvent`、`ServerStoppedEvent`、`ItemExpireEvent`、`LivingFallEvent`、`LivingKnockBackEvent`、`LivingVisibilityEvent`、`FurnaceFuelBurnTimeEvent`、`ViewportEvent.ComputeCameraAngles`、`ForgeHooksClient`。
+- Access widener 补齐：`ItemEntity.age/lifespan`、`SinglePoolElement.template`、`TagMatchTest.tag`、`BlockMatchTest.block`、`BlockStateMatchTest.blockState`（Forge AT 暴露、Fabric 需 AW；1.20.1 vanilla `ItemEntity` 实际没有 `lifespan` 字段，见 §2）。
+- 新增类大量为 1.21 API 的 backport 代码（`ResourceLocation.withDefaultNamespace/fromNamespaceAndPath`、`MobEffectInstance` 构造等），已替换为 1.20.1 等价写法；`IDanmakuEntity.rot()` 补齐（对齐 danmaku API 3.0.6.2）。
+- 新 JEI 分类未直接导入（port 无 JEI 依赖）；后续按 REI 实现。
+
+## 2. 已知未接线/待办（下一轮 P2–P4）
+
+| # | 问题 | 影响 | 处理 |
+|---|---|---|---|
+| 1 | 新事件尚未 post：`LivingFallEvent`、`LivingKnockBackEvent`、`LivingVisibilityEvent`、`FurnaceFuelBurnTimeEvent`、`TagsUpdatedEvent`、`ServerStoppedEvent`、`ViewportEvent.ComputeCameraAngles` | Devil Scroll 落地/击退、Hakurei Bless 减伤可见性、纸装饰燃料、tower tags 刷新、结构扫描停止、镜头锁定等新功能部分不生效 | 加 mixin/bridge post（复用 `CommonEventBridges`/`ClientEventBridges`） |
+| 2 | `ItemExpireEvent` 未真正触发；`ItemEntity.lifespan` 是 Forge patch 字段，1.20.1 vanilla 无此字段 | Treasure Basket 的"物品到期收集"不生效 | 在 `ItemEntityMixin` 实现 lifespan 字段 + expire 事件（或直接实现 basket 逻辑） |
+| 3 | `PieceBeardifierModifier` 仅补接口，vanilla `Beardifier` 不会调用 | 结构地形贴合略有差异 | 用 mixin/子类覆盖接入 `Beardifier` |
+| 4 | `data/gensokyolegacy/forge/biome_modifier/stray_doll.json` 已复制，但 port 无 Forge biome modifier 系统 | magical_forest 不生成 stray doll | 在 `GLBiomeSpawns` 手动加 spawn |
+| 5 | `NitoriWrenchItem#onItemUseFirst`、`WaterPistolItem#initCapabilities` 是 Forge 专属钩子，Fabric 不会调用 | 扳手修铁砧/水枪装水部分不生效 | 用 Fabric 交互/能力桥接或 mixin |
+| 6 | 新 JEI 分类（QuestReward/TreasureTower）未移植到 REI | REI 少 2 个分类 | 按 `compat/rei` 现有模式实现 |
+| 7 | 新客户端 outline/overlay（InteriorWand/StructureMirror）已有渲染调用，但 `ComputeCameraAngles` 等事件未触发 | 调试工具轮廓/镜头锁定不完整 | P4 事件接线 |
+| 8 | FCAP 配置旧文件缺新键（启动警告 donationEffectDuration 等被补默认） | 不影响运行；配置文件需更新 | 更新 `config/gensokyolegacy-common.toml` 或删除让 FCAP 重建 |
+| 9 | 新内容/交易/对话/结构尚未逐个实测 | 未知运行期问题 | P2/P3/P4 按 harness 验证 |
+| 10 | `_src183` sparse checkout 仍缺 `libs/`、`gradle/`、`temp/`（33 路径，代理 TLS 偶发失败） | 上游完整参考未齐；不影响现源码合并 | 重试 sparse add；失败则记录 |
+
+## 3. 下一轮建议顺序
+
+1. 事件接线：Fall/Knockback/Visibility/ComputeCameraAngles/TagsUpdated/ServerStopped/Fuel，`ItemEntity` expire/lifespan。
+2. `GLBiomeSpawns` stray doll；`PieceBeardifierModifier` 接入。
+3. REI 两个新分类。
+4. 新内容 harness 实测：4 角色 spawn、donation box、treasure basket/tower、devil scroll、water pistol、nitori wrench；菜单/箱子/结构定位。
+5. 跑现有回归（reach/glasses/menus/dialog/join/model3d）。
+6. 更新 `docs/07`，收尾 jar/实例安装。
+
+## 4. 重要提交
+
+```
+3bb7db0 sync(1.0.8.3): import upstream resources/lang + client item properties and devil layer
+672ec16 sync(1.0.8.3): bulk-import upstream java + merge conflicts + shims (compiles)
+5076e14 sync: adopt upstream 1.0.8.3 LenientRegistryFileCodec for Dialog.HOLDER
+926b4d7 baseline: 1.0.7.2 port verified + 1.0.8.3 sync preparation  (tag: port-1.0.7.2-verified)
+```
