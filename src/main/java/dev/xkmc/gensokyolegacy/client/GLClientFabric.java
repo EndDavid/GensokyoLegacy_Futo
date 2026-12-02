@@ -1855,6 +1855,17 @@ public class GLClientFabric implements ClientModInitializer {
 					spawned++;
 				}
 				log.info("contenttest: spawned {} new entities", spawned);
+				int talked = 0;
+				sp.getInventory().clearContent();
+				sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+				for (var living : level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+						new net.minecraft.world.phys.AABB(base).inflate(8))) {
+					if (!(living instanceof dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity)) continue;
+					var r = living.interact(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+					if (r != net.minecraft.world.InteractionResult.PASS) talked++;
+					log.info("contenttest: interact {} -> {}", living.getType().getDescription().getString(), r);
+				}
+				log.info("contenttest: talked={}", talked);
 				int given = 0;
 				for (var item : java.util.List.of(
 						dev.xkmc.gensokyolegacy.init.registrate.GLItems.DEVILS_SCROLL,
@@ -1887,7 +1898,8 @@ public class GLClientFabric implements ClientModInitializer {
 				var state = level.getBlockState(basket);
 				state.use(level, sp, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
 						net.minecraft.world.phys.Vec3.atCenterOf(basket), net.minecraft.core.Direction.UP, basket, false));
-				log.info("contenttest: placed donation box={} basket={}", box, basket);
+				log.info("contenttest: placed donation box={} basket={} donationBE={}", box, basket,
+						level.getBlockEntity(box));
 				// exercise the 1.0.8.3 event bridges
 				sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
 				sp.causeFallDamage(5.0F, 1.0F, sp.damageSources().fall());

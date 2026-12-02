@@ -98,3 +98,18 @@
 1. `PieceBeardifierModifier` 尚未真正接入 vanilla `Beardifier`：结构地形贴合按结构级 `terrain_adaptation` 处理，可能与上游 per-piece 有差异。
 2. Water Pistol 的 Forge item capability（对其它 mod）尚未接 Fabric 能力桥；自身 `useOn` 装水、射击正常。
 3. 4 个新角色的完整对话/任务/交易、donation box 投币、treasure tower 施法、devil scroll 三模式尚未逐项玩法实测（实体生成/渲染、事件与背包物品已验证）。
+
+## 7. 第四轮进展（Beardifier / 角色交互 / 交付）
+
+- `BeardifierMixin` 已用 **HEAD 注入重写工厂** 实现 Forge `PieceBeardifierModifier` 语义（不再用 lambda redirect，避免 `method_42694` 之类合成方法名导致注入失败）；专服/客户端世界加载无崩溃。
+- 新角色实测：内容 harness 对 4 个新角色（Byakuren/Nazrin/Nitori/Nue）逐个 `interact`，全部返回 `SUCCESS`，`talked=4`；说明对话/角色模块注册正常。
+- 结构生成证据：gensokyo 维度 `locate=(-448,0,-336)`，传送后截图确认命莲寺；`/place` 任意坐标失败属于 MultiSpread 候选点设计。
+- 构建并安装：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（11.6MB，sha1 `b3efbbf6…`）已复制到实例 `D:\MCHMCL\.minecraftersions.20.1-Fabric-GLF\mods\`；旧 0.7.2 jar 保留为 `.pre-1.0.8.3` 备份。
+- 回归：rpg/menu/reach 通过；专服 join 通过。
+- 证据：`run/evidence/sync-1.0.8.3/{myouren_temple.png,content_smoke2.png,regression-*.log,client-dedicated-join.log}`。
+
+### 最后剩余（兼容性/玩法打磨）
+
+1. Water Pistol 的 **Fabric 物品流体存储/Forge item capability 互操作** 尚未注册（自身 `useOn` 装水、射击正常；本整合包内没有其它 Forge capability 消费者）。
+2. donation box 投币、treasure tower 施法、devil scroll 三模式的完整玩法流程未逐项自动化（方块/实体/事件注册已实测）。
+3. 4 个新角色的对话内容/任务/交易数据渲染仅验证交互入口，未逐句校验。
