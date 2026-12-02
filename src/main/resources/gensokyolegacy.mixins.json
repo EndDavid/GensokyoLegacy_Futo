@@ -18,6 +18,7 @@
 		"FrogAttackablesSensorMixin",
 		"ItemCombinerMenuAccessor",
 		"ItemCooldownsAccessor",
+		"ItemEntityMixin",
 		"ItemEntityPickupMixin",
 		"LevelChunkMixin",
 		"LivingEntityDamageMixin",

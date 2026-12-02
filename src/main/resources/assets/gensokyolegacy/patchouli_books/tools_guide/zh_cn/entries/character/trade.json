@@ -1,0 +1,25 @@
+{
+  "name": "货币与交易",
+  "icon": "gensokyolegacy:coin",
+  "category": "gensokyolegacy:character",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"item": "gensokyolegacy:coin"},
+        {"item": "gensokyolegacy:coin_stack"}
+      ],
+      "title": "铜币",
+      "text": "铜币是幻想乡的货币。$(br2)角色和货架都会使用铜币——散钱不够时会拆开铜币堆；$(br2)铜币也可以当作弹幕掷出，神社的赛钱箱可以投入铜币，足够数量会回馈祝福。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)交易$()$(br)与角色交谈可以进入交易：出售、收购，以及加工。$(br2)右侧的按钮可以筛选交易类型，箭头用来翻页。每项交易都有库存，库存耗尽后在补货之前无法交易。左侧显示你所持有的金额。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)货架上的商品$()$(br)森近霖之助能够给香霖堂内的货架补货。更多说明见 $(l:decoration/shelves)货架与书架$(/l)。"
+    }
+  ]
+}

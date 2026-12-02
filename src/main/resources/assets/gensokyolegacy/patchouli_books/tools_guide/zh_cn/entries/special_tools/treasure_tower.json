@@ -1,0 +1,19 @@
+{
+  "name": "宝塔",
+  "icon": "gensokyolegacy:treasure_tower",
+  "category": "gensokyolegacy:special_tools",
+  "advancement": "gensokyolegacy:main/obtain_treasure_tower",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "gensokyolegacy:treasure_tower",
+      "title": "回归性原理",
+      "text": "含有些许力量的赝品，对准二十四格以内的一块石头右键：小塔会向那块石头射出一道光束，然后回到你手中。被瞄准的方块以及和它相连的同类石头，都会变成你身上携带的某种宝石对应的矿石——每块石头消耗一枚宝石。$(br2)消耗的宝石和击中的石头决定了生成的矿石：深板岩矿脉会变成深板岩矿石，下界岩则会变成石英矿石，以此类推。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "只有原版宝石类可以使用，煤炭以及金属类则不能。$(br2)每次施放需要小塔自带灵力条中的 100 点灵力，并有短暂冷却。$(br2)JEI 中列出了小塔接受的全部宝石与石头。"
+    }
+  ]
+}

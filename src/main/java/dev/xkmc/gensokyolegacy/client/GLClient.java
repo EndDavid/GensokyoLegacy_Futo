@@ -23,6 +23,11 @@ import dev.xkmc.gensokyolegacy.content.item.umbrella.BorderUmbrellaItem;
 import dev.xkmc.gensokyolegacy.content.ui.quest.QuestOverlay;
 import dev.xkmc.gensokyolegacy.content.ui.quest.QuestTab;
 import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+import dev.xkmc.gensokyolegacy.content.block.deco.misc.PlaqueItem;
+import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollItem;
+import dev.xkmc.gensokyolegacy.content.item.tool.Dowser;
+import dev.xkmc.gensokyolegacy.init.registrate.block.GLDecoBlocks;
+import dev.xkmc.gensokyolegacy.content.client.model.DevilScrollLayer;
 import dev.xkmc.gensokyolegacy.init.data.GLLang;
 import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
 import dev.xkmc.fastprojectileapi.render.ProjectileRenderHelper;
@@ -165,6 +170,7 @@ public class GLClient {
 			ler.addLayer(new TouhouHatLayer<>(ler));
 			ler.addLayer(new dev.xkmc.gensokyolegacy.content.client.model.StrangeGlassesLayer<>(ler));
 			ler.addLayer(new IceWingsLayer<>(ler));
+			ler.addLayer(new DevilScrollLayer<>(ler));
 		}
 	}
 
