@@ -1754,6 +1754,8 @@ public class GLClientFabric implements ClientModInitializer {
 	/** Registry lookup instead of item fields: some of these are block items, not GLItems entries. */
 	private static int contentTicks = 0;
 
+	private static net.minecraft.core.BlockPos contentBasket = null;
+
 	static {
 		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::contentHarness);
 	}
@@ -1807,14 +1809,45 @@ public class GLClientFabric implements ClientModInitializer {
 				log.info("contenttest: gave {} new items", given);
 				var box = base.offset(-3, 0, -3);
 				var basket = box.offset(1, 0, 0);
+				contentBasket = basket;
 				level.setBlock(box, dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.MYOUREN_DONATION_BOX
 						.get().defaultBlockState(), 3);
+				if (level.getBlockState(basket).is(dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.TREASURE_BASKET.get()))
+					level.setBlock(basket, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
 				level.setBlock(basket, dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.TREASURE_BASKET
 						.get().defaultBlockState(), 3);
+				var owner = dev.xkmc.gensokyolegacy.content.attachment.area.AreaEffectManager.getOwner(level, basket);
+				log.info("contenttest: basket owner={} state={} be={}", owner, level.getBlockState(basket),
+						level.getBlockEntity(basket));
 				var state = level.getBlockState(basket);
 				state.use(level, sp, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
 						net.minecraft.world.phys.Vec3.atCenterOf(basket), net.minecraft.core.Direction.UP, basket, false));
 				log.info("contenttest: placed donation box={} basket={}", box, basket);
+				// exercise the 1.0.8.3 event bridges
+				sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+				sp.causeFallDamage(5.0F, 1.0F, sp.damageSources().fall());
+				sp.knockback(1.0, 1.0, 1.0);
+				sp.getVisibilityPercent(sp);
+				var oldItem = new net.minecraft.world.entity.item.ItemEntity(level,
+						basket.getX() + 0.5, basket.getY() + 1.0, basket.getZ() + 0.5,
+						new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.MYSTICAL_THREAD.get()));
+				oldItem.setNeverPickUp();
+				oldItem.age = 5990;
+				log.info("contenttest: item added={} at={} age={}", level.addFreshEntity(oldItem),
+						oldItem.blockPosition(), oldItem.getAge());
+				var place = System.getProperty("gl.place");
+				if (place != null) {
+					int surface = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+							base.getX(), base.getZ());
+					var out = srv.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),
+							"place structure gensokyolegacy:" + place + " " + base.getX() + " " + (surface + 1) + " " + base.getZ());
+					log.info("contenttest: placed structure {} result={}", place, out);
+				}
+				log.info("contenttest: eventtest fall={} knockback={} visibility={} itemAge={}",
+						dev.xkmc.gensokyolegacy.event.CommonEventBridges.firedFall,
+						dev.xkmc.gensokyolegacy.event.CommonEventBridges.firedKnockback,
+						dev.xkmc.gensokyolegacy.event.CommonEventBridges.firedVisibility,
+						oldItem.getAge());
 			} catch (Throwable t) {
 				log.error("contenttest: setup failed", t);
 			}
@@ -1825,7 +1858,34 @@ public class GLClientFabric implements ClientModInitializer {
 					client.player == null ? "null" : client.player.getName().getString());
 			net.minecraft.client.Screenshot.grab(client.gameDirectory, client.getMainRenderTarget(), c -> {
 			});
-		} else if (contentTicks == 80) {
+		} else if (contentTicks == 60) srv.execute(() -> {
+			if (contentBasket == null) return;
+			var level = srv.overworld();
+			var blog = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+			var be = level.getBlockEntity(contentBasket);
+			if (be instanceof dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketBlockEntity basket) {
+				var handler = basket.getItemCap(null);
+				var stacks = new java.util.ArrayList<String>();
+				for (int i = 0; i < handler.getSlots(); i++) {
+					var stack = handler.getStackInSlot(i);
+					if (!stack.isEmpty()) stacks.add(i + "=" + stack.getCount() + "x" + stack.getItem());
+				}
+				for (var ie : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+						new net.minecraft.world.phys.AABB(contentBasket).inflate(16))) {
+					blog.info("contenttest: item at={} age={} removed={} stack={}", ie.blockPosition(), ie.getAge(),
+							ie.isRemoved(), ie.getItem());
+				}
+				var owner = dev.xkmc.gensokyolegacy.content.attachment.area.AreaEffectManager.getOwner(level, contentBasket);
+				var affecting = dev.xkmc.gensokyolegacy.content.attachment.area.AreaEffectManager.getAffecting(level, contentBasket);
+				blog.info("contenttest: basket owner={} affecting={}", owner, affecting.size());
+				blog.info("contenttest: basket={} expired={} checks={} items={} slots={}", contentBasket,
+						dev.xkmc.gensokyolegacy.event.CommonEventBridges.firedExpire,
+						dev.xkmc.gensokyolegacy.event.CommonEventBridges.expireChecks,
+						level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+								new net.minecraft.world.phys.AABB(contentBasket).inflate(16)).size(), stacks);
+			}
+		});
+		if (contentTicks == 80) {
 			client.stop();
 		}
 	}

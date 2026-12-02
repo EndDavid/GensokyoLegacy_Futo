@@ -47,6 +47,9 @@ import java.util.UUID;
  */
 public final class CommonEventBridges {
 
+	/** Dev counters for the 1.0.8.3 event bridges. */
+	public static int firedFall, firedKnockback, firedVisibility, firedFuel, firedTags, firedServerStopped, firedExpire, expireChecks;
+
 	/**
 	 * Forge's {@code ENTITY_GRAVITY} base value. The attribute is Porting Lib's (see
 	 * {@link ForgeMod#ENTITY_GRAVITY}); its {@code travel} patch substitutes it for vanilla's
@@ -192,6 +195,7 @@ public final class CommonEventBridges {
 	public static boolean postFall(LivingEntity entity, float distance) {
 		LivingFallEvent event = new LivingFallEvent(entity, distance);
 		MinecraftForge.EVENT_BUS.post(event);
+		firedFall++;
 		return event.isCanceled();
 	}
 
@@ -199,6 +203,7 @@ public final class CommonEventBridges {
 	public static boolean postKnockback(LivingEntity entity, double strength, double ratioX, double ratioZ) {
 		LivingKnockBackEvent event = new LivingKnockBackEvent(entity, ratioX, ratioZ, strength);
 		MinecraftForge.EVENT_BUS.post(event);
+		firedKnockback++;
 		return event.isCanceled();
 	}
 
@@ -207,6 +212,7 @@ public final class CommonEventBridges {
 		LivingEvent.LivingVisibilityEvent event = new LivingEvent.LivingVisibilityEvent(
 				entity, lookingEntity instanceof LivingEntity le ? le : null, visibility);
 		MinecraftForge.EVENT_BUS.post(event);
+		firedVisibility++;
 		return event.getVisibilityModifier();
 	}
 
@@ -214,17 +220,20 @@ public final class CommonEventBridges {
 	public static int postFuel(ItemStack stack, int burnTime) {
 		FurnaceFuelBurnTimeEvent event = new FurnaceFuelBurnTimeEvent(stack, burnTime);
 		MinecraftForge.EVENT_BUS.post(event);
+		firedFuel++;
 		return event.getBurnTime();
 	}
 
 	/** {@code TagsUpdatedEvent} for the server data load / reload. */
 	public static void postTagsUpdated(net.minecraft.core.RegistryAccess access) {
 		MinecraftForge.EVENT_BUS.post(new TagsUpdatedEvent(access, false));
+		firedTags++;
 	}
 
 	/** {@code ServerStoppedEvent}, fired once the server has stopped. */
 	public static void postServerStopped(net.minecraft.server.MinecraftServer server) {
 		MinecraftForge.EVENT_BUS.post(new ServerStoppedEvent(server));
+		firedServerStopped++;
 	}
 
 }

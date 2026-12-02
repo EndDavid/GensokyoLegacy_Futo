@@ -88,7 +88,7 @@ public class GLReiPlugin implements REIClientPlugin {
 		registry.addWorkstations(GensokyoLegacyIds.TREASURE_TOWER,
 				stack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.TREASURE_TOWER.asStack()));
 		org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy").info(
-				"reitest: registered 6 categories, total={}", registry.size());
+				"reitest: registered categories total={}", registry.size());
 	}
 
 	@Override
