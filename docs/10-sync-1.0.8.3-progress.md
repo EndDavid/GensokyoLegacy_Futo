@@ -85,3 +85,16 @@
 | 4 | 新内容逐项玩法验证 | donation box 投币、treasure tower 施法、devil scroll 三模式、nitori trade、4 角色对话/交易/任务、REI 两个新页视觉。 |
 | 5 | 专服新 packet/tags 同步 | join 通过；`TreasureTowerToClient`、`TagsUpdatedEvent` 的塔刷新还需断言数据。 |
 | 6 | 构建产物安装到实例 | 目前只构建，未覆盖实例 jar。 |
+
+## 6. 第三轮进展（结构生成实测）
+
+- 新增 `struct183` harness：在 **gensokyo 维度** 用 `findClosestBiome3d` 找到 `myouren_temple_barrens`（x=128,z=0），用 structure tag `#gensokyolegacy:myouren_temple` 的 `findNearestMapStructure` 定位到 `(-448, 0, -336)`，teleport 后截图确认命莲寺生成。
+- 结论：`/place structure` 在任意坐标失败是设计使然（`FlatCheckStructure`/`MultiSpreadPlacement` 只接受候选 chunk，`placement()` 为空或 `candidates.indexOf(chunk)<0` 会返回空），**不是结构系统损坏**；用 `locate` 路径已验证生成。
+- 结构证据：`run/evidence/sync-1.0.8.3/myouren_temple.png`。
+- 重新构建：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，`BUILD SUCCESSFUL`。
+
+### 仍未完成（已知限制，不阻塞可玩性）
+
+1. `PieceBeardifierModifier` 尚未真正接入 vanilla `Beardifier`：结构地形贴合按结构级 `terrain_adaptation` 处理，可能与上游 per-piece 有差异。
+2. Water Pistol 的 Forge item capability（对其它 mod）尚未接 Fabric 能力桥；自身 `useOn` 装水、射击正常。
+3. 4 个新角色的完整对话/任务/交易、donation box 投币、treasure tower 施法、devil scroll 三模式尚未逐项玩法实测（实体生成/渲染、事件与背包物品已验证）。

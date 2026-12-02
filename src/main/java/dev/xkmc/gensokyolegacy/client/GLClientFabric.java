@@ -1756,6 +1756,67 @@ public class GLClientFabric implements ClientModInitializer {
 
 
 	/** Registry lookup instead of item fields: some of these are block items, not GLItems entries. */
+	private static int struct183Ticks = 0;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::struct183Harness);
+	}
+
+	/** Dev harness: -Dgl.struct183=true locates myouren barrens in the Gensokyo dimension, teleports
+	 *  the player there and places the new temple. */
+	private static void struct183Harness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.struct183") == null || client.player == null) return;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		struct183Ticks++;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		if (struct183Ticks == 30) srv.execute(() -> {
+			var gLevel = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GensokyoDimension.GENSOKYO);
+			if (gLevel == null) {
+				log.warn("struct183: no gensokyo level");
+				return;
+			}
+			var biomeKey = net.minecraft.resources.ResourceKey.create(
+					net.minecraft.core.registries.Registries.BIOME,
+					new net.minecraft.resources.ResourceLocation("gensokyolegacy", "myouren_temple_barrens"));
+			var base = new net.minecraft.core.BlockPos(0, 100, 0);
+			var biome = gLevel.findClosestBiome3d(h -> h.is(biomeKey), base, 8192, 128, 8192);
+			log.info("struct183: biome={} registered={}", biome,
+					gLevel.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME).containsKey(biomeKey));
+			if (biome == null) return;
+			var pos = biome.getFirst();
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			// force the chunk first: an unloaded column reports the void height
+			gLevel.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+			int surface = gLevel.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+					pos.getX(), pos.getZ());
+			sp.teleportTo(gLevel, pos.getX() + 0.5, surface + 1, pos.getZ() + 0.5, 0, 0);
+			var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
+					new net.minecraft.resources.ResourceLocation("gensokyolegacy", "myouren_temple"));
+			var found = gLevel.findNearestMapStructure(tag, pos, 512, false);
+			log.info("struct183: locate={}", found);
+			if (found != null) {
+				gLevel.getChunk(found.getX() >> 4, found.getZ() >> 4);
+				int fy = gLevel.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+						found.getX(), found.getZ());
+				sp.teleportTo(gLevel, found.getX() + 0.5, fy + 1, found.getZ() + 0.5, 0, 0);
+				log.info("struct183: teleported to {} y={}", found, fy);
+			} else {
+				var out = srv.getCommands().performPrefixedCommand(sp.createCommandSourceStack(),
+						"place structure gensokyolegacy:myouren_temple " + pos.getX() + " " + (surface + 1) + " " + pos.getZ());
+				log.info("struct183: at={} place={} result={}", pos, surface, out);
+			}
+		});
+		if (struct183Ticks == 110) {
+			net.minecraft.client.Screenshot.grab(client.gameDirectory, client.getMainRenderTarget(), c -> {
+			});
+			log.info("struct183: screenshot at player={} dim={}", client.player == null ? "null" : client.player.blockPosition(),
+					client.level == null ? "null" : client.level.dimension().location());
+		} else if (struct183Ticks == 140) {
+			client.stop();
+		}
+	}
+
 	private static int contentTicks = 0;
 
 	private static net.minecraft.core.BlockPos contentBasket = null;
@@ -1845,7 +1906,10 @@ public class GLClientFabric implements ClientModInitializer {
 					var biomeKey = net.minecraft.resources.ResourceKey.create(
 							net.minecraft.core.registries.Registries.BIOME,
 							new net.minecraft.resources.ResourceLocation("gensokyolegacy", "myouren_temple_barrens"));
-					var biome = level.findClosestBiome3d(h -> h.is(biomeKey), base, 4096, 32, 64);
+					var biomeReg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+					log.info("contenttest: biome registered={} size={}", biomeReg.containsKey(biomeKey), biomeReg.size());
+					var biome = level.findClosestBiome3d(h -> h.is(biomeKey), base, 4096, 64, 4096);
+					log.info("contenttest: biome search={}", biome);
 					if (biome != null) {
 						placePos = biome.getFirst();
 						log.info("contenttest: nearest myouren barrens={} biome={}", placePos, biome.getSecond());
