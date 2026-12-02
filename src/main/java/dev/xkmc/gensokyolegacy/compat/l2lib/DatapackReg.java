@@ -17,18 +17,18 @@ import java.util.stream.Stream;
 public record DatapackReg<T>(ResourceKey<Registry<T>> key, Codec<T> codec) {
 
 	/**
-	 * Registered as a local (non-synced) datapack registry.
+	 * Registered as a <em>synced</em> datapack registry, matching upstream Forge semantics: the
+	 * server's data (including server datapacks) reaches the client, which the dialog/quest/trade
+	 * UI needs.
 	 *
-	 * <p>Upstream used the synced overload. On Fabric 1.20.1, syncing a custom datapack registry
-	 * whose element codecs are self-referential (dialogs/quests/trades reference their own registry
-	 * through holders) makes the vanilla login packet fail to decode on the client:
-	 * "Failed to decode: Registry does not exist: gensokyolegacy:dialog", which drops the player
-	 * before they ever reach the world. Both sides ship the same JSONs in the mod jar, so each side
-	 * loads the data from its own resources instead; server-only datapacks that modify these
-	 * registries are therefore not propagated to clients (documented limitation).
+	 * <p>The reason syncing used to crash the login packet was that dialog references used
+	 * {@code RegistryFileCodec}, which needs the dialog registry while it is still being decoded.
+	 * {@code Dialog.HOLDER} now decodes ids without a registry via
+	 * {@link dev.xkmc.gensokyolegacy.content.rpg.dialog.LazyDialogHolder}, so the self-referential
+	 * dialog data is sync-safe.
 	 */
 	public void onRegister(DataPackRegistryEvent.NewRegistry event) {
-		event.dataPackRegistry(key, codec);
+		event.dataPackRegistry(key, codec, codec);
 	}
 
 	@Nullable

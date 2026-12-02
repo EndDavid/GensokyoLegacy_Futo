@@ -1,0 +1,10 @@
+--- old
++++ new
+@@ -156,6 +156,6 @@
+    }
+ 
+    private static void vertex(VertexConsumer consumer, float x, float y, float z, float u, float v, AreaEffectVisual vis) {
+-      consumer.m_5483_((double)x, (double)y, (double)z).m_85950_(vis.r(), vis.g(), vis.b(), vis.a()).m_7421_(u, v).m_5752_();
++      consumer.m_5483_((double)x, (double)y, (double)z).m_7421_(u, v).m_85950_(vis.r(), vis.g(), vis.b(), vis.a()).m_5752_();
+    }
+ }

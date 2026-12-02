@@ -1,0 +1,35 @@
+--- old
++++ new
+@@ -69,19 +69,21 @@
+       if (index >= 0 && index < options.size()) {
+          DialogOption<? extends DialogOption<?>> option = (DialogOption<? extends DialogOption<?>>)options.get(index);
+          if (option.match(this.player, this.character)) {
+-            OptionResult result = option.resolve(this.player.m_217043_());
+-            ActionContext context = new ActionContext(this.player, this.character, this.handle.getQuest());
++            OptionResult result = option.resolve(this.player, this.character, this.player.m_217043_());
++            if (result != null) {
++               ActionContext context = new ActionContext(this.player, this.character, this.handle.getQuest());
+ 
+-            for (DialogAction<?> e : result.actions()) {
+-               e.execute(context);
+-            }
++               for (DialogAction<?> e : result.actions()) {
++                  e.execute(context);
++               }
+ 
+-            Optional<Holder<Dialog>> next = result.next();
+-            if (next.isEmpty()) {
+-               this.end();
+-            } else {
+-               this.dialog = next.get();
+-               this.sync();
++               Optional<Holder<Dialog>> next = result.next();
++               if (next.isEmpty()) {
++                  this.end();
++               } else {
++                  this.dialog = next.get();
++                  this.sync();
++               }
+             }
+          }
+       }

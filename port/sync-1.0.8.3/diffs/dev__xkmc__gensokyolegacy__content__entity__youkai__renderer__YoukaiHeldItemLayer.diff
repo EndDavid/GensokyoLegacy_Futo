@@ -1,0 +1,33 @@
+--- old
++++ new
+@@ -4,6 +4,7 @@
+ import com.mojang.math.Axis;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.GeneralYoukaiEntity;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.GeoYoukaiAnim;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiFlags;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.renderer.MultiBufferSource;
+ import net.minecraft.client.renderer.OutlineBufferSource;
+@@ -28,11 +29,20 @@
+       String var4 = bone.getName();
+ 
+       ItemStack stack = switch (var4) {
+-         case "RightHandLocator" -> entity.m_6844_(EquipmentSlot.MAINHAND);
+-         case "LeftHandLocator" -> entity.m_6844_(EquipmentSlot.OFFHAND);
++         case "RightHandLocator" -> getStackForHand(entity, EquipmentSlot.MAINHAND);
++         case "LeftHandLocator" -> getStackForHand(entity, EquipmentSlot.OFFHAND);
+          default -> ItemStack.f_41583_;
+       };
+       return stack.m_41619_() ? null : stack;
++   }
++
++   private static <T extends GeneralYoukaiEntity> ItemStack getStackForHand(T entity, EquipmentSlot slot) {
++      ItemStack stack = entity.m_6844_(slot);
++      if (!stack.m_41619_()) {
++         return stack;
++      } else {
++         return entity.getFlag(YoukaiFlags.PLAYING) ? entity.getDefaultHeldItem(slot) : ItemStack.f_41583_;
++      }
+    }
+ 
+    protected ItemDisplayContext getTransformTypeForStack(GeoBone bone, ItemStack stack, GeneralYoukaiEntity doll) {

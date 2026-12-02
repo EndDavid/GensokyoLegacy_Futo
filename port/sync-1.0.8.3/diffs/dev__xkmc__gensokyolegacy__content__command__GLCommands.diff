@@ -1,0 +1,763 @@
+--- old
++++ new
+@@ -1,5 +1,8 @@
+ package dev.xkmc.gensokyolegacy.content.command;
+ 
++import com.google.gson.GsonBuilder;
++import com.google.gson.JsonArray;
++import com.google.gson.JsonObject;
+ import com.mojang.brigadier.CommandDispatcher;
+ import com.mojang.brigadier.arguments.IntegerArgumentType;
+ import com.mojang.brigadier.arguments.StringArgumentType;
+@@ -14,6 +17,9 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.character.CharacterData;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.core.IHomeHolder;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.StructureConfig;
++import dev.xkmc.gensokyolegacy.content.attachment.index.IndexStorage;
++import dev.xkmc.gensokyolegacy.content.attachment.index.MissingTowerManager;
++import dev.xkmc.gensokyolegacy.content.attachment.index.MissingTowerState;
+ import dev.xkmc.gensokyolegacy.content.attachment.index.StructureKey;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyAttachment;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyPlanner;
+@@ -24,6 +30,9 @@
+ import dev.xkmc.gensokyolegacy.content.entity.behavior.visit.VisitScheduler;
+ import dev.xkmc.gensokyolegacy.content.entity.behavior.visit.VisitTable;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
++import dev.xkmc.gensokyolegacy.content.item.treasure.OreRecipe;
++import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerData;
++import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerManager;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.IngredientEntry;
+ import dev.xkmc.gensokyolegacy.content.rpg.dialog.DialogStarter;
+@@ -38,17 +47,24 @@
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeAttachment;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeData;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeOffer;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.LocatableStructure;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.data.GLLang;
+ import dev.xkmc.gensokyolegacy.init.data.GLModConfig;
+ import dev.xkmc.gensokyolegacy.init.data.GLTagGen;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.nio.file.Path;
+ import java.util.ArrayList;
+ import java.util.LinkedHashSet;
+ import java.util.List;
++import java.util.Map;
+ import java.util.Optional;
+ import java.util.Set;
++import java.util.UUID;
+ import java.util.Map.Entry;
++import java.util.stream.Collectors;
+ import net.minecraft.commands.CommandSourceStack;
+ import net.minecraft.commands.Commands;
+ import net.minecraft.commands.SharedSuggestionProvider;
+@@ -66,10 +82,12 @@
+ import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.tags.TagKey;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.level.block.Block;
+ import net.minecraft.world.level.levelgen.structure.Structure;
+ import net.minecraft.world.phys.BlockHitResult;
+ import net.minecraftforge.event.RegisterCommandsEvent;
+@@ -102,6 +120,14 @@
+    private static final SimpleCommandExceptionType ERROR_NO_PARTY_PLAYER = new SimpleCommandExceptionType(
+       Component.m_237113_("A party is planned against a player's reputation")
+    );
++   private static final SimpleCommandExceptionType ERROR_UNKNOWN_STRUCTURE = new SimpleCommandExceptionType(Component.m_237113_("Unknown structure"));
++   private static final SimpleCommandExceptionType ERROR_NOT_LOCATABLE = new SimpleCommandExceptionType(
++      Component.m_237113_("Structure has no region pick to locate")
++   );
++   private static final SimpleCommandExceptionType ERROR_NOT_MULTI_SPREAD = new SimpleCommandExceptionType(
++      Component.m_237113_("Structure set is not placed by gensokyolegacy:multi_spread")
++   );
++   private static final SimpleCommandExceptionType ERROR_SCAN_BUSY = new SimpleCommandExceptionType(Component.m_237113_("A structure scan is already running"));
+    private static final double PARTY_TABLE_REACH = 8.0;
+    private static final SuggestionProvider<CommandSourceStack> SUGGEST_CHARACTER = (ctx, builder) -> {
+       RegistryAccess access = ((CommandSourceStack)ctx.getSource()).m_5894_();
+@@ -130,6 +156,18 @@
+ 
+       return SharedSuggestionProvider.m_82926_(ids, builder);
+    };
++   private static final SuggestionProvider<CommandSourceStack> SUGGEST_FLAT_STRUCTURES = (ctx, builder) -> {
++      Set<ResourceLocation> ids = new LinkedHashSet<>();
++      Registry<Structure> reg = ((CommandSourceStack)ctx.getSource()).m_5894_().m_175515_(Registries.f_256944_);
++
++      for (Entry<ResourceKey<Structure>, Structure> e : reg.m_6579_()) {
++         if (e.getValue() instanceof LocatableStructure) {
++            ids.add(e.getKey().m_135782_());
++         }
++      }
++
++      return SharedSuggestionProvider.m_82926_(ids, builder);
++   };
+    private static final SuggestionProvider<CommandSourceStack> SUGGEST_ALL_QUESTS = (ctx, builder) -> {
+       CommandSourceStack src = (CommandSourceStack)ctx.getSource();
+       Registry<Quest> reg = src.m_5894_().m_175515_(CodecRegistry.Keys.QUEST);
+@@ -206,202 +244,262 @@
+    public static void register(RegisterCommandsEvent event) {
+       CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
+       dispatcher.register(
+-         (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)literal(
+-                                    "gensokyo"
+-                                 )
+-                                 .requires(src -> src.m_6761_(2)))
+-                              .then(
+-                                 Commands.m_82127_("character")
+-                                    .then(
+-                                       ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
+-                                                               "character", ResourceLocationArgument.m_106984_()
+-                                                            )
+-                                                            .suggests(SUGGEST_CHARACTER)
++         (LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)literal(
++                                             "gensokyo"
++                                          )
++                                          .requires(src -> src.m_6761_(2)))
++                                       .then(
++                                          Commands.m_82127_("character")
++                                             .then(
++                                                ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                        "character", ResourceLocationArgument.m_106984_()
++                                                                     )
++                                                                     .suggests(SUGGEST_CHARACTER)
++                                                                     .then(
++                                                                        Commands.m_82127_("info")
++                                                                           .then(
++                                                                              Commands.m_82129_("player", EntityArgument.m_91466_())
++                                                                                 .executes(GLCommands::executeCharacterInfo)
++                                                                           )
++                                                                     ))
++                                                                  .then(
++                                                                     Commands.m_82127_("reset")
++                                                                        .then(
++                                                                           Commands.m_82129_("player", EntityArgument.m_91466_())
++                                                                              .executes(GLCommands::executeCharacterReset)
++                                                                        )
++                                                                  ))
++                                                               .then(
++                                                                  Commands.m_82127_("reputation")
++                                                                     .then(
++                                                                        ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                                       "player", EntityArgument.m_91466_()
++                                                                                    )
++                                                                                    .then(
++                                                                                       Commands.m_82127_("set")
++                                                                                          .then(
++                                                                                             Commands.m_82129_("value", IntegerArgumentType.integer(-300, 300))
++                                                                                                .executes(GLCommands::executeRepSet)
++                                                                                          )
++                                                                                    ))
++                                                                                 .then(
++                                                                                    Commands.m_82127_("setCap")
++                                                                                       .then(
++                                                                                          Commands.m_82129_("value", IntegerArgumentType.integer(0, 300))
++                                                                                             .executes(GLCommands::executeRepSetCap)
++                                                                                       )
++                                                                                 ))
++                                                                              .then(
++                                                                                 Commands.m_82127_("add")
++                                                                                    .then(
++                                                                                       Commands.m_82129_("value", IntegerArgumentType.integer(-300, 300))
++                                                                                          .executes(GLCommands::executeRepAdd)
++                                                                                    )
++                                                                              ))
++                                                                           .then(Commands.m_82127_("reset").executes(GLCommands::executeRepReset))
++                                                                     )
++                                                               ))
+                                                             .then(
+-                                                               Commands.m_82127_("info")
++                                                               Commands.m_82127_("quest")
+                                                                   .then(
+                                                                      Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                                                        .executes(GLCommands::executeCharacterInfo)
++                                                                        .then(
++                                                                           ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                                             "quest", ResourceLocationArgument.m_106984_()
++                                                                                          )
++                                                                                          .suggests(SUGGEST_CHARACTER_QUESTS)
++                                                                                          .then(
++                                                                                             Commands.m_82127_("info")
++                                                                                                .executes(GLCommands::executeCharacterQuestInfo)
++                                                                                          ))
++                                                                                       .then(
++                                                                                          Commands.m_82127_("start")
++                                                                                             .executes(GLCommands::executeCharacterQuestStart)
++                                                                                       ))
++                                                                                    .then(
++                                                                                       Commands.m_82127_("complete")
++                                                                                          .executes(GLCommands::executeCharacterQuestComplete)
++                                                                                    ))
++                                                                                 .then(
++                                                                                    Commands.m_82127_("reset").executes(GLCommands::executeCharacterQuestReset)
++                                                                                 ))
++                                                                              .then(
++                                                                                 Commands.m_82127_("progress")
++                                                                                    .then(
++                                                                                       ((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                                                "key", StringArgumentType.string()
++                                                                                             )
++                                                                                             .suggests(SUGGEST_REQ_KEYS)
++                                                                                             .then(
++                                                                                                Commands.m_82127_("set")
++                                                                                                   .then(
++                                                                                                      Commands.m_82129_("value", IntegerArgumentType.integer(0))
++                                                                                                         .executes(GLCommands::executeCharacterQuestProgressSet)
++                                                                                                   )
++                                                                                             ))
++                                                                                          .then(
++                                                                                             Commands.m_82127_("add")
++                                                                                                .then(
++                                                                                                   Commands.m_82129_("value", IntegerArgumentType.integer())
++                                                                                                      .executes(GLCommands::executeCharacterQuestProgressAdd)
++                                                                                                )
++                                                                                          )
++                                                                                    )
++                                                                              )
++                                                                        )
+                                                                   )
+                                                             ))
+                                                          .then(
+-                                                            Commands.m_82127_("reset")
++                                                            Commands.m_82127_("trade")
+                                                                .then(
+                                                                   Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                                                     .executes(GLCommands::executeCharacterReset)
++                                                                     .then(
++                                                                        ((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                                 "offer", ResourceLocationArgument.m_106984_()
++                                                                              )
++                                                                              .suggests(SUGGEST_CHARACTER_TRADES)
++                                                                              .then(Commands.m_82127_("info").executes(GLCommands::executeCharacterTradeInfo)))
++                                                                           .then(
++                                                                              Commands.m_82127_("restock").executes(GLCommands::executeCharacterTradeRestock)
++                                                                           )
++                                                                     )
+                                                                )
+                                                          ))
+                                                       .then(
+-                                                         Commands.m_82127_("reputation")
++                                                         Commands.m_82127_("completeAll")
+                                                             .then(
+-                                                               ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
+-                                                                              "player", EntityArgument.m_91466_()
+-                                                                           )
+-                                                                           .then(
+-                                                                              Commands.m_82127_("set")
+-                                                                                 .then(
+-                                                                                    Commands.m_82129_("value", IntegerArgumentType.integer(-300, 300))
+-                                                                                       .executes(GLCommands::executeRepSet)
+-                                                                                 )
+-                                                                           ))
+-                                                                        .then(
+-                                                                           Commands.m_82127_("setCap")
+-                                                                              .then(
+-                                                                                 Commands.m_82129_("value", IntegerArgumentType.integer(0, 300))
+-                                                                                    .executes(GLCommands::executeRepSetCap)
+-                                                                              )
+-                                                                        ))
+-                                                                     .then(
+-                                                                        Commands.m_82127_("add")
+-                                                                           .then(
+-                                                                              Commands.m_82129_("value", IntegerArgumentType.integer(-300, 300))
+-                                                                                 .executes(GLCommands::executeRepAdd)
+-                                                                           )
+-                                                                     ))
+-                                                                  .then(Commands.m_82127_("reset").executes(GLCommands::executeRepReset))
++                                                               Commands.m_82129_("player", EntityArgument.m_91466_())
++                                                                  .executes(GLCommands::executeCharacterCompleteAll)
+                                                             )
+                                                       ))
+                                                    .then(
+-                                                      Commands.m_82127_("quest")
++                                                      Commands.m_82127_("restockAll")
+                                                          .then(
+                                                             Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                                               .then(
+-                                                                  ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
+-                                                                                    "quest", ResourceLocationArgument.m_106984_()
+-                                                                                 )
+-                                                                                 .suggests(SUGGEST_CHARACTER_QUESTS)
+-                                                                                 .then(
+-                                                                                    Commands.m_82127_("info").executes(GLCommands::executeCharacterQuestInfo)
+-                                                                                 ))
+-                                                                              .then(Commands.m_82127_("start").executes(GLCommands::executeCharacterQuestStart)))
+-                                                                           .then(
+-                                                                              Commands.m_82127_("complete").executes(GLCommands::executeCharacterQuestComplete)
+-                                                                           ))
+-                                                                        .then(Commands.m_82127_("reset").executes(GLCommands::executeCharacterQuestReset)))
+-                                                                     .then(
+-                                                                        Commands.m_82127_("progress")
+-                                                                           .then(
+-                                                                              ((RequiredArgumentBuilder)Commands.m_82129_("key", StringArgumentType.string())
+-                                                                                    .suggests(SUGGEST_REQ_KEYS)
+-                                                                                    .then(
+-                                                                                       Commands.m_82127_("set")
+-                                                                                          .then(
+-                                                                                             Commands.m_82129_("value", IntegerArgumentType.integer(0))
+-                                                                                                .executes(GLCommands::executeCharacterQuestProgressSet)
+-                                                                                          )
+-                                                                                    ))
+-                                                                                 .then(
+-                                                                                    Commands.m_82127_("add")
+-                                                                                       .then(
+-                                                                                          Commands.m_82129_("value", IntegerArgumentType.integer())
+-                                                                                             .executes(GLCommands::executeCharacterQuestProgressAdd)
+-                                                                                       )
+-                                                                                 )
+-                                                                           )
+-                                                                     )
+-                                                               )
+-                                                         )
+-                                                   ))
+-                                                .then(
+-                                                   Commands.m_82127_("trade")
+-                                                      .then(
+-                                                         Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                                            .then(
+-                                                               ((RequiredArgumentBuilder)Commands.m_82129_("offer", ResourceLocationArgument.m_106984_())
+-                                                                     .suggests(SUGGEST_CHARACTER_TRADES)
+-                                                                     .then(Commands.m_82127_("info").executes(GLCommands::executeCharacterTradeInfo)))
+-                                                                  .then(Commands.m_82127_("restock").executes(GLCommands::executeCharacterTradeRestock))
+-                                                            )
+-                                                      )
+-                                                ))
+-                                             .then(
+-                                                Commands.m_82127_("completeAll")
+-                                                   .then(
+-                                                      Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeCharacterCompleteAll)
+-                                                   )
+-                                             ))
+-                                          .then(
+-                                             Commands.m_82127_("restockAll")
+-                                                .then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeCharacterRestockAll))
+-                                          )
+-                                    )
+-                              ))
+-                           .then(
+-                              Commands.m_82127_("quest")
+-                                 .then(
+-                                    Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                       .then(
+-                                          ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
+-                                                            "quest", ResourceLocationArgument.m_106984_()
+-                                                         )
+-                                                         .suggests(SUGGEST_ALL_QUESTS)
+-                                                         .then(Commands.m_82127_("info").executes(GLCommands::executeQuestInfo)))
+-                                                      .then(Commands.m_82127_("start").executes(GLCommands::executeQuestStart)))
+-                                                   .then(Commands.m_82127_("complete").executes(GLCommands::executeQuestComplete)))
+-                                                .then(Commands.m_82127_("reset").executes(GLCommands::executeQuestReset)))
+-                                             .then(
+-                                                Commands.m_82127_("progress")
+-                                                   .then(
+-                                                      ((RequiredArgumentBuilder)Commands.m_82129_("key", StringArgumentType.string())
+-                                                            .suggests(SUGGEST_REQ_KEYS)
+-                                                            .then(
+-                                                               Commands.m_82127_("set")
+-                                                                  .then(
+-                                                                     Commands.m_82129_("value", IntegerArgumentType.integer(0))
+-                                                                        .executes(GLCommands::executeQuestProgressSet)
+-                                                                  )
+-                                                            ))
+-                                                         .then(
+-                                                            Commands.m_82127_("add")
+-                                                               .then(
+-                                                                  Commands.m_82129_("value", IntegerArgumentType.integer())
+-                                                                     .executes(GLCommands::executeQuestProgressAdd)
+-                                                               )
++                                                               .executes(GLCommands::executeCharacterRestockAll)
+                                                          )
+                                                    )
+                                              )
++                                       ))
++                                    .then(
++                                       Commands.m_82127_("quest")
++                                          .then(
++                                             Commands.m_82129_("player", EntityArgument.m_91466_())
++                                                .then(
++                                                   ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
++                                                                     "quest", ResourceLocationArgument.m_106984_()
++                                                                  )
++                                                                  .suggests(SUGGEST_ALL_QUESTS)
++                                                                  .then(Commands.m_82127_("info").executes(GLCommands::executeQuestInfo)))
++                                                               .then(Commands.m_82127_("start").executes(GLCommands::executeQuestStart)))
++                                                            .then(Commands.m_82127_("complete").executes(GLCommands::executeQuestComplete)))
++                                                         .then(Commands.m_82127_("reset").executes(GLCommands::executeQuestReset)))
++                                                      .then(
++                                                         Commands.m_82127_("progress")
++                                                            .then(
++                                                               ((RequiredArgumentBuilder)Commands.m_82129_("key", StringArgumentType.string())
++                                                                     .suggests(SUGGEST_REQ_KEYS)
++                                                                     .then(
++                                                                        Commands.m_82127_("set")
++                                                                           .then(
++                                                                              Commands.m_82129_("value", IntegerArgumentType.integer(0))
++                                                                                 .executes(GLCommands::executeQuestProgressSet)
++                                                                           )
++                                                                     ))
++                                                                  .then(
++                                                                     Commands.m_82127_("add")
++                                                                        .then(
++                                                                           Commands.m_82129_("value", IntegerArgumentType.integer())
++                                                                              .executes(GLCommands::executeQuestProgressAdd)
++                                                                        )
++                                                                  )
++                                                            )
++                                                      )
++                                                )
++                                          )
++                                    ))
++                                 .then(
++                                    Commands.m_82127_("trade")
++                                       .then(
++                                          ((RequiredArgumentBuilder)Commands.m_82129_("player", EntityArgument.m_91466_())
++                                                .then(
++                                                   ((RequiredArgumentBuilder)Commands.m_82129_("offer", ResourceLocationArgument.m_106984_())
++                                                         .suggests(SUGGEST_ALL_TRADES)
++                                                         .then(Commands.m_82127_("info").executes(GLCommands::executeTradeInfo)))
++                                                      .then(Commands.m_82127_("restock").executes(GLCommands::executeTradeRestock))
++                                                ))
++                                             .then(Commands.m_82127_("restockAll").executes(GLCommands::executeTradeRestockAll))
+                                        )
+-                                 )
++                                 ))
++                              .then(
++                                 Commands.m_82127_("completeAll")
++                                    .then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeCompleteAll))
++                              ))
++                           .then(
++                              Commands.m_82127_("resetAll").then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeResetAll))
+                            ))
+                         .then(
+-                           Commands.m_82127_("trade")
++                           ((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.m_82127_("visit")
++                                    .then(Commands.m_82127_("end").executes(GLCommands::executeVisitEnd)))
++                                 .then(Commands.m_82127_("info").executes(GLCommands::executeVisitInfo)))
+                               .then(
+-                                 ((RequiredArgumentBuilder)Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                       .then(
+-                                          ((RequiredArgumentBuilder)Commands.m_82129_("offer", ResourceLocationArgument.m_106984_())
+-                                                .suggests(SUGGEST_ALL_TRADES)
+-                                                .then(Commands.m_82127_("info").executes(GLCommands::executeTradeInfo)))
+-                                             .then(Commands.m_82127_("restock").executes(GLCommands::executeTradeRestock))
+-                                       ))
+-                                    .then(Commands.m_82127_("restockAll").executes(GLCommands::executeTradeRestockAll))
++                                 ((RequiredArgumentBuilder)Commands.m_82129_("character", ResourceLocationArgument.m_106984_())
++                                       .suggests(SUGGEST_VISITORS)
++                                       .executes(GLCommands::executeVisit))
++                                    .then(
++                                       Commands.m_82129_("ticks", IntegerArgumentType.integer(20, 24000))
++                                          .executes(ctx -> forceVisit(ctx, IntegerArgumentType.getInteger(ctx, "ticks")))
++                                    )
+                               )
+                         ))
+                      .then(
+-                        Commands.m_82127_("completeAll").then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeCompleteAll))
++                        Commands.m_82127_("party")
++                           .then(
++                              ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_(
++                                             "player", EntityArgument.m_91466_()
++                                          )
++                                          .then(Commands.m_82127_("preview").executes(GLCommands::executePartyPreview)))
++                                       .then(Commands.m_82127_("send").executes(GLCommands::executePartySend)))
++                                    .then(Commands.m_82127_("end").executes(GLCommands::executePartyEnd)))
++                                 .then(Commands.m_82127_("info").executes(GLCommands::executePartyInfo))
++                           )
+                      ))
+-                  .then(Commands.m_82127_("resetAll").then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeResetAll))))
++                  .then(
++                     Commands.m_82127_("structure")
++                        .then(
++                           Commands.m_82127_("scan")
++                              .then(
++                                 Commands.m_82129_("structure", ResourceLocationArgument.m_106984_())
++                                    .suggests(SUGGEST_FLAT_STRUCTURES)
++                                    .then(
++                                       ((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_("radius", IntegerArgumentType.integer(1, 100))
++                                                .executes(GLCommands::executeStructureScanAll))
++                                             .then(Commands.m_82127_("first").executes(GLCommands::executeStructureScanFirst)))
++                                          .then(Commands.m_82127_("all").executes(GLCommands::executeStructureScanAll))
++                                    )
++                              )
++                        )
++                  ))
+                .then(
+-                  ((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.m_82127_("visit")
+-                           .then(Commands.m_82127_("end").executes(GLCommands::executeVisitEnd)))
+-                        .then(Commands.m_82127_("info").executes(GLCommands::executeVisitInfo)))
++                  ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.m_82127_("missing_tower")
++                              .then(Commands.m_82127_("list").executes(GLCommands::executeMissingTowerList)))
++                           .then(
++                              Commands.m_82127_("locate")
++                                 .then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeMissingTowerLocate))
++                           ))
++                        .then(
++                           Commands.m_82127_("reset")
++                              .then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeMissingTowerReset))
++                        ))
+                      .then(
+-                        ((RequiredArgumentBuilder)Commands.m_82129_("character", ResourceLocationArgument.m_106984_())
+-                              .suggests(SUGGEST_VISITORS)
+-                              .executes(GLCommands::executeVisit))
+-                           .then(
+-                              Commands.m_82129_("ticks", IntegerArgumentType.integer(20, 24000))
+-                                 .executes(ctx -> forceVisit(ctx, IntegerArgumentType.getInteger(ctx, "ticks")))
+-                           )
++                        Commands.m_82127_("spawn").then(Commands.m_82129_("player", EntityArgument.m_91466_()).executes(GLCommands::executeMissingTowerSpawn))
+                      )
+                ))
+             .then(
+-               Commands.m_82127_("party")
++               ((LiteralArgumentBuilder)Commands.m_82127_("treasure_tower").then(Commands.m_82127_("stats").executes(GLCommands::executeTreasureTowerStats)))
+                   .then(
+-                     ((RequiredArgumentBuilder)((RequiredArgumentBuilder)((RequiredArgumentBuilder)Commands.m_82129_("player", EntityArgument.m_91466_())
+-                                 .then(Commands.m_82127_("preview").executes(GLCommands::executePartyPreview)))
+-                              .then(Commands.m_82127_("send").executes(GLCommands::executePartySend)))
+-                           .then(Commands.m_82127_("end").executes(GLCommands::executePartyEnd)))
+-                        .then(Commands.m_82127_("info").executes(GLCommands::executePartyInfo))
++                     ((LiteralArgumentBuilder)Commands.m_82127_("dump").executes(ctx -> executeTreasureTowerDump(ctx, false)))
++                        .then(Commands.m_82127_("json").executes(ctx -> executeTreasureTowerDump(ctx, true)))
+                   )
+             )
+       );
+@@ -448,6 +546,37 @@
+ 
+    private static ResourceLocation tradeId(Holder<TradeOffer> offer) {
+       return ((ResourceKey)offer.m_203543_().orElseThrow()).m_135782_();
++   }
++
++   private static int executeStructureScanAll(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
++      return structureScan(ctx, false);
++   }
++
++   private static int executeStructureScanFirst(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
++      return structureScan(ctx, true);
++   }
++
++   private static int structureScan(CommandContext<CommandSourceStack> ctx, boolean first) throws CommandSyntaxException {
++      CommandSourceStack src = (CommandSourceStack)ctx.getSource();
++      ResourceLocation id = ResourceLocationArgument.m_107011_(ctx, "structure");
++      Optional<Reference<Structure>> holder = src.m_5894_().m_175515_(Registries.f_256944_).m_203636_(ResourceKey.m_135785_(Registries.f_256944_, id));
++      if (holder.isEmpty()) {
++         throw ERROR_UNKNOWN_STRUCTURE.create();
++      } else if (holder.get().m_203334_() instanceof LocatableStructure loc) {
++         if (loc.spacing() <= 0) {
++            throw ERROR_NOT_MULTI_SPREAD.create();
++         } else {
++            int radius = IntegerArgumentType.getInteger(ctx, "radius");
++            if (!StructureScan.start(src, loc, id, radius, first)) {
++               throw ERROR_SCAN_BUSY.create();
++            } else {
++               src.m_288197_(() -> Component.m_237113_("%s: %s scan of radius %d started off-thread".formatted(id, first ? "first" : "all", radius)), false);
++               return 1;
++            }
++         }
++      } else {
++         throw ERROR_NOT_LOCATABLE.create();
++      }
+    }
+ 
+    private static CharDataHolder charHolder(ServerPlayer sp, EntityType<?> type) {
+@@ -631,6 +760,175 @@
+       }
+    }
+ 
++   private static int executeMissingTowerList(CommandContext<CommandSourceStack> ctx) {
++      CommandSourceStack src = (CommandSourceStack)ctx.getSource();
++      Map<UUID, MissingTowerState> towers = IndexStorage.get(src.m_81377_().m_129783_()).towers();
++      if (towers.isEmpty()) {
++         src.m_288197_(() -> Component.m_237113_("No missing towers"), false);
++         return 0;
++      } else {
++         for (Entry<UUID, MissingTowerState> e : towers.entrySet()) {
++            MissingTowerState state = e.getValue();
++            ServerPlayer player = src.m_81377_().m_6846_().m_11259_(e.getKey());
++            String name = player == null ? e.getKey().toString() : player.m_36316_().getName();
++            src.m_288197_(
++               () -> Component.m_237113_(
++                     name
++                        + ": "
++                        + state.quest()
++                        + (state.carried() ? " carried at " : " on the ground at ")
++                        + state.pos()
++                        + " in "
++                        + state.dim()
++                        + " (entity "
++                        + state.entity()
++                        + ")"
++                  ),
++               false
++            );
++         }
++
++         return towers.size();
++      }
++   }
++
++   private static int executeMissingTowerLocate(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
++      ServerPlayer sp = EntityArgument.m_91474_(ctx, "player");
++      MissingTowerState state = IndexStorage.get(sp.m_284548_()).getTower(sp.m_20148_());
++      if (state == null) {
++         ((CommandSourceStack)ctx.getSource()).m_81352_(Component.m_237113_(sp.m_36316_().getName() + " has no missing tower"));
++         return 0;
++      } else {
++         boolean here = state.dim().equals(sp.m_9236_().m_46472_().m_135782_());
++         long dist = here ? (long)Math.sqrt(sp.m_20183_().m_123331_(state.pos())) : -1L;
++         String name = sp.m_36316_().getName();
++         ((CommandSourceStack)ctx.getSource())
++            .m_288197_(
++               () -> Component.m_237113_(
++                     (state.carried() ? "carried by " : "on the ground for ")
++                        + name
++                        + " at "
++                        + state.pos()
++                        + " in "
++                        + state.dim()
++                        + (here ? ", " + dist + " blocks away" : ", another dimension")
++                  ),
++               false
++            );
++         return 1;
++      }
++   }
++
++   private static int executeMissingTowerReset(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
++      ServerPlayer sp = EntityArgument.m_91474_(ctx, "player");
++      if (IndexStorage.get(sp.m_284548_()).getTower(sp.m_20148_()) == null) {
++         ((CommandSourceStack)ctx.getSource()).m_81352_(Component.m_237113_(sp.m_36316_().getName() + " has no missing tower"));
++         return 0;
++      } else {
++         MissingTowerManager.complete(sp);
++         ((CommandSourceStack)ctx.getSource()).m_288197_(() -> Component.m_237113_("Removed the missing tower of " + sp.m_36316_().getName()), true);
++         return 1;
++      }
++   }
++
++   private static int executeMissingTowerSpawn(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
++      ServerPlayer sp = EntityArgument.m_91474_(ctx, "player");
++      CommandSourceStack src = (CommandSourceStack)ctx.getSource();
++      MissingTowerState state = IndexStorage.get(sp.m_284548_()).getTower(sp.m_20148_());
++      if (state == null) {
++         src.m_81352_(Component.m_237113_(sp.m_36316_().getName() + " has no missing tower"));
++         return 0;
++      } else {
++         ServerLevel level = src.m_81377_().m_129880_(ResourceKey.m_135785_(Registries.f_256858_, state.dim()));
++         if (level == null) {
++            src.m_81352_(Component.m_237113_("Dimension " + state.dim() + " is not loaded"));
++            return 0;
++         } else {
++            level.m_46865_(state.pos());
++            MissingTowerManager.ensureEntity(level, sp.m_20148_(), state);
++            src.m_288197_(
++               () -> Component.m_237113_("Spawned the missing tower of " + sp.m_36316_().getName() + " at " + state.pos() + " in " + state.dim()), true
++            );
++            return 1;
++         }
++      }
++   }
++
++   private static int executeTreasureTowerStats(CommandContext<CommandSourceStack> ctx) {
++      CommandSourceStack src = (CommandSourceStack)ctx.getSource();
++      TreasureTowerData data = TreasureTowerManager.get(src.m_81377_());
++      int tags = data.recipes().stream().mapToInt(e -> e.tags().size()).sum();
++      int stones = data.recipes().stream().mapToInt(e -> e.stones().size()).sum();
++      src.m_288197_(
++         () -> Component.m_237113_("Treasure tower: " + data.recipes().size() + " recipes, " + tags + " tag ids, " + stones + " loose blocks"), false
++      );
++      src.m_288197_(() -> Component.m_237113_("Last build: " + String.format("%.2f", (double)TreasureTowerManager.lastBuildNanos() / 1000000.0) + " ms"), false);
++      return data.recipes().size();
++   }
++
++   private static int executeTreasureTowerDump(CommandContext<CommandSourceStack> ctx, boolean json) {
++      CommandSourceStack src = (CommandSourceStack)ctx.getSource();
++      TreasureTowerData data = TreasureTowerManager.get(src.m_81377_());
++      if (!json) {
++         for (OreRecipe recipe : data.recipes()) {
++            src.m_288197_(
++               () -> Component.m_237113_(
++                     BuiltInRegistries.f_257033_.m_7981_(recipe.gem()) + " -> " + BuiltInRegistries.f_256975_.m_7981_(recipe.ore()) + " " + describe(recipe)
++                  ),
++               false
++            );
++         }
++
++         return data.recipes().size();
++      } else {
++         JsonArray root = new JsonArray();
++
++         for (OreRecipe recipe : data.recipes()) {
++            JsonObject obj = new JsonObject();
++            obj.addProperty("gem", BuiltInRegistries.f_257033_.m_7981_(recipe.gem()).toString());
++            obj.addProperty("ore", BuiltInRegistries.f_256975_.m_7981_(recipe.ore()).toString());
++            JsonObject tags = new JsonObject();
++
++            for (ResourceLocation id : recipe.tags()) {
++               JsonArray members = new JsonArray();
++               BuiltInRegistries.f_256975_
++                  .m_203431_(TagKey.m_203882_(Registries.f_256747_, id))
++                  .ifPresent(set -> set.forEach(ex -> members.add(BuiltInRegistries.f_256975_.m_7981_((Block)ex.m_203334_()).toString())));
++               tags.add("#" + id, members);
++            }
++
++            obj.add("tags", tags);
++            JsonArray stones = new JsonArray();
++
++            for (Block block : recipe.stones()) {
++               stones.add(BuiltInRegistries.f_256975_.m_7981_(block).toString());
++            }
++
++            obj.add("stones", stones);
++            root.add(obj);
++         }
++
++         Path path = Path.of("out", "treasure_tower.json");
++
++         try {
++            Files.createDirectories(path.getParent());
++            Files.writeString(path, new GsonBuilder().setPrettyPrinting().create().toJson(root));
++         } catch (IOException var12) {
++            src.m_81352_(Component.m_237113_("Could not write " + path + ": " + var12));
++            return 0;
++         }
++
++         src.m_288197_(() -> Component.m_237113_("Wrote " + data.recipes().size() + " entries to " + path), false);
++         return data.recipes().size();
++      }
++   }
++
++   private static String describe(OreRecipe recipe) {
++      String tags = recipe.tags().stream().map(id -> "#" + id).collect(Collectors.joining(", "));
++      String stones = recipe.stones().stream().map(b -> BuiltInRegistries.f_256975_.m_7981_(b).toString()).collect(Collectors.joining(", "));
++      return tags + (!tags.isEmpty() && !stones.isEmpty() ? " " : "") + stones;
++   }
++
+    @Nullable
+    private static BlockPos partyTable(CommandContext<CommandSourceStack> ctx, ServerPlayer sp) {
+       if (sp.m_19907_(8.0, 0.0F, false) instanceof BlockHitResult block) {
+@@ -1197,9 +1495,17 @@
+       ResourceLocation id = questId(quest);
+       QuestData data = ((QuestAttachment)GLMeta.QUEST.type().getOrCreate(sp)).getData(id);
+       data.started = true;
+-
+-      for (Entry<String, QuestRequirement<?, ?>> e : ((Quest)quest.m_203334_()).requirements().entrySet()) {
+-         e.getValue().start(data, sp, e.getKey());
++      YoukaiEntity ch = null;
++
++      for (YoukaiEntity e : sp.m_9236_().m_45976_(YoukaiEntity.class, sp.m_20191_().m_82400_(32.0))) {
++         if (e.m_6095_() == ((Quest)quest.m_203334_()).character()) {
++            ch = e;
++            break;
++         }
++      }
++
++      for (Entry<String, QuestRequirement<?, ?>> ex : ((Quest)quest.m_203334_()).requirements().entrySet()) {
++         ex.getValue().start(data, sp, ch, ex.getKey());
+       }
+ 
+       GensokyoLegacy.HANDLER.toClientPlayer(new QuestStatusToClient(id, data, QuestStatusToClient.Reason.START), sp);

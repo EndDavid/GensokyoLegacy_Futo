@@ -1,0 +1,44 @@
+--- old
++++ new
+@@ -2,6 +2,8 @@
+ 
+ import dev.xkmc.gensokyolegacy.content.block.functional.alchemypot.recipe.AlchemyRecipe;
+ import dev.xkmc.gensokyolegacy.content.entity.behavior.module.EntityInteractions;
++import dev.xkmc.gensokyolegacy.content.item.treasure.OreRecipe;
++import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerClient;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.Quest;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeOffer;
+@@ -42,6 +44,7 @@
+    public static final RecipeType<EntityType<?>> GIFT = RecipeType.create("gensokyolegacy", "gift", (Class)Wrappers.cast(EntityType.class));
+    public static final RecipeType<EntityType<?>> INTERACTION = RecipeType.create("gensokyolegacy", "interaction", (Class)Wrappers.cast(EntityType.class));
+    public static final RecipeType<Holder<Item>> SHELF_OFFER = RecipeType.create("gensokyolegacy", "shelf_offer", (Class)Wrappers.cast(Holder.class));
++   public static final RecipeType<OreRecipe> TREASURE_TOWER = RecipeType.create("gensokyolegacy", "treasure_tower", OreRecipe.class);
+ 
+    public ResourceLocation getPluginUid() {
+       return ID;
+@@ -56,7 +59,8 @@
+             new QuestRewardCategory().init(helper),
+             new PartyGiftCategory().init(helper),
+             new EntityInteractionCategory().init(helper),
+-            new ShelfOfferCategory().init(helper)
++            new ShelfOfferCategory().init(helper),
++            new TreasureTowerCategory().init(helper)
+          }
+       );
+    }
+@@ -74,6 +78,7 @@
+          registration.addRecipes(
+             SHELF_OFFER, BuiltInRegistries.f_257033_.m_203431_(GLTagGen.MORICHIKA_OFFERS).stream().flatMap(set -> set.m_203614_()).toList()
+          );
++         registration.addRecipes(TREASURE_TOWER, TreasureTowerClient.get().recipes());
+       }
+    }
+ 
+@@ -84,5 +89,6 @@
+       registration.addRecipeCatalyst(GLItems.INVITATION_LETTER.asStack(), new RecipeType[]{GIFT});
+       registration.addRecipeCatalyst(Items.f_42572_.m_7968_(), new RecipeType[]{INTERACTION});
+       registration.addRecipeCatalyst(GLFurniture.SHELF.asStack(), new RecipeType[]{SHELF_OFFER});
++      registration.addRecipeCatalyst(GLItems.TREASURE_TOWER.asStack(), new RecipeType[]{TREASURE_TOWER});
+    }
+ }

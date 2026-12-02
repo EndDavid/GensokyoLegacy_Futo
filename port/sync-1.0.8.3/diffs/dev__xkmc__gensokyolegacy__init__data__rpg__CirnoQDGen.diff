@@ -1,0 +1,30 @@
+--- old
++++ new
+@@ -1,6 +1,8 @@
+ package dev.xkmc.gensokyolegacy.init.data.rpg;
+ 
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.DialogOption;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLEntities;
++import java.util.List;
+ import net.minecraft.world.entity.EntityType;
+ 
+ public class CirnoQDGen extends QuestDialogData {
+@@ -13,5 +15,18 @@
+          "I heard you're treating? Then I won't hold back!",
+          "(Trade)"
+       );
++      this.chat(
++         "cirno/chat",
++         (EntityType<?>)GLEntities.CIRNO.get(),
++         List.of(this.homeBound()),
++         this.starterText("start", "Your collection is... rather unique."),
++         this.dialog(
++            "hi",
++            "These frogs are the proof of my training! Don't worry, I'll thaw them out. They've only been frozen for... a few days now?",
++            THINK_ANIMS_ALL,
++            new DialogOption[]{this.option("hi/end", "I'm a little worried about these little guys' future.")}
++         ),
++         1
++      );
+    }
+ }

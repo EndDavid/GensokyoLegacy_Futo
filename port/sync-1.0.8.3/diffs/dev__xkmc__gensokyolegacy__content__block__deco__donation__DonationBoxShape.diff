@@ -1,0 +1,70 @@
+--- old
++++ new
+@@ -3,25 +3,57 @@
+ import dev.xkmc.gensokyolegacy.content.block.base.ShapePathFindBlockMethod;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Direction;
++import net.minecraft.core.Direction.Axis;
++import net.minecraft.core.Direction.AxisDirection;
+ import net.minecraft.world.level.BlockGetter;
+ import net.minecraft.world.level.block.Block;
+ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.phys.shapes.CollisionContext;
+-import net.minecraft.world.phys.shapes.Shapes;
+ import net.minecraft.world.phys.shapes.VoxelShape;
+ 
+ public class DonationBoxShape implements ShapePathFindBlockMethod {
+-   public static final VoxelShape SHAPE_NS = Shapes.m_83110_(
+-      Block.m_49796_(-4.0, 0.0, 0.0, 20.0, 14.0, 16.0), Block.m_49796_(-5.0, 14.0, -1.0, 21.0, 16.0, 17.0)
+-   );
+-   public static final VoxelShape SHAPE_WE = Shapes.m_83110_(
+-      Block.m_49796_(0.0, 0.0, -4.0, 16.0, 14.0, 20.0), Block.m_49796_(-1.0, 14.0, -5.0, 17.0, 16.0, 21.0)
+-   );
++   private final VoxelShape[] northSouth;
++   private final VoxelShape[] westEast;
++
++   public DonationBoxShape() {
++      this(4, 0);
++   }
++
++   public static DonationBoxShape myouren() {
++      return new DonationBoxShape(9, 1);
++   }
++
++   private DonationBoxShape(int depth, int expand) {
++      int lo = -expand;
++      int hi = 16 + expand;
++      this.northSouth = new VoxelShape[]{
++         Block.m_49796_((double)(16 - depth), 0.0, (double)lo, 16.0, 15.0, (double)hi),
++         Block.m_49796_(0.0, 0.0, (double)lo, 16.0, 15.0, (double)hi),
++         Block.m_49796_(0.0, 0.0, (double)lo, (double)depth, 15.0, (double)hi)
++      };
++      this.westEast = new VoxelShape[]{
++         Block.m_49796_((double)lo, 0.0, (double)(16 - depth), (double)hi, 15.0, 16.0),
++         Block.m_49796_((double)lo, 0.0, 0.0, (double)hi, 15.0, 16.0),
++         Block.m_49796_((double)lo, 0.0, 0.0, (double)hi, 15.0, (double)depth)
++      };
++   }
+ 
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+-      return state.m_61143_(HorizontalDirectionalBlock.f_54117_) != Direction.NORTH && state.m_61143_(HorizontalDirectionalBlock.f_54117_) != Direction.SOUTH
+-         ? SHAPE_WE
+-         : SHAPE_NS;
++      boolean z = ((Direction)state.m_61143_(HorizontalDirectionalBlock.f_54117_)).m_122434_() == Axis.Z;
++      VoxelShape[] shapes = z ? this.northSouth : this.westEast;
++      return shapes[index(state)];
++   }
++
++   private static int index(BlockState state) {
++      DonationBoxBlock.Part part = (DonationBoxBlock.Part)state.m_61143_(DonationBoxBlock.PART);
++      if (part == DonationBoxBlock.Part.MIDDLE) {
++         return 1;
++      } else {
++         Direction side = part == DonationBoxBlock.Part.LEFT
++            ? ((Direction)state.m_61143_(HorizontalDirectionalBlock.f_54117_)).m_122428_()
++            : ((Direction)state.m_61143_(HorizontalDirectionalBlock.f_54117_)).m_122427_();
++         return side.m_122421_() == AxisDirection.POSITIVE ? 2 : 0;
++      }
+    }
+ }

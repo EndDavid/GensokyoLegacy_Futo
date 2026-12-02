@@ -1,0 +1,65 @@
+--- old
++++ new
+@@ -6,6 +6,7 @@
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiAnim;
+ import dev.xkmc.gensokyolegacy.content.rpg.action.DialogAction;
+ import dev.xkmc.gensokyolegacy.content.rpg.action.SetTimerAction;
++import dev.xkmc.gensokyolegacy.content.rpg.condition.DailyChanceCondition;
+ import dev.xkmc.gensokyolegacy.content.rpg.condition.HasAdvancementCondition;
+ import dev.xkmc.gensokyolegacy.content.rpg.condition.HasItemCondition;
+ import dev.xkmc.gensokyolegacy.content.rpg.condition.HasQuestCompletedCondition;
+@@ -60,14 +61,16 @@
+    public static final int CHAT_INFO = 100;
+    public static final int CHAT_SPECIAL = 1000;
+    protected static final List<String> THINK_ANIMS = List.of(YoukaiAnim.THINK.trigger());
++   protected static final List<String> THINK_ANIMS_ALL = List.of(YoukaiAnim.THINK.trigger(), YoukaiAnim.THINK_02.trigger());
+    protected static final List<String> AGREE_ANIMS = List.of(YoukaiAnim.AGREE.trigger());
++   protected static final List<String> TALK_ANIMS = YoukaiAnim.TALKS.stream().map(YoukaiAnim::trigger).toList();
+    private final Map<ResourceKey<Dialog>, DataGenHolder<Dialog>> dialogRegistry = new LinkedHashMap<>();
+    private final Map<ResourceKey<DialogStarter>, DataGenHolder<DialogStarter>> starterRegistry = new LinkedHashMap<>();
+    private final Map<ResourceKey<Quest>, DataGenHolder<Quest>> questRegistry = new LinkedHashMap<>();
+    private final Map<ResourceKey<TradeOffer>, DataGenHolder<TradeOffer>> tradeRegistry = new LinkedHashMap<>();
+    private final Map<EntityType<?>, DialogConfig> defaultDialogMap = new LinkedHashMap<>();
+    private final Map<EntityType<?>, GiftDialogData> giftDialogMap = new LinkedHashMap<>();
+-   private final Map<String, List<String>> questAnims = new LinkedHashMap<>();
++   private final Map<String, List<List<String>>> questAnims = new LinkedHashMap<>();
+    private String prefix = "";
+    private final String modid;
+    private final L2Registrate reg;
+@@ -103,13 +106,21 @@
+       this.prefix = prefix;
+    }
+ 
+-   protected void questAnims(String helper, String... triggers) {
+-      this.questAnims.put(this.prefix + "/" + helper, Arrays.asList(triggers));
++   protected void questAnims(String helper, Object... slots) {
++      this.questAnims.put(this.prefix + "/" + helper, Arrays.stream(slots).map(QuestDialogData::animsOf).toList());
++   }
++
++   private static List<String> animsOf(Object slot) {
++      if (slot == null) {
++         return null;
++      } else {
++         return slot instanceof List<?> list ? list.stream().map(String.class::cast).toList() : List.of((String)slot);
++      }
+    }
+ 
+    protected List<String> anims(String helper, int slot, List<String> fallback) {
+-      List<String> triggers = this.questAnims.get(this.prefix + "/" + helper);
+-      return triggers != null && slot < triggers.size() && triggers.get(slot) != null ? List.of(triggers.get(slot)) : fallback;
++      List<List<String>> slots = this.questAnims.get(this.prefix + "/" + helper);
++      return slots != null && slot < slots.size() && slots.get(slot) != null ? slots.get(slot) : fallback;
+    }
+ 
+    public String starterText(String id, String text) {
+@@ -252,6 +263,10 @@
+       return new TimerCondition(key);
+    }
+ 
++   protected DailyChanceCondition dailyChance(String id, double chance) {
++      return new DailyChanceCondition(this.prefix + "/" + id, chance);
++   }
++
+    protected HomeBoundCondition homeBound() {
+       return new HomeBoundCondition();
+    }

@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -10,6 +10,7 @@
+ import java.util.Map.Entry;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.player.Player;
++import org.jetbrains.annotations.Nullable;
+ 
+ @SerialClass
+ public class QuestData {
+@@ -57,11 +58,11 @@
+       }
+    }
+ 
+-   public void start(ServerPlayer sp, Quest quest) {
++   public void start(ServerPlayer sp, Quest quest, @Nullable YoukaiEntity ch) {
+       this.started = true;
+ 
+       for (Entry<String, QuestRequirement<?, ?>> e : quest.requirements().entrySet()) {
+-         e.getValue().start(this, sp, e.getKey());
++         e.getValue().start(this, sp, ch, e.getKey());
+       }
+    }
+ 

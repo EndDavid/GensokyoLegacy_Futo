@@ -1,0 +1,167 @@
+--- old
++++ new
+@@ -3,8 +3,12 @@
+ import com.mojang.datafixers.util.Pair;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.FlatCheckStructure;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.GLSinglePiece;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.SecondaryStructure;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.terrain.TerrainPredicate;
++import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Map;
++import net.minecraft.core.Holder;
+ import net.minecraft.core.Holder.Reference;
+ import net.minecraft.core.HolderSet.Named;
+ import net.minecraft.core.registries.Registries;
+@@ -15,6 +19,7 @@
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
+ import net.minecraft.world.level.levelgen.structure.Structure;
++import net.minecraft.world.level.levelgen.structure.StructureSet;
+ import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride;
+ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
+@@ -27,16 +32,32 @@
+    int maxDepth,
+    List<StructFlatJigsawBuilding.Part> parts,
+    Map<MobCategory, StructureSpawnOverride> spawns,
+-   int heightTolerance,
++   TerrainPredicate terrain,
+    int maxDistanceFromCenter,
+-   int safetyRadius
++   int safetyRadius,
++   Role role
+ ) implements StructBuilding {
++   public StructFlatJigsawBuilding(
++      int maxDepth,
++      List<StructFlatJigsawBuilding.Part> parts,
++      Map<MobCategory, StructureSpawnOverride> spawns,
++      TerrainPredicate terrain,
++      int maxDistanceFromCenter,
++      int safetyRadius
++   ) {
++      this(maxDepth, parts, spawns, terrain, maxDistanceFromCenter, safetyRadius, Role.PRIMARY);
++   }
++
++   public static StructFlatJigsawBuilding.Builder builder(int maxDepth) {
++      return new StructFlatJigsawBuilding.Builder(maxDepth);
++   }
++
+    @Override
+    public void registerTemplatePools(BootstapContext<StructureTemplatePool> ctx, ResourceLocation id) {
+       for (StructFlatJigsawBuilding.Part e : this.parts) {
+          ResourceLocation pid = id.m_266382_("/" + e.id);
+          Reference<StructureTemplatePool> empty = ctx.m_255420_(Registries.f_256948_)
+-            .m_255043_(ResourceKey.m_135785_(Registries.f_256948_, new ResourceLocation("minecraft", "empty")));
++            .m_255043_(ResourceKey.m_135785_(Registries.f_256948_, ResourceLocation.withDefaultNamespace("empty")));
+          Reference<StructureProcessorList> list = ctx.m_255420_(Registries.f_257011_).m_255043_(ResourceKey.m_135785_(Registries.f_257011_, pid));
+          Projection proj = e.rigid() ? Projection.RIGID : Projection.TERRAIN_MATCHING;
+          ctx.m_255272_(
+@@ -57,21 +78,93 @@
+    public void registerStructure(BootstapContext<Structure> ctx, ResourceLocation id, Named<Biome> biome, SetContext set) {
+       Reference<StructureTemplatePool> pool = ctx.m_255420_(Registries.f_256948_)
+          .m_255043_(ResourceKey.m_135785_(Registries.f_256948_, id.m_266382_("/" + this.parts().get(0).id())));
+-      ctx.m_255272_(
+-         ResourceKey.m_135785_(Registries.f_256944_, id),
+-         new FlatCheckStructure(
+-            new StructureSettings(biome, this.spawns(), Decoration.UNDERGROUND_DECORATION, TerrainAdjustment.BEARD_THIN),
+-            pool,
+-            this.maxDepth(),
+-            false,
+-            this.maxDistanceFromCenter(),
+-            this.heightTolerance(),
+-            StructBuilding.setRef(set),
+-            this.safetyRadius(),
+-            set.setIndex(),
+-            set.setCount()
+-         )
++      StructureSettings settings = new StructureSettings(
++         biome, this.spawns(), Decoration.UNDERGROUND_DECORATION, this.terrain().needsBeardifier() ? TerrainAdjustment.NONE : TerrainAdjustment.BEARD_THIN
+       );
++      Holder<StructureSet> ref = StructBuilding.setRef(set);
++      if (this.role == Role.SECONDARY) {
++         ctx.m_255272_(
++            ResourceKey.m_135785_(Registries.f_256944_, id),
++            new SecondaryStructure(settings, pool, this.maxDepth(), false, this.maxDistanceFromCenter(), this.terrain(), ref, set.setIndex(), set.setCount())
++         );
++      } else {
++         ctx.m_255272_(
++            ResourceKey.m_135785_(Registries.f_256944_, id),
++            new FlatCheckStructure(
++               settings, pool, this.maxDepth(), false, this.maxDistanceFromCenter(), this.terrain(), ref, this.safetyRadius(), set.setIndex(), set.setCount()
++            )
++         );
++      }
++   }
++
++   public static class Builder {
++      private final int maxDepth;
++      private final List<StructFlatJigsawBuilding.Part> parts = new ArrayList<>();
++      private Map<MobCategory, StructureSpawnOverride> spawns = Map.of();
++      private TerrainPredicate terrain;
++      private int maxDistanceFromCenter;
++      private int safetyRadius;
++      private Role role = Role.PRIMARY;
++
++      private Builder(int maxDepth) {
++         this.maxDepth = maxDepth;
++      }
++
++      public StructFlatJigsawBuilding.Builder part(String id, boolean rigid) {
++         return this.part(id, rigid, List.of());
++      }
++
++      public StructFlatJigsawBuilding.Builder part(String id, boolean rigid, List<StructureProcessor> processors) {
++         this.parts.add(new StructFlatJigsawBuilding.Part(id, rigid, processors));
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder rigid(String... ids) {
++         for (String id : ids) {
++            this.part(id, true);
++         }
++
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder flexible(String... ids) {
++         for (String id : ids) {
++            this.part(id, false);
++         }
++
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder spawns(Map<MobCategory, StructureSpawnOverride> spawns) {
++         this.spawns = spawns;
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder terrain(TerrainPredicate terrain) {
++         this.terrain = terrain;
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder maxDistanceFromCenter(int maxDistanceFromCenter) {
++         this.maxDistanceFromCenter = maxDistanceFromCenter;
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder safetyRadius(int safetyRadius) {
++         this.safetyRadius = safetyRadius;
++         return this;
++      }
++
++      public StructFlatJigsawBuilding.Builder role(Role role) {
++         this.role = role;
++         return this;
++      }
++
++      public StructFlatJigsawBuilding build() {
++         return new StructFlatJigsawBuilding(
++            this.maxDepth, List.copyOf(this.parts), this.spawns, this.terrain, this.maxDistanceFromCenter, this.safetyRadius, this.role
++         );
++      }
+    }
+ 
+    public static record Part(String id, boolean rigid, List<StructureProcessor> processors) {

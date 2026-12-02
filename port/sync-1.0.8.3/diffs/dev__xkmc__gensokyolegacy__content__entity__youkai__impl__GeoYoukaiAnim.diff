@@ -1,0 +1,110 @@
+--- old
++++ new
+@@ -14,6 +14,7 @@
+ public interface GeoYoukaiAnim extends GeoEntity {
+    RawAnimation BLINK = RawAnimation.begin().thenLoop("wink");
+    byte ANIM_EVENT_BASE = 71;
++   byte ANIM_EVENT_STOP = 120;
+    String ANIM_CONTROLLER = "main";
+    String ONE_SHOT_CONTROLLER = "one_shot";
+    String WINK_CONTROLLER = "wink";
+@@ -27,6 +28,10 @@
+       return Optional.empty();
+    }
+ 
++   default int tradeIntroTicks() {
++      return 0;
++   }
++
+    PlayState stateAnimController(AnimationState<?> var1);
+ 
+    default boolean hasBlinkAnim() {
+@@ -38,15 +43,35 @@
+          controllers.add(new AnimationController[]{new AnimationController(this, "wink", 0, e -> e.setAndContinue(BLINK))});
+       }
+ 
+-      controllers.add(new AnimationController[]{new AnimationController(this, "main", 5, this::stateAnimController)});
+-      AnimationController<GeoEntity> oneShot = this.oneShotController();
++      controllers.add(new AnimationController[]{new AnimationController(this, "main", 5, this::loopController)});
++      OneShotController oneShot = this.oneShotController();
+       this.addTriggerableAnims(oneShot);
+       controllers.add(new AnimationController[]{oneShot});
+    }
+ 
+-   default AnimationController<GeoEntity> oneShotController() {
+-      AnimationController<GeoEntity> controller = new AnimationController(this, "one_shot", 5, this::oneShotAnimController);
+-      return controller.receiveTriggeredAnimations();
++   default PlayState loopController(AnimationState<?> event) {
++      if (this.oneShot().map(OneShotController::consumeFinished).orElse(false)) {
++         event.resetCurrentAnimation();
++      }
++
++      return this.stateAnimController(event);
++   }
++
++   default OneShotController oneShotController() {
++      return new OneShotController(this, 5, this::oneShotAnimController).receiveTriggeredAnimations();
++   }
++
++   default Optional<OneShotController> oneShot() {
++      LivingEntity self = (LivingEntity)this;
++      if (!self.m_9236_().m_5776_()) {
++         return Optional.empty();
++      } else {
++         AnimationController<?> controller = (AnimationController<?>)this.getAnimatableInstanceCache()
++            .getManagerForId((long)self.m_19879_())
++            .getAnimationControllers()
++            .get("one_shot");
++         return controller instanceof OneShotController c ? Optional.of(c) : Optional.empty();
++      }
+    }
+ 
+    default PlayState oneShotAnimController(AnimationState<?> event) {
+@@ -63,6 +88,13 @@
+       LivingEntity self = (LivingEntity)this;
+       if (!self.m_9236_().m_5776_()) {
+          self.m_9236_().m_7605_(self, (byte)(71 + anim.ordinal()));
++      }
++   }
++
++   default void broadcastStopAnim() {
++      LivingEntity self = (LivingEntity)this;
++      if (!self.m_9236_().m_5776_()) {
++         self.m_9236_().m_7605_(self, (byte)120);
+       }
+    }
+ 
+@@ -84,18 +116,23 @@
+    }
+ 
+    default boolean handleAnimEvent(byte id) {
+-      int ord = id - 71;
+-      YoukaiAnim[] values = YoukaiAnim.values();
+-      if (ord >= 0 && ord < values.length) {
+-         YoukaiAnim anim = values[ord];
+-         if (this.getAnim(anim).isEmpty()) {
++      if (id == 120) {
++         this.oneShot().ifPresent(OneShotController::releaseHeld);
++         return true;
++      } else {
++         int ord = id - 71;
++         YoukaiAnim[] values = YoukaiAnim.values();
++         if (ord >= 0 && ord < values.length) {
++            YoukaiAnim anim = values[ord];
++            if (this.getAnim(anim).isEmpty()) {
++               return false;
++            } else {
++               this.triggerAnim(anim);
++               return true;
++            }
++         } else {
+             return false;
+-         } else {
+-            this.triggerAnim(anim);
+-            return true;
+          }
+-      } else {
+-         return false;
+       }
+    }
+ 

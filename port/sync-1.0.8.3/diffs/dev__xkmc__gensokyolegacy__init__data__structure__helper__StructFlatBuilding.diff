@@ -1,0 +1,89 @@
+--- old
++++ new
+@@ -3,8 +3,11 @@
+ import com.mojang.datafixers.util.Pair;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.FlatCheckStructure;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.GLSinglePiece;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.SecondaryStructure;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.terrain.TerrainPredicate;
+ import java.util.List;
+ import java.util.Map;
++import net.minecraft.core.Holder;
+ import net.minecraft.core.Holder.Reference;
+ import net.minecraft.core.HolderSet.Named;
+ import net.minecraft.core.registries.Registries;
+@@ -15,6 +18,7 @@
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
+ import net.minecraft.world.level.levelgen.structure.Structure;
++import net.minecraft.world.level.levelgen.structure.StructureSet;
+ import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride;
+ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
+@@ -24,12 +28,27 @@
+ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
+ 
+ public record StructFlatBuilding(
+-   List<StructureProcessor> processors, Map<MobCategory, StructureSpawnOverride> spawns, int heightTolerance, int maxDistanceFromCenter, int safetyRadius
++   List<StructureProcessor> processors,
++   Map<MobCategory, StructureSpawnOverride> spawns,
++   TerrainPredicate terrain,
++   int maxDistanceFromCenter,
++   int safetyRadius,
++   Role role
+ ) implements StructBuilding {
++   public StructFlatBuilding(
++      List<StructureProcessor> processors,
++      Map<MobCategory, StructureSpawnOverride> spawns,
++      TerrainPredicate terrain,
++      int maxDistanceFromCenter,
++      int safetyRadius
++   ) {
++      this(processors, spawns, terrain, maxDistanceFromCenter, safetyRadius, Role.PRIMARY);
++   }
++
+    @Override
+    public void registerTemplatePools(BootstapContext<StructureTemplatePool> ctx, ResourceLocation id) {
+       Reference<StructureTemplatePool> empty = ctx.m_255420_(Registries.f_256948_)
+-         .m_255043_(ResourceKey.m_135785_(Registries.f_256948_, new ResourceLocation("minecraft", "empty")));
++         .m_255043_(ResourceKey.m_135785_(Registries.f_256948_, ResourceLocation.withDefaultNamespace("empty")));
+       Reference<StructureProcessorList> list = ctx.m_255420_(Registries.f_257011_).m_255043_(ResourceKey.m_135785_(Registries.f_257011_, id));
+       ctx.m_255272_(
+          ResourceKey.m_135785_(Registries.f_256948_, id), new StructureTemplatePool(empty, List.of(Pair.of(new GLSinglePiece(id, list, Projection.RIGID), 1)))
+@@ -44,20 +63,22 @@
+    @Override
+    public void registerStructure(BootstapContext<Structure> ctx, ResourceLocation id, Named<Biome> biome, SetContext set) {
+       Reference<StructureTemplatePool> pool = ctx.m_255420_(Registries.f_256948_).m_255043_(ResourceKey.m_135785_(Registries.f_256948_, id));
+-      ctx.m_255272_(
+-         ResourceKey.m_135785_(Registries.f_256944_, id),
+-         new FlatCheckStructure(
+-            new StructureSettings(biome, this.spawns(), Decoration.UNDERGROUND_DECORATION, TerrainAdjustment.BEARD_THIN),
+-            pool,
+-            1,
+-            false,
+-            this.maxDistanceFromCenter(),
+-            this.heightTolerance(),
+-            StructBuilding.setRef(set),
+-            this.safetyRadius(),
+-            set.setIndex(),
+-            set.setCount()
+-         )
++      StructureSettings settings = new StructureSettings(
++         biome, this.spawns(), Decoration.UNDERGROUND_DECORATION, this.terrain().needsBeardifier() ? TerrainAdjustment.NONE : TerrainAdjustment.BEARD_THIN
+       );
++      Holder<StructureSet> ref = StructBuilding.setRef(set);
++      if (this.role == Role.SECONDARY) {
++         ctx.m_255272_(
++            ResourceKey.m_135785_(Registries.f_256944_, id),
++            new SecondaryStructure(settings, pool, 1, false, this.maxDistanceFromCenter(), this.terrain(), ref, set.setIndex(), set.setCount())
++         );
++      } else {
++         ctx.m_255272_(
++            ResourceKey.m_135785_(Registries.f_256944_, id),
++            new FlatCheckStructure(
++               settings, pool, 1, false, this.maxDistanceFromCenter(), this.terrain(), ref, this.safetyRadius(), set.setIndex(), set.setCount()
++            )
++         );
++      }
+    }
+ }

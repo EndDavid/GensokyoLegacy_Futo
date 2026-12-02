@@ -1,0 +1,1 @@
+dev/xkmc/gensokyolegacy/content/rpg/trade/IClientOffer.java

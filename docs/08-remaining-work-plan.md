@@ -203,6 +203,12 @@ Forge 47.4.10 补丁（本地 Forge jar 反编译）：
 
 1. `RegistryObject#lookup()` 只查 `BuiltInRegistries`，导致 mod 自建 registry（`l2screentracker:item_source`）的条目永远"not present" → 所有 hakkero/talisman/doll 菜单打不开。已改为同时查 `RegistryManager.OWN`。
 2. registrate `MenuBuilder` 对所有菜单注册 vanilla `MenuType`，而 PortingLib 的扩展打开包只认 `ExtendedScreenHandlerType` → doll/trade 菜单静默不打开。已按"是否带附加数据"区分注册；Hakkero/Talisman 保持 vanilla 类型。
-3. 4 个 synced datapack registry（dialog/dialog_starter/quest/trade）的自引用 codec 无法被 Fabric 登录包解码 → 专服加入即断线。已改为 local registry（两端从 mod 资源各自加载；服务端专属 datapack 修改不再下发，已记录限制）。
+3. 4 个 synced datapack registry（dialog/dialog_starter/quest/trade）的自引用 codec 无法被 Fabric 登录包解码 → 专服加入即断线。**最终修复（2026-12-02）**：`Dialog.HOLDER` 改为懒解码 holder（`LazyDialogHolder`，id 解码不要求注册表），注册表恢复 synced；同时修好了"与灵梦对话崩溃（Missing registry: quest）"。详见 `docs/audit/N-dialog-crash-fix.md`。
 
 **结论**：计划内 A/B/C/D/H/I 已完成（H 余 1 项无法自动化）；E/F 判定不立项；G 为外部阻塞。
+
+---
+
+## 8. 后续：上游 1.0.8.3 同步
+
+本计划中的剩余项（A–I）完成后，上游已发布 1.0.8.3（新增 4 个角色、11 物品、24 方块、结构生成重构、Treasure Tower/Basket 等）。同步准备与分阶段执行计划见 [09-sync-1.0.8.3-plan.md](09-sync-1.0.8.3-plan.md)，原始 diff 数据在 `port/sync-1.0.8.3/`。

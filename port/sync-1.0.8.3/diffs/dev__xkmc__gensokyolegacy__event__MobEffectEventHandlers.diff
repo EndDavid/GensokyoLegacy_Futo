@@ -1,0 +1,30 @@
+--- old
++++ new
+@@ -1,6 +1,7 @@
+ package dev.xkmc.gensokyolegacy.event;
+ 
+ import dev.xkmc.gensokyolegacy.content.effect.DrowningEffect;
++import dev.xkmc.gensokyolegacy.content.effect.HakureiBlessEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.StunEffect;
+ import dev.xkmc.gensokyolegacy.content.entity.characters.maiden.MaidenEntity;
+ import dev.xkmc.gensokyolegacy.content.item.character.KoishiHatItem;
+@@ -17,6 +18,7 @@
+ import net.minecraftforge.event.entity.living.LivingAttackEvent;
+ import net.minecraftforge.event.entity.living.LivingDamageEvent;
+ import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Tick;
++import net.minecraftforge.event.entity.living.LivingEvent.LivingVisibilityEvent;
+ import net.minecraftforge.eventbus.api.SubscribeEvent;
+ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+ 
+@@ -63,6 +65,11 @@
+    }
+ 
+    @SubscribeEvent
++   public static void onVisibility(LivingVisibilityEvent event) {
++      HakureiBlessEffect.onVisibility(event);
++   }
++
++   @SubscribeEvent
+    public static void onAttack(LivingAttackEvent event) {
+       if (event.getSource().m_7639_() instanceof LivingEntity le && le instanceof Player player) {
+          removeKoishi(player);

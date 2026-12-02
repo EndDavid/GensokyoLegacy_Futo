@@ -1,0 +1,98 @@
+--- old
++++ new
+@@ -5,10 +5,9 @@
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.QuestReward;
+ import java.util.ArrayList;
+ import java.util.LinkedHashMap;
+-import java.util.LinkedHashSet;
+ import java.util.List;
+-import java.util.Set;
+ import net.minecraft.core.Holder;
++import net.minecraft.resources.ResourceKey;
+ import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.util.Mth;
+@@ -31,31 +30,37 @@
+    private LootReader() {
+    }
+ 
+-   public static LinkedHashMap<ResourceLocation, ArrayList<LootDrop>> questRewards(MinecraftServer server) {
++   public static LinkedHashMap<ResourceLocation, QuestLoot> questRewards(MinecraftServer server) {
+       LootDataManager registries = server.m_278653_();
+-      Set<ResourceLocation> tables = new LinkedHashSet<>();
++      LinkedHashMap<ResourceLocation, QuestLoot> ans = new LinkedHashMap<>();
+ 
+       for (Holder<Quest> quest : CodecRegistry.QUEST.getAll(server.m_206579_()).toList()) {
+-         for (QuestReward<?> reward : ((Quest)quest.m_203334_()).rewards()) {
+-            if (reward instanceof LootTableReward loot) {
+-               tables.add(loot.table());
++         ResourceKey<Quest> key = (ResourceKey<Quest>)quest.m_203543_().orElse(null);
++         if (key != null) {
++            List<RewardRule> rules = new ArrayList<>();
++            ArrayList<LootDrop> drops = new ArrayList<>();
++
++            for (QuestReward<?> reward : ((Quest)quest.m_203334_()).rewards()) {
++               if (reward instanceof LootTableReward loot) {
++                  LootReader.TableLoot table = of(loot.table(), registries);
++                  rules.add(table.rule());
++                  drops.addAll(table.drops());
++               }
++            }
++
++            if (!rules.isEmpty()) {
++               ans.put(key.m_135782_(), new QuestLoot(RewardRule.combine(rules), drops));
+             }
+          }
+-      }
+-
+-      LinkedHashMap<ResourceLocation, ArrayList<LootDrop>> ans = new LinkedHashMap<>();
+-
+-      for (ResourceLocation table : tables) {
+-         ans.put(table, of(table, registries));
+       }
+ 
+       return ans;
+    }
+ 
+-   public static ArrayList<LootDrop> of(ResourceLocation id, LootDataResolver registries) {
++   private static LootReader.TableLoot of(ResourceLocation id, LootDataResolver registries) {
+       LootTable table = registries.m_278676_(id);
+       if (table == LootTable.f_79105_) {
+-         return new ArrayList<>();
++         return new LootReader.TableLoot(RewardRule.MIXED, new ArrayList<>());
+       } else {
+          ArrayList<LootDrop> drops = new ArrayList<>();
+ 
+@@ -63,7 +68,23 @@
+             readPool(pool, drops);
+          }
+ 
+-         return drops;
++         return new LootReader.TableLoot(rule(table), drops);
++      }
++   }
++
++   private static RewardRule rule(LootTable table) {
++      if (table.f_79109_.isEmpty()) {
++         return RewardRule.MIXED;
++      } else if (table.f_79109_.size() > 1) {
++         for (LootPool pool : table.f_79109_) {
++            if (pool.f_79023_.length > 1) {
++               return RewardRule.MIXED;
++            }
++         }
++
++         return RewardRule.ALL;
++      } else {
++         return ((LootPool)table.f_79109_.get(0)).f_79023_.length > 1 ? RewardRule.RANDOM : RewardRule.ALL;
+       }
+    }
+ 
+@@ -154,4 +175,7 @@
+ 
+    private static record Range(int min, int max) {
+    }
++
++   private static record TableLoot(RewardRule rule, ArrayList<LootDrop> drops) {
++   }
+ }

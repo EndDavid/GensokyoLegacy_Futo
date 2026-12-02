@@ -45,6 +45,12 @@ public record DialogStarter(
 			Codec.BOOL.optionalFieldOf("override", false).forGetter(DialogStarter::override)
 	).apply(i, DialogStarter::new));
 
+	/**
+	 * Registry reference for a starter. <b>Not used inside any registry element codec</b>: like the
+	 * old {@code Dialog.HOLDER} it would need the starter registry while it is still being decoded.
+	 * If a codec ever needs a starter reference, use the lazy pattern from
+	 * {@link LazyDialogHolder#of(net.minecraft.resources.ResourceLocation)} instead.
+	 */
 	public static final Codec<Holder<DialogStarter>> HOLDER = RegistryFileCodec.create(CodecRegistry.Keys.STARTER, CODEC);
 
 }

@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -2,10 +2,12 @@
+ 
+ import com.mojang.serialization.Codec;
+ import com.mojang.serialization.codecs.RecordCodecBuilder;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.QuestCondition;
+ import java.util.List;
+ import net.minecraft.network.chat.Component;
++import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.util.RandomSource;
+ import org.jetbrains.annotations.Nullable;
+ 
+@@ -54,7 +56,7 @@
+ 
+    @Nullable
+    @Override
+-   public OptionResult resolve(@Nullable RandomSource random) {
++   public OptionResult resolve(ServerPlayer sp, YoukaiEntity ch, @Nullable RandomSource random) {
+       return random == null ? null : this.roll(random);
+    }
+ }

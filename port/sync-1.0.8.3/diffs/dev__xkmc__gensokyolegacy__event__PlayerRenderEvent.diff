@@ -1,0 +1,149 @@
+--- old
++++ new
+@@ -1,25 +1,20 @@
+ package dev.xkmc.gensokyolegacy.event;
+ 
+ import com.mojang.blaze3d.vertex.PoseStack;
+-import com.mojang.blaze3d.vertex.VertexConsumer;
+-import com.mojang.blaze3d.vertex.PoseStack.Pose;
+ import dev.xkmc.gensokyolegacy.content.attachment.doll.DollAttachment;
+ import dev.xkmc.gensokyolegacy.content.attachment.doll.DollRosterToClient;
++import dev.xkmc.gensokyolegacy.content.client.render.RopeRenderer;
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.DollEntity;
+ import dev.xkmc.gensokyolegacy.content.item.glove.client.GloveDollHover;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+ import java.util.ArrayList;
+ import java.util.List;
+ import net.minecraft.client.Minecraft;
+-import net.minecraft.client.renderer.LightTexture;
+ import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+-import net.minecraft.core.BlockPos;
+-import net.minecraft.util.Mth;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.Level;
+-import net.minecraft.world.level.LightLayer;
+ import net.minecraft.world.phys.Vec3;
+ import net.minecraftforge.api.distmarker.Dist;
+ import net.minecraftforge.client.event.RenderLevelStageEvent;
+@@ -29,10 +24,6 @@
+ 
+ @EventBusSubscriber({Dist.CLIENT})
+ public class PlayerRenderEvent {
+-   private static final double SAG = 0.15;
+-   private static final double SEGMENTS_PER_BLOCK = 2.0;
+-   private static final float LEASH_WIDTH = 0.025F;
+-
+    @SubscribeEvent
+    public static void onRenderLevelStage(RenderLevelStageEvent event) {
+       if (event.getStage() == Stage.AFTER_ENTITIES) {
+@@ -49,15 +40,15 @@
+    }
+ 
+    public static void renderLinks(PoseStack pose, BufferSource buffers, Vec3 origin, Player player, List<DollEntity> dolls, float partialTick) {
+-      Vec3 from = renderPos(player, partialTick);
++      Vec3 from = RopeRenderer.renderPos(player, partialTick);
+       double x0 = from.f_82479_ - origin.f_82479_;
+       double y0 = from.f_82480_ + (double)player.m_20206_() * 0.5 - origin.f_82480_;
+       double z0 = from.f_82481_ - origin.f_82481_;
+       RenderType leash = RenderType.m_110475_();
+ 
+       for (DollEntity doll : dolls) {
+-         Vec3 to = renderPos(doll, partialTick);
+-         leash(
++         Vec3 to = RopeRenderer.renderPos(doll, partialTick);
++         RopeRenderer.rope(
+             pose,
+             buffers.m_6299_(leash),
+             x0,
+@@ -66,85 +57,12 @@
+             to.f_82479_ - origin.f_82479_,
+             to.f_82480_ + (double)doll.m_20206_() * 0.5 - origin.f_82480_,
+             to.f_82481_ - origin.f_82481_,
+-            blockLight(player, partialTick),
+-            skyLight(player, partialTick),
+-            blockLight(doll, partialTick),
+-            skyLight(doll, partialTick),
++            RopeRenderer.blockLight(player, partialTick),
++            RopeRenderer.skyLight(player, partialTick),
++            RopeRenderer.blockLight(doll, partialTick),
++            RopeRenderer.skyLight(doll, partialTick),
+             doll.getColor().m_41071_()
+          );
+-      }
+-   }
+-
+-   private static int blockLight(Entity entity, float partialTick) {
+-      return entity.m_6060_() ? 15 : entity.m_9236_().m_45517_(LightLayer.BLOCK, eyePos(entity, partialTick));
+-   }
+-
+-   private static int skyLight(Entity entity, float partialTick) {
+-      return entity.m_9236_().m_45517_(LightLayer.SKY, eyePos(entity, partialTick));
+-   }
+-
+-   private static BlockPos eyePos(Entity entity, float partialTick) {
+-      return BlockPos.m_274446_(entity.m_20299_(partialTick));
+-   }
+-
+-   private static Vec3 renderPos(Entity entity, float partialTick) {
+-      return new Vec3(
+-         Mth.m_14139_((double)partialTick, entity.f_19790_, entity.m_20185_()),
+-         Mth.m_14139_((double)partialTick, entity.f_19791_, entity.m_20186_()),
+-         Mth.m_14139_((double)partialTick, entity.f_19792_, entity.m_20189_())
+-      );
+-   }
+-
+-   private static void leash(
+-      PoseStack pose,
+-      VertexConsumer vc,
+-      double x0,
+-      double y0,
+-      double z0,
+-      double x1,
+-      double y1,
+-      double z1,
+-      int blockLight0,
+-      int skyLight0,
+-      int blockLight1,
+-      int skyLight1,
+-      int rgb
+-   ) {
+-      float red = (float)(rgb >> 16 & 0xFF) / 255.0F;
+-      float green = (float)(rgb >> 8 & 0xFF) / 255.0F;
+-      float blue = (float)(rgb & 0xFF) / 255.0F;
+-      double dx = x1 - x0;
+-      double dz = z1 - z0;
+-      double span = (double)Mth.m_14116_((float)(dx * dx + dz * dz));
+-      double sag = span * 0.15;
+-      int steps = Mth.m_14045_((int)(span * 2.0) + 2, 4, 32);
+-      double ox = span < 1.0E-5 ? 0.0 : dz / span * 0.025F / 2.0;
+-      double oz = span < 1.0E-5 ? 0.0 : dx / span * 0.025F / 2.0;
+-      Pose mat = pose.m_85850_();
+-
+-      for (int pass = 0; pass < 2; pass++) {
+-         boolean reverse = pass == 1;
+-
+-         for (int i = 0; i <= steps; i++) {
+-            int index = reverse ? steps - i : i;
+-            double t = (double)index / (double)steps;
+-            int light = LightTexture.m_109885_(
+-               (int)Mth.m_14139_(t, (double)blockLight0, (double)blockLight1), (int)Mth.m_14139_(t, (double)skyLight0, (double)skyLight1)
+-            );
+-            double x = Mth.m_14139_(t, x0, x1);
+-            double y = Mth.m_14139_(t, y0, y1) - sag * 4.0 * t * (1.0 - t);
+-            double z = Mth.m_14139_(t, z0, z1);
+-            float shade = index % 2 == (reverse ? 1 : 0) ? 0.7F : 1.0F;
+-            float up = reverse ? 0.0F : 0.025F;
+-            vc.m_252986_(mat.m_252922_(), (float)(x - ox), (float)(y + (double)up), (float)(z + oz))
+-               .m_85950_(red * shade, green * shade, blue * shade, 1.0F)
+-               .m_85969_(light)
+-               .m_5752_();
+-            vc.m_252986_(mat.m_252922_(), (float)(x + ox), (float)(y + 0.025F - (double)up), (float)(z - oz))
+-               .m_85950_(red * shade, green * shade, blue * shade, 1.0F)
+-               .m_85969_(light)
+-               .m_5752_();
+-         }
+       }
+    }
+ 

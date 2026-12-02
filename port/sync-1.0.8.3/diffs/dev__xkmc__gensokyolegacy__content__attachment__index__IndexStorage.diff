@@ -1,0 +1,53 @@
+--- old
++++ new
+@@ -4,9 +4,15 @@
+ import dev.xkmc.l2serial.serialization.SerialClass;
+ import dev.xkmc.l2serial.serialization.SerialClass.SerialField;
+ import dev.xkmc.l2serial.serialization.codec.TagCodec;
++import java.util.Collections;
+ import java.util.LinkedHashMap;
++import java.util.Map;
++import java.util.UUID;
++import net.minecraft.core.BlockPos;
+ import net.minecraft.nbt.CompoundTag;
++import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.server.level.ServerLevel;
++import org.jetbrains.annotations.Nullable;
+ 
+ @SerialClass
+ public class IndexStorage extends BaseSavedData<IndexStorage> {
+@@ -14,6 +20,8 @@
+    private ServerLevel level;
+    @SerialField
+    private final LinkedHashMap<StructureKey, StructureRefData> structureData = new LinkedHashMap<>();
++   @SerialField
++   private final LinkedHashMap<UUID, MissingTowerState> missingTowers = new LinkedHashMap<>();
+ 
+    private static IndexStorage load(CompoundTag tag) {
+       return (IndexStorage)TagCodec.fromTag(tag, IndexStorage.class, new IndexStorage(), f -> true);
+@@ -36,4 +44,25 @@
+    public void remove(StructureKey key) {
+       this.structureData.remove(key);
+    }
++
++   public Map<UUID, MissingTowerState> towers() {
++      return Collections.unmodifiableMap(this.missingTowers);
++   }
++
++   @Nullable
++   public MissingTowerState getTower(UUID id) {
++      return this.missingTowers.get(id);
++   }
++
++   public MissingTowerState createTower(UUID id, ResourceLocation quest, ServerLevel level, BlockPos origin) {
++      return this.missingTowers.computeIfAbsent(id, k -> MissingTowerManager.create(quest, level, origin));
++   }
++
++   public void putTower(UUID id, MissingTowerState state) {
++      this.missingTowers.put(id, state);
++   }
++
++   public void removeTower(UUID id) {
++      this.missingTowers.remove(id);
++   }
+ }

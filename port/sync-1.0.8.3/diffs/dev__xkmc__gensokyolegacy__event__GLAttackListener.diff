@@ -1,0 +1,50 @@
+--- old
++++ new
+@@ -2,9 +2,11 @@
+ 
+ import dev.xkmc.danmakuapi.init.data.DanmakuDamageTypes;
+ import dev.xkmc.gensokyolegacy.content.effect.DanmakuRetaliateEffect;
++import dev.xkmc.gensokyolegacy.content.effect.HakureiBlessEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.MiasmaEffect;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
+ import dev.xkmc.gensokyolegacy.content.item.character.TouhouHatItem;
++import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollItem;
+ import dev.xkmc.gensokyolegacy.content.item.talisman.core.TalismanCurioItem;
+ import dev.xkmc.gensokyolegacy.init.data.GLModConfig;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLEffects;
+@@ -12,10 +14,12 @@
+ import dev.xkmc.l2damagetracker.contents.attack.AttackListener;
+ import dev.xkmc.l2damagetracker.contents.attack.DamageModifier;
+ import net.minecraft.world.damagesource.DamageSource;
++import net.minecraft.world.damagesource.DamageTypes;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.animal.Cat;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.item.ItemStack;
++import net.minecraftforge.event.entity.living.LivingAttackEvent;
+ 
+ public class GLAttackListener implements AttackListener {
+    public void onAttack(AttackCache cache, ItemStack weapon) {
+@@ -28,6 +32,14 @@
+       }
+ 
+       LivingEntity target = cache.getAttackTarget();
++      LivingAttackEvent attack = cache.getLivingAttackEvent();
++      if (attack != null
++         && attack.getSource().m_276093_(DamageTypes.f_268464_)
++         && cache.getAttacker() instanceof Player player
++         && DevilScrollItem.isSuperhuman(player)) {
++         target.f_19802_ = 0;
++      }
++
+       boolean blocked = TalismanCurioItem.testAny(target, ctx -> ctx.paper().onAttacked(ctx, cache));
+       TalismanCurioItem.syncSpentTalismans(target);
+       if (blocked && cache.getLivingAttackEvent() != null) {
+@@ -37,6 +49,7 @@
+ 
+    public void onDamage(AttackCache cache, ItemStack weapon) {
+       LivingEntity target = cache.getAttackTarget();
++      HakureiBlessEffect.onDamage(cache);
+       TalismanCurioItem.iterate(target, ctx -> ctx.paper().onDamaged(ctx, cache));
+       TalismanCurioItem.syncSpentTalismans(target);
+       DamageSource source = cache.getLivingDamageEvent().getSource();

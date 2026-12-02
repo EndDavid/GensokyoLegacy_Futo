@@ -1,0 +1,58 @@
+--- old
++++ new
+@@ -1,6 +1,7 @@
+ package dev.xkmc.gensokyolegacy.content.ui.util;
+ 
+ import dev.xkmc.gensokyolegacy.util.GuiSprites;
++import java.util.function.BooleanSupplier;
+ import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.gui.components.Button.OnPress;
+@@ -10,32 +11,27 @@
+ public class SpriteButton extends Button {
+    private final ResourceLocation normal;
+    private final ResourceLocation hover;
+-   private final ResourceLocation pressed;
+-   private boolean isDown;
++   private final ResourceLocation disabled;
++   private final BooleanSupplier selected;
+ 
+-   public SpriteButton(ResourceLocation normal, ResourceLocation hover, ResourceLocation pressed, int x, int y, int w, int h, OnPress onPress) {
++   public SpriteButton(ResourceLocation normal, ResourceLocation hover, ResourceLocation disabled, int x, int y, int w, int h, OnPress onPress) {
++      this(normal, hover, disabled, x, y, w, h, () -> false, onPress);
++   }
++
++   public SpriteButton(
++      ResourceLocation normal, ResourceLocation hover, ResourceLocation disabled, int x, int y, int w, int h, BooleanSupplier selected, OnPress onPress
++   ) {
+       super(x, y, w, h, Component.m_237119_(), onPress, f_252438_);
+       this.normal = normal;
+       this.hover = hover;
+-      this.pressed = pressed;
++      this.disabled = disabled;
++      this.selected = selected;
+    }
+ 
+    protected void m_87963_(GuiGraphics g, int mx, int my, float pt) {
+-      if (!this.m_198029_()) {
+-         this.isDown = false;
+-      }
+-
+-      ResourceLocation tex = this.m_198029_() ? (this.isDown ? this.pressed : this.hover) : this.normal;
+-      GuiSprites.blit(g, tex, this.m_252754_(), this.m_252907_(), this.m_5711_(), this.m_93694_());
+-   }
+-
+-   public void m_5716_(double mx, double my) {
+-      this.isDown = true;
+-      super.m_5716_(mx, my);
+-   }
+-
+-   public void m_7691_(double mx, double my) {
+-      this.isDown = false;
+-      super.m_7691_(mx, my);
++      boolean highlighted = this.selected.getAsBoolean() || this.m_274382_();
++      GuiSprites.blit(
++         g, !this.f_93623_ ? this.disabled : (highlighted ? this.hover : this.normal), this.m_252754_(), this.m_252907_(), this.m_5711_(), this.m_93694_()
++      );
+    }
+ }

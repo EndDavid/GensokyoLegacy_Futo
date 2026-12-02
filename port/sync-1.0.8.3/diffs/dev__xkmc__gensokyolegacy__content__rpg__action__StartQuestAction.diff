@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -15,7 +15,7 @@
+       Optional<Holder<Quest>> quest = context.quest();
+       if (!quest.isEmpty()) {
+          if (!context.character().isVisiting() && !context.character().isPartying()) {
+-            ((QuestAttachment)GLMeta.QUEST.type().getOrCreate(context.sp())).start(context.sp(), quest.get());
++            ((QuestAttachment)GLMeta.QUEST.type().getOrCreate(context.sp())).start(context.sp(), quest.get(), context.character());
+          }
+       }
+    }

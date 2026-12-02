@@ -1,0 +1,80 @@
+--- old
++++ new
+@@ -3,6 +3,8 @@
+ import com.mojang.blaze3d.vertex.PoseStack;
+ import dev.xkmc.gensokyolegacy.content.entity.broom.BroomEntity;
+ import dev.xkmc.gensokyolegacy.content.item.anchor.AnchorItem;
++import dev.xkmc.gensokyolegacy.content.item.tool.Dowser;
++import dev.xkmc.gensokyolegacy.content.item.tool.DowserHalf;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import net.minecraft.client.player.AbstractClientPlayer;
+ import net.minecraft.client.renderer.ItemInHandRenderer;
+@@ -12,7 +14,6 @@
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+-import net.minecraft.world.level.ItemLike;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.Shadow;
+ import org.spongepowered.asm.mixin.injection.At;
+@@ -57,32 +58,34 @@
+    ) {
+       if (hand == InteractionHand.MAIN_HAND) {
+          if (stack.m_150930_((Item)GLItems.DOWSER.get())) {
+-            if (player.m_21206_().m_41619_()) {
+-               ci.cancel();
+-               this.m_109371_(
+-                  player,
+-                  partialTicks,
+-                  pitch,
+-                  InteractionHand.MAIN_HAND,
+-                  swingProgress,
+-                  new ItemStack((ItemLike)GLItems.DOWSER_LEFT.get()),
+-                  equippedProgress,
+-                  poseStack,
+-                  buffer,
+-                  combinedLight
+-               );
+-               this.m_109371_(
+-                  player,
+-                  partialTicks,
+-                  pitch,
+-                  InteractionHand.OFF_HAND,
+-                  0.0F,
+-                  new ItemStack((ItemLike)GLItems.DOWSER_RIGHT.get()),
+-                  equippedProgress,
+-                  poseStack,
+-                  buffer,
+-                  combinedLight
+-               );
++            if (!Dowser.isHalf(stack)) {
++               if (player.m_21206_().m_41619_()) {
++                  ci.cancel();
++                  this.m_109371_(
++                     player,
++                     partialTicks,
++                     pitch,
++                     InteractionHand.MAIN_HAND,
++                     swingProgress,
++                     Dowser.ofHalf(DowserHalf.LEFT),
++                     equippedProgress,
++                     poseStack,
++                     buffer,
++                     combinedLight
++                  );
++                  this.m_109371_(
++                     player,
++                     partialTicks,
++                     pitch,
++                     InteractionHand.OFF_HAND,
++                     0.0F,
++                     Dowser.ofHalf(DowserHalf.RIGHT),
++                     equippedProgress,
++                     poseStack,
++                     buffer,
++                     combinedLight
++                  );
++               }
+             }
+          }
+       }

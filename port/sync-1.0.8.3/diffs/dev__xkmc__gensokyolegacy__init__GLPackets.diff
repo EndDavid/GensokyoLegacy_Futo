@@ -1,0 +1,18 @@
+--- old
++++ new
+@@ -30,6 +30,7 @@
+ import dev.xkmc.gensokyolegacy.content.item.hakkero.Hakkero;
+ import dev.xkmc.gensokyolegacy.content.item.tool.CatBell;
+ import dev.xkmc.gensokyolegacy.content.item.tool.Dowser;
++import dev.xkmc.gensokyolegacy.content.item.treasure.network.TreasureTowerToClient;
+ import dev.xkmc.gensokyolegacy.content.item.umbrella.network.BorderUmbrellaConfirmRecordPacket;
+ import dev.xkmc.gensokyolegacy.content.item.umbrella.network.BorderUmbrellaDeletePacket;
+ import dev.xkmc.gensokyolegacy.content.item.umbrella.network.BorderUmbrellaOpenRenamePacket;
+@@ -88,6 +89,7 @@
+          .toClient(PartyGiftToClient.class)
+          .toClient(Dowser.DowserToClient.class)
+          .toClient(CatBell.MountToClient.class)
++         .toClient(TreasureTowerToClient.class)
+          .toClient(Hakkero.BroomBoostToClient.class)
+          .toServer(DismountBroomToServer.class)
+          .toServer(BorderUmbrellaWheelSelectPacket.class)

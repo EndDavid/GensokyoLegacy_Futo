@@ -1,0 +1,36 @@
+--- old
++++ new
+@@ -577,14 +577,25 @@
+          this.placed(key, feature, count, InSquarePlacement.m_191715_(), PlacementUtils.f_195354_, BiomeFilter.m_191561_());
+       }
+ 
+-      public void floor(ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> feature, PlacementModifier count) {
+-         this.placed(key, feature, count, InSquarePlacement.m_191715_(), HeightmapPlacement.m_191702_(Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.m_191561_());
+-      }
+-
+-      public void trees(ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> feature, PlacementModifier count) {
+-         this.placed(
+-            key, feature, count, InSquarePlacement.m_191715_(), SurfaceWaterDepthFilter.m_191950_(0), PlacementUtils.f_195354_, BiomeFilter.m_191561_()
+-         );
++      public void floor(ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> feature, PlacementModifier count, PlacementModifier... filters) {
++         List<PlacementModifier> list = new ArrayList<>();
++         list.add(count);
++         list.add(InSquarePlacement.m_191715_());
++         list.addAll(List.of(filters));
++         list.add(HeightmapPlacement.m_191702_(Types.MOTION_BLOCKING_NO_LEAVES));
++         list.add(BiomeFilter.m_191561_());
++         this.placed(key, feature, list);
++      }
++
++      public void trees(ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> feature, PlacementModifier count, PlacementModifier... filters) {
++         List<PlacementModifier> list = new ArrayList<>();
++         list.add(count);
++         list.add(InSquarePlacement.m_191715_());
++         list.addAll(List.of(filters));
++         list.add(SurfaceWaterDepthFilter.m_191950_(0));
++         list.add(PlacementUtils.f_195354_);
++         list.add(BiomeFilter.m_191561_());
++         this.placed(key, feature, list);
+       }
+ 
+       public void litter(ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> feature, PlacementModifier count) {

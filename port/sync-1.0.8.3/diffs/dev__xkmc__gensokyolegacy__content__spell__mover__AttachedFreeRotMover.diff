@@ -1,0 +1,29 @@
+--- old
++++ new
+@@ -1,7 +1,7 @@
+ package dev.xkmc.gensokyolegacy.content.spell.mover;
+ 
+-import dev.xkmc.danmakuapi.api.IDanmakuEntity;
+ import dev.xkmc.danmakuapi.content.spell.mover.MoverInfo;
++import dev.xkmc.danmakuapi.content.spell.mover.MoverOwner;
+ import dev.xkmc.danmakuapi.content.spell.mover.TargetPosMover;
+ import dev.xkmc.fastprojectileapi.entity.ProjectileMovement;
+ import dev.xkmc.l2serial.serialization.SerialClass;
+@@ -11,13 +11,13 @@
+ @SerialClass
+ public class AttachedFreeRotMover extends TargetPosMover {
+    public Vec3 pos(MoverInfo info) {
+-      IDanmakuEntity e = info.self();
+-      return e.self().m_19749_() instanceof LivingEntity self ? self.m_20182_().m_82520_(0.0, (double)(self.m_20206_() / 2.0F), 0.0) : info.prevPos();
++      MoverOwner e = info.self();
++      return e.asTraceable().m_19749_() instanceof LivingEntity self ? self.m_20182_().m_82520_(0.0, (double)(self.m_20206_() / 2.0F), 0.0) : info.prevPos();
+    }
+ 
+    public ProjectileMovement move(MoverInfo info) {
+-      Vec3 rot = info.self().self().rot();
+-      if (info.self().self().m_19749_() instanceof LivingEntity self) {
++      Vec3 rot = info.self().rot();
++      if (info.self().asTraceable().m_19749_() instanceof LivingEntity self) {
+          rot = new Vec3((double)(self.m_5686_(1.0F) * (float) (Math.PI / 180.0)), (double)(self.m_5675_(1.0F) * (float) (Math.PI / 180.0)), 0.0);
+       }
+ 

@@ -1,0 +1,69 @@
+--- old
++++ new
+@@ -35,7 +35,7 @@
+       for (int x = entry.range.minCX(); x <= entry.range.maxCX(); x++) {
+          for (int z = entry.range.minCZ(); z <= entry.range.maxCZ(); z++) {
+             ChunkPos cpos = new ChunkPos(x, z);
+-            LevelChunk chunk = level.m_7726_().m_62227_(cpos.f_45578_, cpos.f_45579_, false);
++            LevelChunk chunk = level.m_7726_().m_7131_(cpos.f_45578_, cpos.f_45579_);
+             if (chunk != null) {
+                AreaChunkHolder.of(level, chunk).addId(entry.id);
+             } else {
+@@ -69,17 +69,23 @@
+       return levelAtt.removeEntry(level, id) != null;
+    }
+ 
+-   public static void removeOwner(ServerLevel level, BlockPos ownerPos) {
++   @Nullable
++   public static AreaEffectEntry removeOwner(ServerLevel level, BlockPos ownerPos) {
+       LevelAreaAttachment levelAtt = (LevelAreaAttachment)GLMeta.LEVEL_EFFECT.type().getOrCreate(level);
+       UUID id = levelAtt.getOwnerId(ownerPos);
+-      if (id != null) {
+-         remove(level, id);
+-      }
++      return id == null ? null : levelAtt.removeEntry(level, id);
+    }
+ 
+    @Nullable
+    public static AreaEffectEntry get(ServerLevel level, UUID id) {
+       return ((LevelAreaAttachment)GLMeta.LEVEL_EFFECT.type().getOrCreate(level)).get(id);
++   }
++
++   @Nullable
++   public static AreaEffectEntry getOwner(ServerLevel level, BlockPos ownerPos) {
++      LevelAreaAttachment levelAtt = (LevelAreaAttachment)GLMeta.LEVEL_EFFECT.type().getOrCreate(level);
++      UUID id = levelAtt.getOwnerId(ownerPos);
++      return id == null ? null : levelAtt.get(id);
+    }
+ 
+    public static List<AreaEffectEntry> getAffecting(ServerLevel level, LevelChunk chunk) {
+@@ -104,23 +110,17 @@
+    }
+ 
+    public static void onTrack(ServerLevel level, ChunkPos pos, ServerPlayer player) {
+-      AreaChunkHolder holder = AreaChunkHolder.of(level, pos);
+-      if (holder != null) {
+-         for (AreaEffectEntry entry : holder.getAffecting()) {
+-            if (entry.incrementTracking(player)) {
+-               AreaEffectSyncPacket.sendAdd(player, entry);
+-            }
++      for (AreaEffectEntry entry : ((LevelAreaAttachment)GLMeta.LEVEL_EFFECT.type().getOrCreate(level)).getAll()) {
++         if (entry.range.contains(pos) && entry.incrementTracking(player)) {
++            AreaEffectSyncPacket.sendAdd(player, entry);
+          }
+       }
+    }
+ 
+    public static void onUntrack(ServerLevel level, ChunkPos pos, ServerPlayer player) {
+-      AreaChunkHolder holder = AreaChunkHolder.of(level, pos);
+-      if (holder != null) {
+-         for (AreaEffectEntry entry : holder.getAffecting()) {
+-            if (entry.decrementTracking(player)) {
+-               AreaEffectSyncPacket.sendRemove(player, entry.id);
+-            }
++      for (AreaEffectEntry entry : ((LevelAreaAttachment)GLMeta.LEVEL_EFFECT.type().getOrCreate(level)).getAll()) {
++         if (entry.range.contains(pos) && entry.decrementTracking(player)) {
++            AreaEffectSyncPacket.sendRemove(player, entry.id);
+          }
+       }
+    }

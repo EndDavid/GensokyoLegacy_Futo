@@ -42,6 +42,12 @@ public record Quest(
 			CodecRegistry.OPTION.codec().fieldOf("completionDialog").forGetter(Quest::completionDialog)
 	).apply(i, Quest::new));
 
+	/**
+	 * Registry reference for a quest. <b>Not used inside any registry element codec</b>: the same
+	 * decode-time registry requirement that broke dialog sync would apply. Use the lazy pattern
+	 * from {@link dev.xkmc.gensokyolegacy.content.rpg.dialog.LazyDialogHolder} if a codec ever
+	 * needs a quest reference.
+	 */
 	public static final Codec<Holder<Quest>> HOLDER = RegistryFileCodec.create(CodecRegistry.Keys.QUEST, CODEC);
 
 }

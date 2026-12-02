@@ -1,0 +1,109 @@
+--- old
++++ new
+@@ -1,29 +1,97 @@
+ package dev.xkmc.gensokyolegacy.content.entity.dolls.render;
+ 
++import com.mojang.blaze3d.vertex.PoseStack;
++import com.mojang.blaze3d.vertex.VertexConsumer;
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.StrayDollEntity;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.renderer.YoukaiHeldItemLayer;
++import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.renderer.MultiBufferSource;
++import net.minecraft.client.renderer.RenderType;
++import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+ import org.jetbrains.annotations.Nullable;
+ import software.bernie.geckolib.cache.object.GeoBone;
+-import software.bernie.geckolib.renderer.GeoRenderer;
+ import software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer;
++import software.bernie.geckolib.util.RenderUtils;
+ 
+ public class StrayDollHeldItemLayer extends BlockAndItemGeoLayer<StrayDollEntity> {
+-   public StrayDollHeldItemLayer(GeoRenderer<StrayDollEntity> renderer) {
++   private final StrayDollRenderer renderer;
++
++   public StrayDollHeldItemLayer(StrayDollRenderer renderer) {
+       super(renderer);
++      this.renderer = renderer;
+    }
+ 
+    @Nullable
+    protected ItemStack getStackForBone(GeoBone bone, StrayDollEntity doll) {
+-      if (!bone.getName().equals("RightHandLocator")) {
+-         return null;
+-      } else {
+-         ItemStack stack = doll.m_21205_();
+-         return stack.m_41619_() ? null : stack;
++      String var4 = bone.getName();
++
++      ItemStack stack = switch (var4) {
++         case "RightHandLocator" -> doll.m_21205_();
++         case "LeftHandLocator" -> doll.m_21206_();
++         default -> ItemStack.f_41583_;
++      };
++      return stack.m_41619_() ? null : stack;
++   }
++
++   protected ItemDisplayContext getTransformTypeForStack(GeoBone bone, ItemStack stack, StrayDollEntity doll) {
++      return bone.getName().equals("LeftHandLocator") ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
++   }
++
++   public void renderForBone(
++      PoseStack poseStack,
++      StrayDollEntity doll,
++      GeoBone bone,
++      RenderType renderType,
++      MultiBufferSource bufferSource,
++      VertexConsumer buffer,
++      float partialTick,
++      int packedLight,
++      int packedOverlay
++   ) {
++      ItemStack stack = this.getStackForBone(bone, doll);
++      if (stack != null) {
++         poseStack.m_85836_();
++         RenderUtils.translateToPivotPoint(poseStack, bone);
++         this.renderStackForBone(poseStack, bone, stack, doll, bufferSource, partialTick, packedLight, packedOverlay);
++         poseStack.m_85849_();
+       }
+    }
+ 
+-   protected ItemDisplayContext getTransformTypeForStack(GeoBone bone, ItemStack stack, StrayDollEntity doll) {
+-      return ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
++   protected void renderStackForBone(
++      PoseStack poseStack,
++      GeoBone bone,
++      ItemStack stack,
++      StrayDollEntity doll,
++      MultiBufferSource bufferSource,
++      float partialTick,
++      int packedLight,
++      int packedOverlay
++   ) {
++      boolean left = bone.getName().equals("LeftHandLocator");
++      poseStack.m_85836_();
++      poseStack.m_85841_(0.8F, 0.8F, 0.8F);
++      poseStack.m_85837_(0.0, 0.0, -0.2);
++      if (!left && stack.m_150930_((Item)GLItems.DOLL_LANCE.get())) {
++         this.renderer.renderLance(doll, poseStack, stack, this.getTransformTypeForStack(bone, stack, doll), partialTick);
++      }
++
++      Minecraft.m_91087_()
++         .m_91291_()
++         .m_269491_(
++            doll,
++            stack,
++            this.getTransformTypeForStack(bone, stack, doll),
++            left,
++            poseStack,
++            YoukaiHeldItemLayer.itemBuffer(bufferSource),
++            doll.m_9236_(),
++            packedLight,
++            packedOverlay,
++            doll.m_19879_()
++         );
++      poseStack.m_85849_();
+    }
+ }

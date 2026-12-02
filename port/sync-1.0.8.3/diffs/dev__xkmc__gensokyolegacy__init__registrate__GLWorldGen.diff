@@ -1,0 +1,33 @@
+--- old
++++ new
+@@ -29,8 +29,11 @@
+ import dev.xkmc.gensokyolegacy.content.worldgen.placement.GridExclusionFilter;
+ import dev.xkmc.gensokyolegacy.content.worldgen.placement.JitteredGridPlacement;
+ import dev.xkmc.gensokyolegacy.content.worldgen.placement.NoiseBandFilter;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.FallbackStructure;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.FlatCheckStructure;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.GLBeardedPiece;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.MultiSpreadPlacement;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.SecondaryStructure;
+ import dev.xkmc.gensokyolegacy.content.worldgen.structure.SetDataProcessor;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import java.util.Collections;
+@@ -46,6 +49,7 @@
+ import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
+ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+ import net.minecraft.world.level.levelgen.structure.StructureType;
++import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+ 
+@@ -63,6 +67,10 @@
+    );
+    private static final SR<StructureType<?>> STRUCTURES = SR.of(GensokyoLegacy.REG, Registries.f_256938_);
+    public static final Val<StructureType<FlatCheckStructure>> FLAT = STRUCTURES.reg("flat_check", () -> () -> FlatCheckStructure.CODEC);
++   public static final Val<StructureType<SecondaryStructure>> SECONDARY = STRUCTURES.reg("secondary", () -> () -> SecondaryStructure.CODEC);
++   public static final Val<StructureType<FallbackStructure>> FALLBACK = STRUCTURES.reg("fallback", () -> () -> FallbackStructure.CODEC);
++   private static final SR<StructurePieceType> PIECES = SR.of(GensokyoLegacy.REG, BuiltInRegistries.f_257014_);
++   public static final Val<StructurePieceType> BEARDED = PIECES.reg("bearded", () -> GLBeardedPiece::new);
+    private static final SR<StructurePlacementType<?>> PLACEMENTS = SR.of(GensokyoLegacy.REG, Registries.f_256888_);
+    public static final Val<StructurePlacementType<MultiSpreadPlacement>> MULTI_SPREAD = PLACEMENTS.reg("multi_spread", () -> () -> MultiSpreadPlacement.CODEC);
+    private static final CdcReg<ChunkGenerator> CG = CdcReg.of(GensokyoLegacy.REG, BuiltInRegistries.f_256914_);

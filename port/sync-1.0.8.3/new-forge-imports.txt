@@ -1,0 +1,14 @@
+net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles
+net.minecraftforge.common.Tags.Blocks
+net.minecraftforge.common.Tags.Items
+net.minecraftforge.common.util.LazyOptional
+net.minecraftforge.common.world.PieceBeardifierModifier
+net.minecraftforge.event.TagsUpdatedEvent
+net.minecraftforge.event.TagsUpdatedEvent.UpdateCause
+net.minecraftforge.event.entity.item.ItemExpireEvent
+net.minecraftforge.event.entity.living.LivingEvent.LivingVisibilityEvent
+net.minecraftforge.event.entity.living.LivingFallEvent
+net.minecraftforge.event.entity.living.LivingKnockBackEvent
+net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent
+net.minecraftforge.event.server.ServerStoppedEvent
+net.minecraftforge.items.ItemStackHandler

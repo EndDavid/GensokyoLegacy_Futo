@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -31,7 +31,7 @@
+ 
+    @Override
+    public void open(ServerPlayer sp, YoukaiEntity character) {
+-      OptionResult result = this.dialog.resolve(sp.m_217043_());
++      OptionResult result = this.dialog.resolve(sp, character, sp.m_217043_());
+       if (result != null) {
+          ActionContext context = new ActionContext(sp, character, this.getQuest());
+ 

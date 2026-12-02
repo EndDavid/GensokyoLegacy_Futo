@@ -1,0 +1,38 @@
+--- old
++++ new
+@@ -2,6 +2,8 @@
+ 
+ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import dev.xkmc.gensokyolegacy.content.item.tool.Dowser;
++import dev.xkmc.gensokyolegacy.content.item.tool.DowserHalf;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+ import net.minecraft.world.entity.LivingEntity;
+@@ -15,7 +17,8 @@
+ public abstract class DowserItemInHandLayerMixin {
+    @Unique
+    private static boolean gensokyolegacy$isSplitDowser(LivingEntity entity) {
+-      return entity.m_21205_().m_150930_((Item)GLItems.DOWSER.get()) && entity.m_21206_().m_41619_();
++      ItemStack main = entity.m_21205_();
++      return main.m_150930_((Item)GLItems.DOWSER.get()) && !Dowser.isHalf(main) && entity.m_21206_().m_41619_();
+    }
+ 
+    @WrapOperation(
+@@ -26,7 +29,7 @@
+       )}
+    )
+    private ItemStack gensokyolegacy$dowserMainHand(LivingEntity entity, Operation<ItemStack> original) {
+-      return gensokyolegacy$isSplitDowser(entity) ? GLItems.DOWSER_LEFT.asStack() : (ItemStack)original.call(new Object[]{entity});
++      return gensokyolegacy$isSplitDowser(entity) ? Dowser.ofHalf(DowserHalf.LEFT) : (ItemStack)original.call(new Object[]{entity});
+    }
+ 
+    @WrapOperation(
+@@ -37,6 +40,6 @@
+       )}
+    )
+    private ItemStack gensokyolegacy$dowserOffHand(LivingEntity entity, Operation<ItemStack> original) {
+-      return gensokyolegacy$isSplitDowser(entity) ? GLItems.DOWSER_RIGHT.asStack() : (ItemStack)original.call(new Object[]{entity});
++      return gensokyolegacy$isSplitDowser(entity) ? Dowser.ofHalf(DowserHalf.RIGHT) : (ItemStack)original.call(new Object[]{entity});
+    }
+ }

@@ -1,0 +1,80 @@
+--- old
++++ new
+@@ -2,7 +2,9 @@
+ 
+ import dev.xkmc.gensokyolegacy.content.attachment.character.ReputationState;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiFlags;
+ import dev.xkmc.gensokyolegacy.content.ui.dialog.DialogSession;
++import dev.xkmc.gensokyolegacy.content.ui.trade.TradeProvider;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLBrains;
+ import dev.xkmc.l2serial.serialization.SerialClass;
+@@ -20,6 +22,7 @@
+    private ServerPlayer talkTarget;
+    @Nullable
+    private DialogSession session;
++   private int tradeDelay = -1;
+ 
+    public TalkModule(YoukaiEntity self) {
+       super(ID, self);
+@@ -51,7 +54,16 @@
+ 
+    @Override
+    public void tickServer() {
+-      if (this.talkTarget != null) {
++      if (this.talkTarget == null) {
++         if (this.self.getFlag(YoukaiFlags.TRADING)) {
++            this.self.setFlag(YoukaiFlags.TRADING, false);
++         }
++      } else {
++         if (this.tradeDelay > 0 && --this.tradeDelay == 0) {
++            this.tradeDelay = -1;
++            TradeProvider.open(this.talkTarget, this.self);
++         }
++
+          if (this.talkTarget.m_213877_()
+             || !this.talkTarget.m_6084_()
+             || this.talkTarget.m_9236_() != this.self.m_9236_()
+@@ -63,7 +75,9 @@
+    }
+ 
+    private boolean hasTalkUi() {
+-      if (this.session != null) {
++      if (this.tradeDelay >= 0) {
++         return true;
++      } else if (this.session != null) {
+          return this.session.player == this.talkTarget;
+       } else {
+          if (this.talkTarget.f_36096_ instanceof TalkModule.ITalkMenu menu && menu.getCharacter() == this.self) {
+@@ -71,6 +85,21 @@
+          }
+ 
+          return false;
++      }
++   }
++
++   public boolean delayTrade(ServerPlayer player, int ticks) {
++      if (this.talkTarget != player) {
++         return false;
++      } else {
++         this.tradeDelay = ticks;
++         return true;
++      }
++   }
++
++   public void closeDialog() {
++      if (this.session != null) {
++         this.session.close();
+       }
+    }
+ 
+@@ -88,6 +117,8 @@
+    }
+ 
+    public void stopTalking() {
++      this.tradeDelay = -1;
++      this.self.setFlag(YoukaiFlags.TRADING, false);
+       if (this.talkTarget != null) {
+          DialogSession closed = this.session;
+          this.session = null;

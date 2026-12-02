@@ -1,0 +1,13 @@
+--- old
++++ new
+@@ -2,9 +2,8 @@
+ 
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.StrayDollEntity;
+ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+ 
+-public class StrayDollRenderer extends GeoEntityRenderer<StrayDollEntity> {
++public class StrayDollRenderer extends SpearFlashRenderer<StrayDollEntity> {
+    public StrayDollRenderer(Context context) {
+       super(context, new StrayDollModel());
+       this.addRenderLayer(new StrayDollHeldItemLayer(this));

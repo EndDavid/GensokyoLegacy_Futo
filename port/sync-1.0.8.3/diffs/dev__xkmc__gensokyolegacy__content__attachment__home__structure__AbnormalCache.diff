@@ -1,0 +1,44 @@
+--- old
++++ new
+@@ -49,34 +49,14 @@
+    }
+ 
+    private int[] pop(IntOpenHashSet set, int count) {
+-      if (set.size() <= count) {
+-         int[] all = new int[set.size()];
+-         int ind = 0;
+-         IntIterator var9 = set.iterator();
++      int[] ans = new int[Math.min(count, set.size())];
++      IntIterator it = set.intIterator();
+ 
+-         while (var9.hasNext()) {
+-            int e = (Integer)var9.next();
+-            all[ind++] = e;
+-         }
++      for (int i = 0; i < ans.length && it.hasNext(); i++) {
++         ans[i] = it.nextInt();
++         it.remove();
++      }
+ 
+-         set.clear();
+-         return all;
+-      } else {
+-         int[] toRemove = new int[count];
+-         int ind = 0;
+-         IntIterator var5 = set.iterator();
+-
+-         while (var5.hasNext()) {
+-            int e = (Integer)var5.next();
+-            if (ind >= toRemove.length) {
+-               break;
+-            }
+-
+-            toRemove[ind++] = e;
+-            set.remove(e);
+-         }
+-
+-         return toRemove;
+-      }
++      return ans;
+    }
+ }

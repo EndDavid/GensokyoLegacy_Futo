@@ -1,0 +1,226 @@
+--- old
++++ new
+@@ -1,33 +1,196 @@
+ package dev.xkmc.gensokyolegacy.content.block.deco.donation;
+ 
+ import dev.xkmc.gensokyolegacy.content.attachment.character.CharDataHolder;
+-import dev.xkmc.gensokyolegacy.content.attachment.character.CharacterData;
+-import dev.xkmc.gensokyolegacy.content.attachment.character.ReputationState;
++import dev.xkmc.gensokyolegacy.content.attachment.character.CharacterAttachment;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.BedData;
++import dev.xkmc.gensokyolegacy.content.attachment.index.StructureKey;
+ import dev.xkmc.gensokyolegacy.content.block.base.IDebugInfoBlockEntity;
+ import dev.xkmc.gensokyolegacy.content.block.base.LocatedBlockEntity;
+ import dev.xkmc.gensokyolegacy.content.client.debug.BlockInfoToClient;
+ import dev.xkmc.gensokyolegacy.init.data.GLLang;
++import dev.xkmc.gensokyolegacy.init.data.GLModConfig;
++import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
++import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+ import dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture;
+ import dev.xkmc.l2modularblock.impl.BlockEntityBlockMethodImpl;
+ import dev.xkmc.l2modularblock.type.BlockMethod;
+ import dev.xkmc.l2serial.serialization.SerialClass;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.function.Supplier;
+ import net.minecraft.ChatFormatting;
+ import net.minecraft.core.BlockPos;
++import net.minecraft.core.Registry;
++import net.minecraft.core.registries.Registries;
++import net.minecraft.resources.ResourceKey;
++import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundEvents;
++import net.minecraft.sounds.SoundSource;
++import net.minecraft.util.Mth;
++import net.minecraft.world.effect.MobEffectCategory;
++import net.minecraft.world.effect.MobEffectInstance;
++import net.minecraft.world.effect.MobEffects;
+ import net.minecraft.world.entity.player.Player;
++import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.Items;
+ import net.minecraft.world.level.block.entity.BlockEntityType;
+ import net.minecraft.world.level.block.state.BlockState;
++import net.minecraft.world.level.levelgen.structure.Structure;
++import net.minecraft.world.level.levelgen.structure.StructurePiece;
++import net.minecraft.world.level.levelgen.structure.StructureStart;
+ import org.jetbrains.annotations.Nullable;
+ 
+ @SerialClass
+ public class DonationBoxBlockEntity extends LocatedBlockEntity implements IDebugInfoBlockEntity {
+-   public static final BlockMethod TE = new BlockEntityBlockMethodImpl(GLFurniture.DONATION_BOX_BE, DonationBoxBlockEntity.class);
++   public static final int CREDIT_COST = 8;
++   public static final int EVENT_INSERT = 0;
++   public static final int DROP_DURATION = 10;
++   private static final int MAX_DROPS = 32;
++   private static final float DROP_SPREAD = 0.15625F;
++   public static final BlockMethod TE = new BlockEntityBlockMethodImpl<DonationBoxBlockEntity>(GLFurniture.DONATION_BOX_BE, DonationBoxBlockEntity.class) {
++      public DonationBoxBlockEntity createTileEntity(BlockPos pos, BlockState state) {
++         return state.m_61143_(DonationBoxBlock.PART) != DonationBoxBlock.Part.MIDDLE ? null : (DonationBoxBlockEntity)super.createTileEntity(pos, state);
++      }
++   };
++   private final List<DonationBoxBlockEntity.CoinDrop> drops = new ArrayList<>();
+ 
+    public DonationBoxBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+       super(type, pos, state);
++   }
++
++   public void playInsert(int coins) {
++      if (this.f_58857_ != null) {
++         this.f_58857_.m_7696_(this.m_58899_(), this.m_58900_().m_60734_(), 0, coins);
++      }
++   }
++
++   public boolean m_7531_(int id, int param) {
++      if (id != 0) {
++         return super.m_7531_(id, param);
++      } else {
++         if (this.f_58857_ != null && this.f_58857_.f_46443_) {
++            this.addDrop(param);
++         }
++
++         return true;
++      }
++   }
++
++   private void addDrop(int coins) {
++      if (this.f_58857_ != null) {
++         long now = this.f_58857_.m_46467_();
++         this.drops.removeIf(e -> now - e.start() >= 10L);
++
++         while (this.drops.size() >= 32) {
++            this.drops.remove(0);
++         }
++
++         float angle = this.f_58857_.m_213780_().m_188501_() * (float) (Math.PI * 2);
++         float radius = this.f_58857_.m_213780_().m_188501_() * 0.15625F;
++         this.drops.add(new DonationBoxBlockEntity.CoinDrop(now, coins, Mth.m_14089_(angle) * radius, Mth.m_14031_(angle) * radius));
++      }
++   }
++
++   public List<DonationBoxBlockEntity.CoinDrop> getDrops() {
++      return this.drops;
++   }
++
++   public static int coinsOf(ItemStack stack) {
++      if (stack.m_150930_((Item)GLItems.COIN.get())) {
++         return 1;
++      } else {
++         return stack.m_150930_((Item)GLItems.COIN_STACK.get()) ? 8 : 0;
++      }
++   }
++
++   @Override
++   public void tick() {
++      if (this.f_58857_ instanceof ServerLevel sl && this.key == null && sl.m_46467_() % 20L == 0L) {
++         this.tryLink(sl);
++      }
++   }
++
++   public void tryLink(ServerLevel sl) {
++      DonationBoxData data = DonationBoxData.of(this.m_58900_().m_60734_());
++      if (data != null) {
++         StructureKey found = this.locate(sl, data);
++         if (found != null && !found.equals(this.key)) {
++            this.setLink(found);
++         }
++      }
++   }
++
++   public boolean insert(ServerPlayer player, int coins) {
++      if (coins > 0 && this.f_58857_ instanceof ServerLevel sl) {
++         DonationBoxData data = DonationBoxData.of(this.m_58900_().m_60734_());
++         if (data == null) {
++            return false;
++         } else {
++            StructureKey found = this.locate(sl, data);
++            if (found == null) {
++               return false;
++            } else {
++               if (!found.equals(this.key)) {
++                  this.setLink(found);
++               }
++
++               CharacterAttachment attachment = (CharacterAttachment)GLMeta.CHAR.type().getOrCreate(player);
++               int credit = attachment.addDonation(data.structure(), coins);
++
++               int granted;
++               for (granted = 0; credit >= 8; granted++) {
++                  DonationBoxData.DonationEffect effect = data.pick(player.m_217043_(), e -> !alreadyHas(player, e));
++                  if (effect == null) {
++                     break;
++                  }
++
++                  credit -= 8;
++                  grant(player, effect);
++               }
++
++               attachment.setDonation(data.structure(), credit);
++               sl.m_5594_(null, this.m_58899_(), granted > 0 ? SoundEvents.f_12275_ : SoundEvents.f_12019_, SoundSource.BLOCKS, 0.5F, granted > 0 ? 1.2F : 0.8F);
++               return true;
++            }
++         }
++      } else {
++         return false;
++      }
++   }
++
++   @Nullable
++   private StructureKey locate(ServerLevel sl, DonationBoxData data) {
++      Registry<Structure> reg = sl.m_9598_().m_175515_(Registries.f_256944_);
++
++      for (Structure structure : sl.m_215010_().m_220522_(this.m_58899_()).keySet()) {
++         if (data.structure().equals(reg.m_7981_(structure))) {
++            StructureStart start = sl.m_215010_().m_220524_(this.m_58899_(), structure);
++            if (start.m_73603_() && !start.m_73602_().isEmpty()) {
++               ResourceKey<Structure> key = ResourceKey.m_135785_(Registries.f_256944_, data.structure());
++               return new StructureKey(key, sl.m_46472_(), ((StructurePiece)start.m_73602_().get(0)).m_142171_());
++            }
++         }
++      }
++
++      return null;
++   }
++
++   private static boolean alreadyHas(ServerPlayer player, DonationBoxData.DonationEffect effect) {
++      MobEffectInstance instance = player.m_21124_(effect.effect());
++      return instance != null && instance.m_19564_() >= effect.level() - 1;
++   }
++
++   private static void grant(ServerPlayer player, DonationBoxData.DonationEffect effect) {
++      for (MobEffectInstance instance : List.copyOf(player.m_21220_())) {
++         if (instance.m_19544_().m_19483_() == MobEffectCategory.HARMFUL) {
++            player.m_21195_(instance.m_19544_());
++         }
++      }
++
++      player.m_7292_(new MobEffectInstance(MobEffects.f_19605_, (Integer)GLModConfig.SERVER.donationRegenDuration.get(), 2));
++      player.m_7292_(new MobEffectInstance(effect.effect(), (Integer)GLModConfig.SERVER.donationEffectDuration.get(), effect.level() - 1));
+    }
+ 
+    public void take(@Nullable Player player, ItemStack stack) {
+@@ -63,12 +226,17 @@
+ 
+    @Override
+    public BlockInfoToClient getDebugPacket(ServerPlayer player) {
+-      BedData bed = BedData.of(this.m_58900_().m_60734_());
+-      if (bed != null && this.key != null) {
+-         CharacterData data = CharDataHolder.getUnbounded(player, bed.type()).data();
+-         return BlockInfoToClient.of(ReputationState.toInfo(data.reputation, data.reputationCap));
+-      } else {
++      DonationBoxData data = DonationBoxData.of(this.m_58900_().m_60734_());
++      if (data == null) {
+          return BlockInfoToClient.of(GLLang.Info.BED_UNBOUND.get(new Object[0]).m_130940_(ChatFormatting.RED));
+-      }
++      } else if (!data.matches(this.key)) {
++         return BlockInfoToClient.of(GLLang.Info.DONATION_WRONG_STRUCTURE.get(new Object[0]).m_130940_(ChatFormatting.RED));
++      } else {
++         int credit = ((CharacterAttachment)GLMeta.CHAR.type().getOrCreate(player)).getDonation(data.structure());
++         return BlockInfoToClient.of(GLLang.Info.DONATION_CREDIT.get(new Object[]{credit, 8}));
++      }
++   }
++
++   public static record CoinDrop(long start, int coins, float offX, float offZ) {
+    }
+ }

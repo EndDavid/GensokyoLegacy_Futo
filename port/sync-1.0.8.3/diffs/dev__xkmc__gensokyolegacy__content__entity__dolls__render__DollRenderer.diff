@@ -1,0 +1,53 @@
+--- old
++++ new
+@@ -1,49 +1,11 @@
+ package dev.xkmc.gensokyolegacy.content.entity.dolls.render;
+ 
+-import com.mojang.blaze3d.vertex.PoseStack;
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.DollEntity;
+-import dev.xkmc.gensokyolegacy.content.entity.dolls.impl.DollOneShotController;
+ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+-import net.minecraft.world.phys.Vec3;
+-import org.jetbrains.annotations.Nullable;
+-import org.joml.Matrix4f;
+-import org.joml.Vector3f;
+-import software.bernie.geckolib.core.animation.AnimationController;
+-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+ 
+-public class DollRenderer extends GeoEntityRenderer<DollEntity> {
++public class DollRenderer extends SpearFlashRenderer<DollEntity> {
+    public DollRenderer(Context context) {
+       super(context, new DollModel());
+       this.addRenderLayer(new DollHeldItemLayer(this));
+    }
+-
+-   boolean consumeSpearParticle(DollEntity doll) {
+-      DollOneShotController controller = this.oneShotController(doll);
+-      return controller != null && controller.consumeSpearParticle();
+-   }
+-
+-   @Nullable
+-   private DollOneShotController oneShotController(DollEntity doll) {
+-      AnimationController<DollEntity> controller = (AnimationController<DollEntity>)doll.getAnimatableInstanceCache()
+-         .getManagerForId(this.getInstanceId(doll))
+-         .getAnimationControllers()
+-         .get("one_shot");
+-      return controller instanceof DollOneShotController oneShot ? oneShot : null;
+-   }
+-
+-   void stabilizeSpearPose(DollEntity doll, PoseStack poseStack, Vec3 direction) {
+-      DollOneShotController controller = this.oneShotController(doll);
+-      if (controller != null) {
+-         Matrix4f pose = new Matrix4f(this.entityRenderTranslations).invert().mul(poseStack.m_85850_().m_252922_());
+-         Matrix4f correction = controller.stabilizeSpearPose(pose, direction.m_252839_());
+-         if (correction != null) {
+-            poseStack.m_85850_().m_252922_().mul(correction);
+-         }
+-      }
+-   }
+-
+-   Vec3 itemPointToWorld(DollEntity doll, PoseStack poseStack, Vector3f point, float partialTick) {
+-      Vector3f offset = new Matrix4f(this.entityRenderTranslations).invert().mul(poseStack.m_85850_().m_252922_()).transformPosition(point);
+-      return doll.m_20318_(partialTick).m_82520_((double)offset.x, (double)offset.y, (double)offset.z);
+-   }
+ }

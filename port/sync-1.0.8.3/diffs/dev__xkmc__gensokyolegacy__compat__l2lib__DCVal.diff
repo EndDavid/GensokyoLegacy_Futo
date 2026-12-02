@@ -1,0 +1,13 @@
+--- old
++++ new
+@@ -12,6 +12,10 @@
+    public DCVal(String name, DCVal.Ser<T> ser) {
+       this.name = name;
+       this.ser = ser;
++   }
++
++   public String key() {
++      return this.name;
+    }
+ 
+    @Nullable

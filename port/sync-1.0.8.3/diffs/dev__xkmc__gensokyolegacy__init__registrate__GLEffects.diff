@@ -1,0 +1,20 @@
+--- old
++++ new
+@@ -8,6 +8,7 @@
+ import dev.xkmc.gensokyolegacy.content.effect.EmptyEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.FloatingEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.FoodieEffect;
++import dev.xkmc.gensokyolegacy.content.effect.HakureiBlessEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.HauntingEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.HyphaeInfectionEffect;
+ import dev.xkmc.gensokyolegacy.content.effect.MiasmaEffect;
+@@ -67,6 +68,9 @@
+    public static final LegacyHolder<MobEffect> SPIRITUAL = genEffect(
+       "spiritual", () -> new SpiritualEffect(MobEffectCategory.BENEFICIAL, 8379600), "Restore 10 spiritual power per second per level to the items you carry"
+    );
++   public static final LegacyHolder<MobEffect> HAKUREI_BLESS = genEffect(
++      "hakurei_bless", HakureiBlessEffect::new, "Reduce damage taken from undead and youkai by 20%/30%/40%"
++   );
+ 
+    private static <T extends MobEffect> LegacyHolder<MobEffect> genEffect(String name, NonNullSupplier<T> sup, String desc) {
+       return SimpleEntry.of(((NoConfigBuilder)GensokyoLegacy.REGISTRATE.effect(name, sup, desc).lang(MobEffect::m_19481_)).register());

@@ -1,0 +1,21 @@
+--- old
++++ new
+@@ -7,6 +7,8 @@
+ import dev.xkmc.gensokyolegacy.compat.l2lib.SR;
+ import dev.xkmc.gensokyolegacy.compat.l2lib.Val;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.AppealConsumedCondition;
++import dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketMenu;
++import dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketScreen;
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.menu.DollLoadoutMenu;
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.menu.DollLoadoutScreen;
+ import dev.xkmc.gensokyolegacy.content.item.hakkero.HakkeroMenu;
+@@ -38,6 +40,9 @@
+    public static final MenuEntry<HakkeroMenu> MINI_HAKKERO = GensokyoLegacy.REGISTRATE
+       .menu("mini_hakkero", HakkeroMenu::fromNetwork, () -> HakkeroScreen::new)
+       .register();
++   public static final MenuEntry<TreasureBasketMenu> TREASURE_BASKET = GensokyoLegacy.REGISTRATE
++      .menu("treasure_basket", TreasureBasketMenu::fromNetwork, () -> TreasureBasketScreen::new)
++      .register();
+ 
+    public static void register() {
+    }

@@ -1,0 +1,58 @@
+--- old
++++ new
+@@ -3,7 +3,9 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.home.core.HomeBlockKind;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.core.HomeSearchUtil;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.core.IFixableHomeHolder;
++import dev.xkmc.gensokyolegacy.content.attachment.home.core.MultiStructureBound;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.core.StructureAttachment;
++import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.InteriorRoom;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.StructureConfig;
+ import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.StructureInterior;
+ import dev.xkmc.gensokyolegacy.content.attachment.index.StructureKey;
+@@ -74,15 +76,41 @@
+    @Nullable
+    @Override
+    public Vec3 getRandomPosInRoom(YoukaiEntity e) {
+-      return !this.data.checkInit(this)
+-         ? null
+-         : HomeSearchUtil.getRandomPos(this.data.getRoomBounds(this.config), e, ans -> !this.config.isOutside(e.m_9236_(), ans));
++      return !this.data.checkInit(this) ? null : HomeSearchUtil.getRandomPos(this.roomBoundsFor(e), e, ans -> !this.config.isOutside(e.m_9236_(), ans));
++   }
++
++   private MultiStructureBound roomBoundsFor(YoukaiEntity e) {
++      List<BoundingBox> allowed = new ArrayList<>();
++
++      for (InteriorRoom room : this.data.getRooms(this.config)) {
++         if (room.owner() == null || room.owner() == e.m_6095_()) {
++            allowed.add(room.bound());
++         }
++      }
++
++      return allowed.isEmpty() ? this.data.getRoomBounds(this.config) : MultiStructureBound.of(allowed);
+    }
+ 
+    @Nullable
+    @Override
+    public Vec3 getRandomPosInBound(YoukaiEntity e) {
+-      return !this.data.checkInit(this) ? null : HomeSearchUtil.getRandomPos(this.data.getTotalBound(), e, ans -> true);
++      if (!this.data.checkInit(this)) {
++         return null;
++      } else {
++         List<InteriorRoom> rooms = this.data.getRooms(this.config);
++         EntityType<?> type = e.m_6095_();
++         return HomeSearchUtil.getRandomPos(this.data.getTotalBound(), e, ans -> !inForeignRoom(rooms, type, ans));
++      }
++   }
++
++   private static boolean inForeignRoom(List<InteriorRoom> rooms, EntityType<?> type, BlockPos pos) {
++      for (InteriorRoom room : rooms) {
++         if (room.owner() != null && room.owner() != type && room.bound().m_71051_(pos)) {
++            return true;
++         }
++      }
++
++      return false;
+    }
+ 
+    @Nullable

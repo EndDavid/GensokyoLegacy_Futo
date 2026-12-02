@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -13,11 +13,11 @@
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
+-import net.minecraft.tags.ItemTags;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.damagesource.DamageSource;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.player.Player;
++import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemStack;
+ import net.minecraftforge.event.AnvilUpdateEvent;
+ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+@@ -90,7 +90,7 @@
+       ItemStack left = event.getLeft();
+       ItemStack right = event.getRight();
+       if (left.m_41720_() instanceof DollItem) {
+-         if (!right.m_41619_() && right.m_204117_(ItemTags.f_13167_)) {
++         if (!right.m_41619_() && right.m_150930_((Item)GLItems.MYSTICAL_THREAD.get())) {
+             DollItemData data = GLItems.DOLL_DATA.get(left);
+             float cur = data == null ? 20.0F : data.combat().amount();
+             if (!(cur >= 20.0F)) {

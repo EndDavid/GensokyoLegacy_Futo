@@ -1,6 +1,10 @@
 # H（专服 + 真实客户端）：加入路径调查与修复
 
 > 日期：2026-12-01｜状态：**修复完成并实测加入成功**
+>
+> **2026-12-02 更新：本文 §3 的"改 local registry"是临时方案，已被
+> [N-dialog-crash-fix.md](N-dialog-crash-fix.md) 取代** —— 现有方案是 `LazyDialogHolder`
+> + 恢复 synced，客户端并能正常拿到 quest/trade/dialog 数据。本文其余内容仍有效。
 > 证据：`client-join2.log`（修复前，登录包解码失败）、`client-join4.log`（修复后 `jointest: level=minecraft:overworld players=1 server=127.0.0.1:25565`）、`server-join2.log`（`Player185 logged in` / `joined the game`）、截图 `run/evidence/dedicated_join.png`、`run/evidence/event_water_screen_effect.png`
 
 ## 1. 现象（修复前）

@@ -1,0 +1,36 @@
+--- old
++++ new
+@@ -17,13 +17,17 @@
+ import net.minecraft.world.level.block.state.properties.Property;
+ import net.minecraft.world.phys.BlockHitResult;
+ 
+-public record VariantImpl(int max, IntegerProperty variant)
++public record VariantImpl(int max, IntegerProperty variant, boolean randomPlacement)
+    implements CreateBlockStateBlockMethod,
+    DefaultStateBlockMethod,
+    PlacementBlockMethod,
+    UseWithoutItemBlockMethod {
+    public VariantImpl(int max) {
+-      this(max, IntegerProperty.m_61631_("variant", 0, max));
++      this(max, true);
++   }
++
++   public VariantImpl(int max, boolean randomPlacement) {
++      this(max, IntegerProperty.m_61631_("variant", 0, max), randomPlacement);
+    }
+ 
+    public void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+@@ -43,7 +47,11 @@
+    }
+ 
+    public BlockState getStateForPlacement(BlockState state, BlockPlaceContext ctx) {
+-      long seed = state.m_60734_().m_49966_().m_60726_(ctx.m_8083_());
+-      return (BlockState)state.m_61124_(this.variant, RandomSource.m_216335_(seed).m_188503_(this.max + 1));
++      if (!this.randomPlacement) {
++         return state;
++      } else {
++         long seed = state.m_60734_().m_49966_().m_60726_(ctx.m_8083_());
++         return (BlockState)state.m_61124_(this.variant, RandomSource.m_216335_(seed).m_188503_(this.max + 1));
++      }
+    }
+ }

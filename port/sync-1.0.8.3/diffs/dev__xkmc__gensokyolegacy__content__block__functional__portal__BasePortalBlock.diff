@@ -1,0 +1,66 @@
+--- old
++++ new
+@@ -23,35 +23,39 @@
+       private static final String TIME = "gensokyolegacy:portal_time";
+ 
+       public void entityInside(BlockState state, Level level, BlockPos pos, Entity e) {
+-         if (!(level instanceof ServerLevel sl) || e.m_20159_() || e.m_20092_()) {
++         if (!(level instanceof ServerLevel sl) || e.m_20159_()) {
+             return;
+          }
+ 
+-         if (level.m_7702_(pos) instanceof IPortalBlockEntity be) {
+-            CompoundTag var14 = e.getPersistentData();
+-            long now = level.m_46467_();
+-            long last = var14.m_128454_("gensokyolegacy:portal_tick");
+-            if (last == now) {
++         if (e.m_20092_()) {
++            e.m_20091_();
++         } else {
++            if (level.m_7702_(pos) instanceof IPortalBlockEntity be) {
++               CompoundTag var14 = e.getPersistentData();
++               long now = level.m_46467_();
++               long last = var14.m_128454_("gensokyolegacy:portal_tick");
++               if (last == now) {
++                  return;
++               }
++
++               int time = last == now - 1L ? var14.m_128451_("gensokyolegacy:portal_time") : 0;
++               var14.m_128356_("gensokyolegacy:portal_tick", now);
++               if (time < e.m_6078_()) {
++                  var14.m_128405_("gensokyolegacy:portal_time", time + 1);
++                  return;
++               }
++
++               PortalDestination dest = be.getPortalDestination(sl, e, pos);
++               if (dest == null) {
++                  return;
++               }
++
++               var14.m_128473_("gensokyolegacy:portal_time");
++               var14.m_128473_("gensokyolegacy:portal_tick");
++               e.m_20091_();
++               dest.teleport(e);
+                return;
+             }
+-
+-            int time = last == now - 1L ? var14.m_128451_("gensokyolegacy:portal_time") : 0;
+-            var14.m_128356_("gensokyolegacy:portal_tick", now);
+-            if (time < e.m_6078_()) {
+-               var14.m_128405_("gensokyolegacy:portal_time", time + 1);
+-               return;
+-            }
+-
+-            PortalDestination dest = be.getPortalDestination(sl, e, pos);
+-            if (dest == null) {
+-               return;
+-            }
+-
+-            var14.m_128473_("gensokyolegacy:portal_time");
+-            var14.m_128473_("gensokyolegacy:portal_tick");
+-            e.m_20091_();
+-            dest.teleport(e);
+-            return;
+          }
+       }
+ 

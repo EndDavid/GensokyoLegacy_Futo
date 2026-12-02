@@ -1,0 +1,234 @@
+--- old
++++ new
+@@ -5,8 +5,10 @@
+ import com.tterrag.registrate.providers.RegistrateTagsProvider.IntrinsicImpl;
+ import dev.xkmc.gensokyolegacy.compat.datagen.DataProviderInitializer;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
++import dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks;
+ import dev.xkmc.gensokyolegacy.init.registrate.block.GLDecoBlocks;
+ import dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture;
++import dev.xkmc.gensokyolegacy.init.registrate.block.GLNaturalBlocks;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.resources.ResourceKey;
+ import net.minecraft.resources.ResourceLocation;
+@@ -23,6 +25,7 @@
+    public static final TagKey<Structure> MARISA_HOUSE_STRUCTURE = structureTag("marisa_house");
+    public static final TagKey<Structure> MORICHIKA_SHOP_STRUCTURE = structureTag("morichika_shop");
+    public static final TagKey<Structure> ALICE_HOUSE_STRUCTURE = structureTag("alice_house");
++   public static final TagKey<Structure> MYOUREN_TEMPLE_STRUCTURE = structureTag("myouren_temple");
+    public static final TagKey<Structure> CHARACTER_HOMES = structureTag("character_homes");
+    public static final TagKey<Block> CIRNO_PRIMARY = blockTag("structure_fix/cirno_nest/primary");
+    public static final TagKey<Block> CIRNO_FIX = blockTag("structure_fix/cirno_nest/would_fix");
+@@ -34,6 +37,8 @@
+    public static final TagKey<Block> MORICHIKA_FIX = blockTag("structure_fix/morichika_shop/would_fix");
+    public static final TagKey<Block> ALICE_PRIMARY = blockTag("structure_fix/alice_house/primary");
+    public static final TagKey<Block> ALICE_FIX = blockTag("structure_fix/alice_house/would_fix");
++   public static final TagKey<Block> MYOUREN_PRIMARY = blockTag("structure_fix/myouren_temple/primary");
++   public static final TagKey<Block> MYOUREN_FIX = blockTag("structure_fix/myouren_temple/would_fix");
+ 
+    public static TagKey<Structure> structureTag(String name) {
+       return TagKey.m_203882_(Registries.f_256944_, GensokyoLegacy.loc(name));
+@@ -49,12 +54,14 @@
+       pvd.addTag(MARISA_HOUSE_STRUCTURE).m_255204_(structureKey(GLStructureGen.MARISA_HOUSE));
+       pvd.addTag(MORICHIKA_SHOP_STRUCTURE).m_255204_(structureKey(GLStructureGen.MORICHIKA_SHOP));
+       pvd.addTag(ALICE_HOUSE_STRUCTURE).m_255204_(structureKey(GLStructureGen.ALICE_HOUSE));
++      pvd.addTag(MYOUREN_TEMPLE_STRUCTURE).m_255204_(structureKey(GLStructureGen.MYOUREN_TEMPLE));
+       pvd.addTag(CHARACTER_HOMES)
+          .m_206428_(CIRNO_NEST_STRUCTURE)
+          .m_206428_(HAKUREI_SHRINE_STRUCTURE)
+          .m_206428_(MARISA_HOUSE_STRUCTURE)
+          .m_206428_(MORICHIKA_SHOP_STRUCTURE)
+-         .m_206428_(ALICE_HOUSE_STRUCTURE);
++         .m_206428_(ALICE_HOUSE_STRUCTURE)
++         .m_206428_(MYOUREN_TEMPLE_STRUCTURE);
+    }
+ 
+    private static ResourceKey<Structure> structureKey(ResourceLocation id) {
+@@ -350,6 +357,187 @@
+       pvd.addTag(CIRNO_FIX).m_176839_(GensokyoLegacy.loc("ice_brick_stairs"));
+       pvd.addTag(CIRNO_FIX).m_176839_(GensokyoLegacy.loc("spruce_large_table"));
+       pvd.addTag(CIRNO_FIX).m_176839_(GensokyoLegacy.loc("spruce_chair"));
++      pvd.addTag(MYOUREN_PRIMARY)
++         .m_255179_(
++            new Block[]{
++               Blocks.f_50009_,
++               Blocks.f_50005_,
++               Blocks.f_50045_,
++               Blocks.f_50010_,
++               Blocks.f_271170_,
++               Blocks.f_50741_,
++               Blocks.f_50745_,
++               Blocks.f_50705_,
++               Blocks.f_50744_,
++               Blocks.f_50487_,
++               Blocks.f_50220_,
++               Blocks.f_50399_,
++               Blocks.f_50269_,
++               Blocks.f_50479_,
++               Blocks.f_50474_,
++               Blocks.f_50217_,
++               Blocks.f_50398_,
++               Blocks.f_50086_,
++               Blocks.f_50216_,
++               Blocks.f_50472_,
++               Blocks.f_50650_,
++               Blocks.f_50284_,
++               Blocks.f_50413_,
++               Blocks.f_152497_,
++               Blocks.f_50228_,
++               Blocks.f_50281_,
++               Blocks.f_50646_,
++               Blocks.f_50069_,
++               Blocks.f_50222_,
++               Blocks.f_50223_,
++               Blocks.f_50224_,
++               Blocks.f_50225_,
++               Blocks.f_50411_,
++               Blocks.f_50645_,
++               Blocks.f_50635_,
++               Blocks.f_50404_,
++               Blocks.f_50194_,
++               Blocks.f_50609_,
++               Blocks.f_50652_,
++               Blocks.f_50157_,
++               Blocks.f_50409_,
++               Blocks.f_50079_,
++               Blocks.f_50334_,
++               Blocks.f_50639_,
++               Blocks.f_50611_,
++               Blocks.f_50600_,
++               Blocks.f_50387_,
++               Blocks.f_50602_,
++               Blocks.f_50641_,
++               Blocks.f_50470_,
++               Blocks.f_50405_,
++               Blocks.f_152507_,
++               Blocks.f_152567_,
++               Blocks.f_152563_,
++               Blocks.f_152550_,
++               Blocks.f_152589_,
++               Blocks.f_152551_,
++               Blocks.f_152544_,
++               Blocks.f_50397_,
++               Blocks.f_50606_,
++               Blocks.f_50644_,
++               Blocks.f_50630_,
++               Blocks.f_50301_,
++               Blocks.f_50108_,
++               Blocks.f_50573_,
++               Blocks.f_50440_,
++               Blocks.f_50493_,
++               Blocks.f_50546_,
++               Blocks.f_50599_,
++               Blocks.f_152549_,
++               Blocks.f_49994_,
++               Blocks.f_152481_
++            }
++         );
++      pvd.addTag(MYOUREN_PRIMARY)
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_WOOD.log.get())
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_WOOD.wood.get())
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_WOOD.hollowLog.get())
++         .m_255245_((Block)GLNaturalBlocks.STRIPPED_LOCUST_LOG.get())
++         .m_255245_((Block)GLNaturalBlocks.STRIPPED_LOCUST_WOOD.get())
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_PLANKS.get())
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_WALL.get())
++         .m_255245_((Block)GLNaturalBlocks.LOCUST_SET.leaves.get())
++         .m_255245_((Block)GLNaturalBlocks.PINK_CHERRY_SET.leaves.get())
++         .m_255245_((Block)GLDecoBlocks.MYOUREN_FENCE.get());
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("cyan_tiles"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("cyan_tiles_slab"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("cyan_tiles_stairs"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("myouren_bricks"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("myouren_brick_slab"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("myouren_brick_stairs"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("myouren_brick_vertical_slab"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("dark_oak_plank_wall"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("spruce_plank_wall"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("oak_plank_wall"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("spruce_sliding_door"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("paper_window_pane"));
++      pvd.addTag(MYOUREN_PRIMARY).m_176839_(GensokyoLegacy.loc("locust_plaque"));
++      pvd.addTag(MYOUREN_FIX)
++         .m_255179_(
++            new Block[]{
++               Blocks.f_50087_,
++               Blocks.f_50618_,
++               Blocks.f_50094_,
++               Blocks.f_50619_,
++               Blocks.f_50078_,
++               Blocks.f_50680_,
++               Blocks.f_50681_,
++               Blocks.f_152482_,
++               Blocks.f_50065_,
++               Blocks.f_152601_,
++               Blocks.f_50243_,
++               Blocks.f_50393_,
++               Blocks.f_50158_,
++               Blocks.f_50163_,
++               Blocks.f_50184_,
++               Blocks.f_50701_,
++               Blocks.f_50081_,
++               Blocks.f_50310_,
++               Blocks.f_50124_,
++               GLBlocks.Beds.BYAKUREN.get(),
++               GLBlocks.Beds.KYOUKO.get(),
++               GLBlocks.Beds.ICHIRIN.get(),
++               GLBlocks.Beds.NAZRIN.get(),
++               GLBlocks.Beds.SHOU.get(),
++               GLBlocks.Beds.MINAMITSU.get()
++            }
++         );
++      pvd.addTag(MYOUREN_FIX)
++         .m_255179_(
++            new Block[]{
++               (Block)GLFurniture.CRATE.get(),
++               (Block)GLFurniture.BOOK_PILE.get(),
++               (Block)GLFurniture.BOOK_STACK.get(),
++               (Block)GLFurniture.DOOR_CABINET.get(),
++               (Block)GLFurniture.DRAWER_CABINET.get(),
++               (Block)GLFurniture.MYOUREN_DONATION_BOX.get(),
++               (Block)GLFurniture.STONE_LANTERN.get(),
++               (Block)GLFurniture.RED_LANTERN.get(),
++               (Block)GLFurniture.WHITE_LANTERN.get(),
++               (Block)GLFurniture.GREEN_FRAME_LANTERN.get(),
++               (Block)GLFurniture.PAPER_LANTERN.get(),
++               (Block)GLFurniture.CENSER.get(),
++               (Block)GLFurniture.FLAGPOLE.get(),
++               (Block)GLFurniture.MYOUREN_FLAG.get(),
++               (Block)GLFurniture.JIZO.get(),
++               (Block)GLFurniture.JIZO_MYOUREN.get(),
++               (Block)GLFurniture.JIZO_STRAW_HAT.get(),
++               (Block)GLFurniture.TEA_TABLE.get(),
++               (Block)GLFurniture.CARTON.get(),
++               (Block)GLBlocks.TREASURE_BASKET.get(),
++               (Block)GLDecoBlocks.SCROLL_CLOUD.get(),
++               (Block)GLDecoBlocks.SCROLL_BISHAMONTEN.get(),
++               (Block)GLDecoBlocks.SCROLL_SUN.get(),
++               (Block)GLDecoBlocks.SCROLL_TEXT.get(),
++               (Block)GLDecoBlocks.SCROLL_PILE.get(),
++               (Block)GLDecoBlocks.GREEN_SCROLL_PILE.get()
++            }
++         );
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("tatami_block"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("spruce_large_table"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("oak_chair"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("spruce_chair"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("dark_oak_large_chair"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("cushion"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("blue_cushion"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("white_cushion"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("yellow_cushion"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("golden_lotus"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("large_water_lily"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("small_water_lily"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("red_spider_lily"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("flame_cattail"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("pink_cherry_fallen_leaves"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("mixed_fallen_leaves"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("spooky_bush"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("tower_grass_small"));
++      pvd.addTag(MYOUREN_FIX).m_176839_(GensokyoLegacy.loc("tower_grass_large"));
+    }
+ 
+    public static void register() {

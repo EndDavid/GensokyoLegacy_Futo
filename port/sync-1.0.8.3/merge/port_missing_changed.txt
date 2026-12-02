@@ -1,0 +1,4 @@
+dev/xkmc/gensokyolegacy/compat/jei/GLJEIPlugin.java
+dev/xkmc/gensokyolegacy/compat/jei/QuestRewardCategory.java
+dev/xkmc/gensokyolegacy/init/GLClient.java
+dev/xkmc/gensokyolegacy/init/data/biome/GLBiomeModifierGen.java

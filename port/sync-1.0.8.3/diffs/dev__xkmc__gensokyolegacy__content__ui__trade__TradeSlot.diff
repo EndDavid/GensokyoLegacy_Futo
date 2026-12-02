@@ -1,0 +1,17 @@
+--- old
++++ new
+@@ -5,14 +5,8 @@
+ import net.minecraft.world.inventory.Slot;
+ 
+ public class TradeSlot extends Slot {
+-   public boolean active = true;
+-
+    public TradeSlot(Container p_40223_, int p_40224_, int p_40225_, int p_40226_) {
+       super(p_40223_, p_40224_, p_40225_, p_40226_);
+-   }
+-
+-   public boolean m_6659_() {
+-      return this.active;
+    }
+ 
+    public boolean m_280329_() {

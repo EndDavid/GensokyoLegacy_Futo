@@ -1,0 +1,757 @@
+[
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/command/GLCommands.class",
+  "added": 471,
+  "removed": 165
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/worldgen/structure/FlatCheckStructure.class",
+  "added": 82,
+  "removed": 376
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/MarisaQDGen.class",
+  "added": 233,
+  "removed": 197
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/trade/TradeScreen.class",
+  "added": 200,
+  "removed": 157
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/StrayDollEntity.class",
+  "added": 331,
+  "removed": 13
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/GLLang.class",
+  "added": 302,
+  "removed": 14
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/ReimuQDGen.class",
+  "added": 166,
+  "removed": 139
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/compat/jei/QuestRewardCategory.class",
+  "added": 201,
+  "removed": 31
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/GLStructureGen.class",
+  "added": 150,
+  "removed": 68
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/GLStructureTagGen.class",
+  "added": 189,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/deco/donation/DonationBoxBlockEntity.class",
+  "added": 177,
+  "removed": 9
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/trade/TradeMenu.class",
+  "added": 108,
+  "removed": 38
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/block/GLFurniture.class",
+  "added": 119,
+  "removed": 26
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/home/datamap/StructureInterior.class",
+  "added": 109,
+  "removed": 34
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLItems.class",
+  "added": 118,
+  "removed": 20
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/AliceQDGen.class",
+  "added": 88,
+  "removed": 48
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/helper/StructFlatJigsawBuilding.class",
+  "added": 110,
+  "removed": 17
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/MorichikaQDGen.class",
+  "added": 81,
+  "removed": 41
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/GiftQDGen.class",
+  "added": 94,
+  "removed": 26
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/PlayerRenderEvent.class",
+  "added": 8,
+  "removed": 90
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/loot/GiftLootGen.class",
+  "added": 84,
+  "removed": 13
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/render/StrayDollHeldItemLayer.class",
+  "added": 77,
+  "removed": 9
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/GLAdvGen.class",
+  "added": 73,
+  "removed": 13
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLEntities.class",
+  "added": 84,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/home/structure/StructureHomeData.class",
+  "added": 52,
+  "removed": 28
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/block/GLDecoBlocks.class",
+  "added": 70,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/impl/GeoYoukaiAnim.class",
+  "added": 52,
+  "removed": 15
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/worldgen/structure/PieceTree.class",
+  "added": 26,
+  "removed": 39
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/GLOverworldRegion.class",
+  "added": 15,
+  "removed": 50
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/behavior/task/core/YoukaiMoveTask.class",
+  "added": 16,
+  "removed": 48
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/renderer/YoukaiBubbleLayer.class",
+  "added": 32,
+  "removed": 31
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/nue/UfoItem.class",
+  "added": 31,
+  "removed": 32
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/GLClient.class",
+  "added": 37,
+  "removed": 24
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/trade/TradeOffer.class",
+  "added": 42,
+  "removed": 15
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/mixin/ItemInHandRendererMixin.class",
+  "added": 30,
+  "removed": 27
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/reward/LootReader.class",
+  "added": 40,
+  "removed": 16
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/StructureConfigBuilder.class",
+  "added": 52,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/tool/Dowser.class",
+  "added": 46,
+  "removed": 7
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/helper/StructFlatBuilding.class",
+  "added": 37,
+  "removed": 16
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/deco/donation/DonationBoxShape.class",
+  "added": 42,
+  "removed": 10
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/functional/portal/BasePortalBlock.class",
+  "added": 28,
+  "removed": 24
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/functional/portal/GapPortalRenderer.class",
+  "added": 32,
+  "removed": 19
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/block/GLNaturalBlocks.class",
+  "added": 41,
+  "removed": 9
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/party/core/PartyAttachment.class",
+  "added": 17,
+  "removed": 29
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/block/GLBlocks.class",
+  "added": 43,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/behavior/task/party/PartyContext.class",
+  "added": 36,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/render/DollRenderer.class",
+  "added": 1,
+  "removed": 39
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/render/DollHeldItemLayer.class",
+  "added": 1,
+  "removed": 39
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/GLMetaEventHandlers.class",
+  "added": 36,
+  "removed": 3
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/common/client/GloveTargetCache.class",
+  "added": 35,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/deco/shelf/ShelfBlockEntity.class",
+  "added": 3,
+  "removed": 36
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/home/structure/StructureHomeHolder.class",
+  "added": 32,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/util/SpriteButton.class",
+  "added": 16,
+  "removed": 20
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/behavior/module/TalkModule.class",
+  "added": 33,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/party/core/PartyArea.class",
+  "added": 0,
+  "removed": 35
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/area/AreaEffectManager.class",
+  "added": 17,
+  "removed": 17
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/home/structure/AbnormalCache.class",
+  "added": 7,
+  "removed": 27
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/GLConfigGen.class",
+  "added": 33,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/ingredient/FairyDustItem.class",
+  "added": 18,
+  "removed": 13
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/index/IndexStorage.class",
+  "added": 29,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/AbstractBiomeGen.class",
+  "added": 19,
+  "removed": 8
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/MyourenTempleBarrensBiomeGen.class",
+  "added": 22,
+  "removed": 3
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/QuestDialogData.class",
+  "added": 20,
+  "removed": 5
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/dialog/SimpleDialogSession.class",
+  "added": 13,
+  "removed": 11
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/MiscEventHandlers.class",
+  "added": 22,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/dagger/DaggerGloveMode.class",
+  "added": 16,
+  "removed": 6
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/impl/DollOneShotController.class",
+  "added": 10,
+  "removed": 8
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/misc/CoinDanmakuBulletEntity.class",
+  "added": 17,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/character/CharacterAttachment.class",
+  "added": 17,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/network/QuestLootToClient.class",
+  "added": 9,
+  "removed": 8
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/GensokyoLegacy.class",
+  "added": 14,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/base/VariantImpl.class",
+  "added": 12,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/CirnoQDGen.class",
+  "added": 15,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/minamitsu/MinamitsuEntity.class",
+  "added": 15,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/dialog/DialogScreen.class",
+  "added": 3,
+  "removed": 12
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/worldgen/structure/MultiSpreadPlacement.class",
+  "added": 14,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/handle/TradeHandle.class",
+  "added": 13,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/renderer/YoukaiHeldItemLayer.class",
+  "added": 12,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/SakuyaQDGen.class",
+  "added": 10,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/GLModConfig.class",
+  "added": 13,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/GLAttackListener.class",
+  "added": 13,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/impl/YoukaiEating.class",
+  "added": 13,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/compat/l2lib/datamap/DataMapConfigs.class",
+  "added": 13,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/party/core/PartyFoodValue.class",
+  "added": 0,
+  "removed": 13
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/GLClientEventHandlers.class",
+  "added": 11,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/util/MobSpawnRules.class",
+  "added": 10,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/core/CodecRegistry.class",
+  "added": 10,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/YoukaiEntity.class",
+  "added": 10,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/spell/mover/AttachedFreeRotMover.class",
+  "added": 5,
+  "removed": 5
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/mixin/DowserItemInHandLayerMixin.class",
+  "added": 6,
+  "removed": 3
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/dagger/DaggerGloveItem.class",
+  "added": 5,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/party/core/PartySend.class",
+  "added": 1,
+  "removed": 8
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLWorldGen.class",
+  "added": 8,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/helper/StructBuilding.class",
+  "added": 8,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/GLBiomeModifierGen.class",
+  "added": 8,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/compat/jei/GLJEIPlugin.class",
+  "added": 7,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/MinamitsuQDGen.class",
+  "added": 4,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/spell/mover/AttachedMover.class",
+  "added": 4,
+  "removed": 4
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/item/umbrella/mode/TravelMode.class",
+  "added": 1,
+  "removed": 7
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/MobEffectEventHandlers.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/sakuya/SakuyaEntity.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/oni/SuikaEntity.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/merchant/MorichikaEntity.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/magician/AliceEntity.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/characters/fairy/CirnoEntity.class",
+  "added": 7,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/home/datamap/InteriorRoom.class",
+  "added": 6,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/loot/EntityLootGen.class",
+  "added": 6,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/dialog/DialogOption.class",
+  "added": 3,
+  "removed": 3
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/ui/trade/TradeSlot.class",
+  "added": 0,
+  "removed": 6
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLMisc.class",
+  "added": 5,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/SmartYoukaiEntity.class",
+  "added": 5,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/quest/QuestData.class",
+  "added": 3,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/quest/QuestAttachment.class",
+  "added": 3,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLEffects.class",
+  "added": 4,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/structure/helper/SetContext.class",
+  "added": 4,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/GLTagGen.class",
+  "added": 4,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/compat/l2lib/DCVal.class",
+  "added": 4,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/requirement/RollItemRequirement.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/requirement/QuestRequirement.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/dialog/SimpleDialogOption.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/dialog/RandomDialogOption.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/dialog/GroupDialogOption.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/impl/YoukaiFlags.class",
+  "added": 3,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/MagicalForestBiomeGen.class",
+  "added": 2,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/event/DollEventHandlers.class",
+  "added": 2,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/dialog/Dialog.class",
+  "added": 2,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLParticles.class",
+  "added": 3,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLMeta.class",
+  "added": 3,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/render/StrayDollRenderer.class",
+  "added": 1,
+  "removed": 2
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/area/LevelAreaAttachment.class",
+  "added": 0,
+  "removed": 3
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/GLBiomeGen.class",
+  "added": 2,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/GLPackets.class",
+  "added": 2,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/GLClientTick.class",
+  "added": 2,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/youkai/impl/YoukaiAnim.class",
+  "added": 2,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/registrate/GLSounds.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/YuyukoQDGen.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/rpg/SuikaQDGen.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/handle/QuestHandle.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/rpg/action/StartQuestAction.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/misc/NueTridentProjectile.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/entity/dolls/impl/DollGeo.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/area/AreaEffectRenderer.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/area/AreaChunkHolder.class",
+  "added": 1,
+  "removed": 1
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/YoukaiMountainFoothillsBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/UntroddenValleyBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/TenguSettlementBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/SakuraForestBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/MuenzukaBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/init/data/biome/biomes/GenbuRavineBiomeGen.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/block/functional/barriers/SealingPotBlock.class",
+  "added": 0,
+  "removed": 0
+ },
+ {
+  "file": "dev/xkmc/gensokyolegacy/content/attachment/area/AreaEffectSyncPacket.class",
+  "added": 0,
+  "removed": 0
+ }
+]

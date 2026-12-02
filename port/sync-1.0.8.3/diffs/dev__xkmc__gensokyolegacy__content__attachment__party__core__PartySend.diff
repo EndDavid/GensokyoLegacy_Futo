@@ -1,0 +1,18 @@
+--- old
++++ new
+@@ -107,14 +107,7 @@
+                PartyAttachment party = PartyAttachment.of(level, partyChunk);
+                if (party != null && !party.active()) {
+                   party.start(
+-                     level.m_46745_(center),
+-                     level.m_46467_(),
+-                     sp.m_20148_(),
+-                     anchor,
+-                     plan.roster(),
+-                     plan.capacity(),
+-                     PartyArea.foodAround(level, anchor),
+-                     PartyArea.seatsAround(level, anchor)
++                     level.m_46745_(center), level.m_46467_(), sp.m_20148_(), anchor, plan.roster(), plan.capacity(), plan.area().food(), plan.area().seats()
+                   );
+                   PartyTicker.register(level, partyChunk);
+                   level.m_5594_(null, anchor, SoundEvents.f_11887_, SoundSource.BLOCKS, 0.8F, 1.4F);

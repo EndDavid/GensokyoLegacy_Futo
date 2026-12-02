@@ -1,0 +1,29 @@
+--- old
++++ new
+@@ -5,6 +5,7 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.StructureConfig;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyFood;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyTaste;
++import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxData;
+ import dev.xkmc.gensokyolegacy.content.block.deco.shelf.MorichikaOfferData;
+ import dev.xkmc.gensokyolegacy.content.item.gift.GiftItemData;
+ import dev.xkmc.gensokyolegacy.content.item.gift.GiftPreference;
+@@ -53,6 +54,18 @@
+ 
+       @Override
+       public LinkedHashMap<ResourceLocation, DialogConfig> values() {
++         return this.values;
++      }
++   }
++
++   @SerialClass
++   public static final class DonationBoxes extends DataMapConfig<DonationBoxData> {
++      @SerialField
++      @ConfigCollect(CollectType.MAP_OVERWRITE)
++      public LinkedHashMap<ResourceLocation, DonationBoxData> values = new LinkedHashMap<>();
++
++      @Override
++      public LinkedHashMap<ResourceLocation, DonationBoxData> values() {
+          return this.values;
+       }
+    }

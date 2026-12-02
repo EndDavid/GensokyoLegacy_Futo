@@ -1,0 +1,8 @@
+dev/xkmc/gensokyolegacy/content/entity/dolls/render/DollHeldItemLayer$SpearPose.class
+dev/xkmc/gensokyolegacy/content/rpg/trade/IClientOffer$SellOffer.class
+dev/xkmc/gensokyolegacy/content/rpg/trade/IClientOffer$WantOffer.class
+dev/xkmc/gensokyolegacy/content/rpg/trade/IClientOffer.class
+dev/xkmc/gensokyolegacy/content/worldgen/structure/FlatCheckStructure$Prefilter.class
+dev/xkmc/gensokyolegacy/content/worldgen/structure/FlatCheckStructure$RegionReport.class
+dev/xkmc/gensokyolegacy/content/worldgen/structure/FlatCheckStructure$RegionStats.class
+dev/xkmc/gensokyolegacy/content/worldgen/structure/FlatCheckStructure$Validated.class

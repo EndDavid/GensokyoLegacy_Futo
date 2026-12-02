@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -2,6 +2,7 @@
+ 
+ import dev.xkmc.gensokyolegacy.compat.datagen.DataProviderInitializer;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
++import dev.xkmc.gensokyolegacy.init.data.biome.biomes.MagicalForestBiomeGen;
+ import dev.xkmc.gensokyolegacy.init.data.biome.biomes.MyourenTempleBarrensBiomeGen;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLEntities;
+ import java.util.List;
+@@ -28,6 +29,13 @@
+                )
+             );
+             ctx.m_255272_(
++               biomeMod("stray_doll"),
++               new AddSpawnsBiomeModifier(
++                  HolderSet.m_205809_(new Holder[]{ctx.m_255420_(Registries.f_256952_).m_255043_(MagicalForestBiomeGen.KEY)}),
++                  List.of(new SpawnerData((EntityType)GLEntities.STRAY_DOLL.get(), 10, 3, 5))
++               )
++            );
++            ctx.m_255272_(
+                biomeMod("stray_ghost"),
+                new AddSpawnsBiomeModifier(
+                   HolderSet.m_205809_(new Holder[]{ctx.m_255420_(Registries.f_256952_).m_255043_(MyourenTempleBarrensBiomeGen.KEY)}),

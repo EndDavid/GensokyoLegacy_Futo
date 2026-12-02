@@ -1,0 +1,58 @@
+--- old
++++ new
+@@ -4,6 +4,7 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.misc.FrogGodCapability;
+ import dev.xkmc.gensokyolegacy.content.attachment.misc.KoishiAttackCapability;
+ import dev.xkmc.gensokyolegacy.content.attachment.storage.PendingItemStorage;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.SimpleDecoBlock;
+ import dev.xkmc.gensokyolegacy.content.entity.characters.rumia.RumiaEntity;
+ import dev.xkmc.gensokyolegacy.content.entity.foundation.IDimensionBoundEntity;
+ import dev.xkmc.gensokyolegacy.content.item.character.TouhouHatItem;
+@@ -17,12 +18,16 @@
+ import dev.xkmc.gensokyolegacy.init.data.GLDamageTypes;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
++import dev.xkmc.gensokyolegacy.init.registrate.block.GLDecoBlocks;
++import dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture;
++import dev.xkmc.l2modularblock.DelegateBlock;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.animal.Cat;
+ import net.minecraft.world.entity.animal.frog.Frog;
+ import net.minecraft.world.entity.player.Player;
++import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.Items;
+ import net.minecraftforge.event.AnvilUpdateEvent;
+@@ -34,6 +39,7 @@
+ import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
+ import net.minecraftforge.event.entity.player.PlayerEvent.StartTracking;
+ import net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract;
++import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
+ import net.minecraftforge.eventbus.api.EventPriority;
+ import net.minecraftforge.eventbus.api.SubscribeEvent;
+ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+@@ -42,6 +48,22 @@
+    modid = "gensokyolegacy"
+ )
+ public class MiscEventHandlers {
++   @SubscribeEvent
++   public static void onFuel(FurnaceFuelBurnTimeEvent event) {
++      Item item = event.getItemStack().m_41720_();
++      if (item == ((SimpleDecoBlock)GLFurniture.PAPER_LANTERN.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_EMPTY.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_CLOUD.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_BISHAMONTEN.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_SUN.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_TEMPLE.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_TEXT.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.SCROLL_PILE.get()).m_5456_()
++         || item == ((DelegateBlock)GLDecoBlocks.GREEN_SCROLL_PILE.get()).m_5456_()) {
++         event.setBurnTime(100);
++      }
++   }
++
+    @SubscribeEvent
+    public static void onAnvilUpdate(AnvilUpdateEvent e) {
+       ItemStack left = e.getLeft();

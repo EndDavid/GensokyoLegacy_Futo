@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -87,7 +87,7 @@
+       }
+ 
+       if (!held.m_41619_() && !(held.m_41720_() instanceof UfoItem)) {
+-         target.m_21008_(hand, UfoItem.wrap(held));
++         target.m_21008_(hand, UfoItem.wrap(held, target.m_217043_()));
+          if (target instanceof Mob mob) {
+             mob.m_21508_(hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+          }

@@ -1,0 +1,74 @@
+--- old
++++ new
+@@ -4,12 +4,19 @@
+ import dev.xkmc.gensokyolegacy.content.worldgen.feature.TreeFeatures;
+ import dev.xkmc.gensokyolegacy.content.worldgen.feature.lake.LakeConfig;
+ import dev.xkmc.gensokyolegacy.content.worldgen.feature.template.TemplateFeatureConfig;
++import dev.xkmc.gensokyolegacy.content.worldgen.placement.AvoidStructuresFilter;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.data.biome.AbstractBiomeGen;
+ import dev.xkmc.gensokyolegacy.init.data.biome.GensokyoBiomeFeatures;
++import dev.xkmc.gensokyolegacy.init.data.structure.GLStructureGen;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLWorldGen;
+ import dev.xkmc.gensokyolegacy.init.registrate.block.GLNaturalBlocks;
+ import java.util.List;
++import net.minecraft.core.Holder;
++import net.minecraft.core.HolderGetter;
++import net.minecraft.core.HolderSet;
++import net.minecraft.core.Holder.Reference;
++import net.minecraft.core.registries.Registries;
+ import net.minecraft.data.worldgen.BootstapContext;
+ import net.minecraft.data.worldgen.features.FeatureUtils;
+ import net.minecraft.data.worldgen.placement.CavePlacements;
+@@ -34,9 +41,13 @@
+ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+ import net.minecraft.world.level.levelgen.placement.RarityFilter;
+ import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
++import net.minecraft.world.level.levelgen.structure.Structure;
+ 
+ public class MyourenTempleBarrensBiomeGen extends AbstractBiomeGen {
+    public static final ResourceKey<Biome> KEY = biome("myouren_temple_barrens");
++   private static final int LAKE_CLEARANCE = 11;
++   private static final int LOCUST_CLEARANCE = 6;
++   private static final int TOMB_CLEARANCE = 2;
+    private static final ResourceKey<ConfiguredFeature<?, ?>> BARRENS_SCRUB = cf("barrens_scrub");
+    private static final ResourceKey<PlacedFeature> BARRENS_SCRUB_PF = pf("barrens_scrub");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> TOMB = cf("barrens_tomb");
+@@ -124,7 +135,7 @@
+       Builder<ResourceLocation> tombs = SimpleWeightedRandomList.m_146263_();
+ 
+       for (int i = 1; i <= 3; i++) {
+-         tombs.m_146271_(GensokyoLegacy.loc("myouren_temple/tomb_0" + i), 1);
++         tombs.m_146271_(GensokyoLegacy.loc("biome/graveyard/tomb_0" + i), 1);
+       }
+ 
+       FeatureUtils.m_254977_(
+@@ -149,18 +160,26 @@
+ 
+    @Override
+    protected void placed(AbstractBiomeGen.Registrar reg) {
+-      reg.trees(LOCUST_TREES_PF, reg.feature(TreeFeatures.TreeType.LOCUST.cfKey), CountPlacement.m_191628_(2));
++      reg.trees(LOCUST_TREES_PF, reg.feature(TreeFeatures.TreeType.LOCUST.cfKey), CountPlacement.m_191628_(2), avoid(reg, 6));
+       reg.cover(BARRENS_SCRUB_PF, reg.feature(BARRENS_SCRUB), CountPlacement.m_191628_(8));
+       reg.cover(GOLDEN_LOTUS_PF, reg.feature(GOLDEN_LOTUS), RarityFilter.m_191900_(8));
+-      reg.floor(TOMB_PF, reg.feature(TOMB), RarityFilter.m_191900_(12));
++      reg.floor(TOMB_PF, reg.feature(TOMB), RarityFilter.m_191900_(12), avoid(reg, 2));
+       reg.placed(
+          LAKE_PF,
+          reg.feature(LAKE),
+          RarityFilter.m_191900_(3),
+          InSquarePlacement.m_191715_(),
++         avoid(reg, 11),
+          HeightmapPlacement.m_191702_(Types.MOTION_BLOCKING_NO_LEAVES),
+          SurfaceWaterDepthFilter.m_191950_(0),
+          BiomeFilter.m_191561_()
+       );
+    }
++
++   private static AvoidStructuresFilter avoid(AbstractBiomeGen.Registrar reg, int clearance) {
++      HolderGetter<Structure> lookup = reg.ctx().m_255420_(Registries.f_256944_);
++      Reference<Structure> temple = lookup.m_255043_(ResourceKey.m_135785_(Registries.f_256944_, GLStructureGen.MYOUREN_TEMPLE));
++      Reference<Structure> graveyard = lookup.m_255043_(ResourceKey.m_135785_(Registries.f_256944_, GLStructureGen.SMALL_GRAVEYARD));
++      return new AvoidStructuresFilter(HolderSet.m_205809_(new Holder[]{temple, graveyard}), clearance);
++   }
+ }

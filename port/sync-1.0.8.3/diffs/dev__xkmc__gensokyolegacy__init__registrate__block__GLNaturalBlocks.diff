@@ -1,0 +1,115 @@
+--- old
++++ new
+@@ -4,6 +4,7 @@
+ import com.tterrag.registrate.providers.DataGenContext;
+ import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+ import com.tterrag.registrate.providers.RegistrateItemModelProvider;
++import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+ import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
+ import com.tterrag.registrate.util.entry.BlockEntry;
+ import dev.xkmc.gensokyolegacy.compat.l2lib.GLRegistrate;
+@@ -70,6 +71,7 @@
+ import net.minecraft.world.level.block.SaplingBlock;
+ import net.minecraft.world.level.block.SoundType;
+ import net.minecraft.world.level.block.TallGrassBlock;
++import net.minecraft.world.level.block.WallBlock;
+ import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
+ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+ import net.minecraft.world.level.block.state.properties.BooleanProperty;
+@@ -98,6 +100,7 @@
+ public class GLNaturalBlocks {
+    public static final SimpleEntry<CreativeModeTab> TAB;
+    public static final BlockEntry<SimpleBushBlock> STAR_FLOWER;
++   public static final BlockEntry<SimpleBushBlock> RED_SPIDER_LILY;
+    public static final BlockEntry<GoldenLotusBlock> GOLDEN_LOTUS;
+    public static final BlockEntry<SimpleBushBlock> TOWER_GRASS_SMALL;
+    public static final BlockEntry<SimpleBushBlock> TOWER_GRASS_LARGE;
+@@ -124,6 +127,7 @@
+    public static final BlockEntry<Block> LOCUST_PLANKS;
+    public static final BlockEntry<RotatedPillarBlock> STRIPPED_LOCUST_LOG;
+    public static final BlockEntry<RotatedPillarBlock> STRIPPED_LOCUST_WOOD;
++   public static final BlockEntry<WallBlock> LOCUST_WALL;
+    public static final GLNaturalBlocks.TreeSet BLUE_FUR_SET;
+    public static final GLNaturalBlocks.TreeSet ORANGE_MAPLE_SET;
+    public static final GLNaturalBlocks.TreeSet RED_MAPLE_SET;
+@@ -183,6 +187,19 @@
+          .tag(new TagKey[]{BlockTags.f_13037_})
+          .register();
+       GLItemDataMaps.add(STAR_FLOWER, new GiftItemData(1, 1000, GiftType.MAGIC), null);
++      RED_SPIDER_LILY = ((BlockBuilder)reg.block("red_spider_lily", p -> new SimpleBushBlock(p, Block.m_49796_(3.0, 0.0, 3.0, 13.0, 14.0, 13.0)))
++            .initialProperties(() -> Blocks.f_50112_)
++            .blockstate(
++               (ctx, pvd) -> pvd.simpleBlock(
++                     (Block)ctx.get(), ((BlockModelBuilder)pvd.models().cross(ctx.getName(), pvd.modLoc("block/nature/" + ctx.getName()))).renderType("cutout")
++                  )
++            )
++            .tag(new TagKey[]{BlockTags.f_13037_})
++            .item()
++            .model((ctx, pvd) -> pvd.generated(ctx, new ResourceLocation[]{pvd.modLoc("block/nature/" + ctx.getName())}))
++            .tag(new TagKey[]{ItemTags.f_13145_})
++            .build())
++         .register();
+       GOLDEN_LOTUS = ((BlockBuilder)reg.block("golden_lotus", GoldenLotusBlock::new)
+             .initialProperties(() -> Blocks.f_50112_)
+             .properties(p -> p.m_60977_())
+@@ -481,6 +498,8 @@
+          p -> new SheddingLeavesBlock(p, () -> (ParticleOptions)GLParticles.PURPLE_CHERRY_BLOSSOM.get())
+       );
+       Properties locustProp = Properties.m_60926_(Blocks.f_50003_).m_284180_(MapColor.f_283889_);
++      ResourceLocation strippedLocustTexture = GensokyoLegacy.loc("block/wood/stripped_locust_log_side");
++      ResourceLocation locustWallTexture = GensokyoLegacy.loc("block/wood/locust_wall");
+       LOCUST_PLANKS = ((BlockBuilder)reg.block("locust_planks", Block::new)
+             .properties(p -> Properties.m_60926_(Blocks.f_50705_).m_284180_(MapColor.f_283889_))
+             .blockstate((ctx, pvd) -> pvd.simpleBlock((Block)ctx.get(), pvd.models().cubeAll(ctx.getName(), pvd.modLoc("block/wood/" + ctx.getName()))))
+@@ -491,11 +510,7 @@
+          .register();
+       STRIPPED_LOCUST_LOG = ((BlockBuilder)reg.block("stripped_locust_log", RotatedPillarBlock::new)
+             .properties(p -> locustProp)
+-            .blockstate(
+-               (ctx, pvd) -> GLBlockDatagenHelper.genColumnState(
+-                     ctx, pvd, pvd.modLoc("block/wood/stripped_locust_log_side"), pvd.modLoc("block/wood/locust_log_top")
+-                  )
+-            )
++            .blockstate((ctx, pvd) -> GLBlockDatagenHelper.genColumnState(ctx, pvd, strippedLocustTexture, pvd.modLoc("block/wood/locust_log_top")))
+             .tag(new TagKey[]{BlockTags.f_144280_, BlockTags.f_13106_, BlockTags.f_13105_})
+             .item()
+             .tag(new TagKey[]{ItemTags.f_13181_, ItemTags.f_13182_})
+@@ -511,10 +526,13 @@
+             }
+          )
+          .register();
+-      STRIPPED_LOCUST_WOOD = ((BlockBuilder)reg.block("stripped_locust_wood", RotatedPillarBlock::new).properties(p -> locustProp).blockstate((ctx, pvd) -> {
+-            ResourceLocation side = pvd.modLoc("block/wood/stripped_locust_log_side");
+-            GLBlockDatagenHelper.genColumnState(ctx, pvd, side, side);
+-         }).tag(new TagKey[]{BlockTags.f_144280_, BlockTags.f_13106_, BlockTags.f_13105_}).item().tag(new TagKey[]{ItemTags.f_13181_, ItemTags.f_13182_}).build())
++      STRIPPED_LOCUST_WOOD = ((BlockBuilder)reg.block("stripped_locust_wood", RotatedPillarBlock::new)
++            .properties(p -> locustProp)
++            .blockstate((ctx, pvd) -> GLBlockDatagenHelper.genColumnState(ctx, pvd, strippedLocustTexture, strippedLocustTexture))
++            .tag(new TagKey[]{BlockTags.f_144280_, BlockTags.f_13106_, BlockTags.f_13105_})
++            .item()
++            .tag(new TagKey[]{ItemTags.f_13181_, ItemTags.f_13182_})
++            .build())
+          .recipe(
+             (ctx, pvd) -> {
+                RecipeCategory var10001 = RecipeCategory.BUILDING_BLOCKS;
+@@ -524,6 +542,20 @@
+                   .m_126209_((ItemLike)ctx.get())
+                   .m_126140_(pvd, GensokyoLegacy.loc("stripped_locust_wood_to_locust_planks"));
+             }
++         )
++         .register();
++      LOCUST_WALL = ((BlockBuilder)reg.block("locust_wall", WallBlock::new)
++            .initialProperties(() -> Blocks.f_50003_)
++            .properties(p -> p.m_284180_(MapColor.f_283889_).m_280606_())
++            .blockstate((ctx, pvd) -> pvd.wallBlock((WallBlock)ctx.get(), locustWallTexture))
++            .tag(new TagKey[]{BlockTags.f_13032_, BlockTags.f_144280_})
++            .item()
++            .model((ctx, pvd) -> pvd.wallInventory(ctx.getName(), locustWallTexture))
++            .tag(new TagKey[]{ItemTags.f_13140_})
++            .tab(GLDecoBlocks.TAB.key())
++            .build())
++         .recipe(
++            (ctx, pvd) -> RegistrateRecipeProvider.m_246382_(pvd, RecipeCategory.BUILDING_BLOCKS, (ItemLike)ctx.get(), (ItemLike)STRIPPED_LOCUST_LOG.get())
+          )
+          .register();
+       LOCUST_WOOD = new GLNaturalBlocks.WoodSet(reg, "locust", LOCUST_PLANKS, STRIPPED_LOCUST_LOG, STRIPPED_LOCUST_WOOD, locustProp, "locust_hollow_log");

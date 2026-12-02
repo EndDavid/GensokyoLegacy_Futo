@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -36,7 +36,7 @@
+       controllers.add(new AnimationController[]{new AnimationController(this.asDoll(), "all", 3, this::dollAnimController)});
+       controllers.add(
+          new AnimationController[]{
+-            new DollOneShotController(this.asDoll())
++            new DollOneShotController<>(this.asDoll(), ATTACK, this.asDoll()::dollOneShotAnimController)
+                .receiveTriggeredAnimations()
+                .triggerableAnim("attack", ATTACK)
+                .triggerableAnim("slap", SLAP)

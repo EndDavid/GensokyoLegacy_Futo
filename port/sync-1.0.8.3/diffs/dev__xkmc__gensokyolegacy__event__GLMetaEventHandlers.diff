@@ -1,0 +1,80 @@
+--- old
++++ new
+@@ -9,11 +9,16 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.party.food.FoodResultCache;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.network.PartyGiftToClient;
+ import dev.xkmc.gensokyolegacy.content.cooldown.CooldownClock;
++import dev.xkmc.gensokyolegacy.content.item.treasure.OreRecipe;
++import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerManager;
++import dev.xkmc.gensokyolegacy.content.item.treasure.network.TreasureTowerToClient;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.ServerCharacterDialogManager;
+ import dev.xkmc.gensokyolegacy.content.rpg.network.QuestLootToClient;
+ import dev.xkmc.gensokyolegacy.content.rpg.reward.LootReader;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.RegionMemo;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
++import java.util.ArrayList;
+ import java.util.List;
+ import java.util.UUID;
+ import net.minecraft.server.MinecraftServer;
+@@ -22,6 +27,8 @@
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.chunk.LevelChunk;
+ import net.minecraftforge.event.OnDatapackSyncEvent;
++import net.minecraftforge.event.TagsUpdatedEvent;
++import net.minecraftforge.event.TagsUpdatedEvent.UpdateCause;
+ import net.minecraftforge.event.TickEvent.LevelTickEvent;
+ import net.minecraftforge.event.TickEvent.Phase;
+ import net.minecraftforge.event.TickEvent.PlayerTickEvent;
+@@ -29,6 +36,7 @@
+ import net.minecraftforge.event.level.ChunkWatchEvent.UnWatch;
+ import net.minecraftforge.event.level.ChunkWatchEvent.Watch;
+ import net.minecraftforge.event.level.LevelEvent.Unload;
++import net.minecraftforge.event.server.ServerStoppedEvent;
+ import net.minecraftforge.eventbus.api.SubscribeEvent;
+ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+ 
+@@ -39,15 +47,40 @@
+    @SubscribeEvent
+    public static void reload(OnDatapackSyncEvent event) {
+       ServerPlayer sp = event.getPlayer();
++      MinecraftServer server = event.getPlayerList().m_7873_();
+       if (sp == null) {
+          ServerCharacterDialogManager.clearCache();
+          FoodResultCache.invalidate();
+-      } else {
+-         MinecraftServer server = sp.m_20194_();
+-         if (server != null) {
++         RegionMemo.clearAll();
++      }
++
++      if (server != null) {
++         if (sp != null) {
+             GensokyoLegacy.HANDLER.toClientPlayer(new PartyGiftToClient(PartyGiftReader.all(server)), sp);
+             GensokyoLegacy.HANDLER.toClientPlayer(new QuestLootToClient(LootReader.questRewards(server)), sp);
+          }
++
++         ArrayList<OreRecipe> recipes = new ArrayList<>(TreasureTowerManager.get(server).recipes());
++         TreasureTowerToClient tower = new TreasureTowerToClient(recipes);
++         if (sp != null) {
++            GensokyoLegacy.HANDLER.toClientPlayer(tower, sp);
++         } else {
++            for (ServerPlayer player : event.getPlayerList().m_11314_()) {
++               GensokyoLegacy.HANDLER.toClientPlayer(tower, player);
++            }
++         }
++      }
++   }
++
++   @SubscribeEvent
++   public static void onServerStopped(ServerStoppedEvent event) {
++      RegionMemo.clearAll();
++   }
++
++   @SubscribeEvent
++   public static void onTagsUpdated(TagsUpdatedEvent event) {
++      if (event.getUpdateCause() == UpdateCause.SERVER_DATA_LOAD) {
++         TreasureTowerManager.clear();
+       }
+    }
+ 

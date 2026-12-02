@@ -1,0 +1,3 @@
+assets/gensokyolegacy/lang/en_ud.json
+assets/gensokyolegacy/lang/en_us.json
+assets/gensokyolegacy/lang/zh_cn.json

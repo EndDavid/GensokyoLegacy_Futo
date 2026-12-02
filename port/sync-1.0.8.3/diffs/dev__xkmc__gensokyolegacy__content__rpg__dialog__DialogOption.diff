@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -1,10 +1,11 @@
+ package dev.xkmc.gensokyolegacy.content.rpg.dialog;
+ 
++import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecElement;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.GatedEntry;
+ import net.minecraft.network.chat.Component;
++import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.util.RandomSource;
+-import org.jetbrains.annotations.Contract;
+ import org.jetbrains.annotations.Nullable;
+ 
+ public interface DialogOption<T extends DialogOption<T>> extends CodecElement<T>, GatedEntry {
+@@ -16,7 +17,6 @@
+ 
+    Component display();
+ 
+-   @Contract("!null -> !null")
+    @Nullable
+-   OptionResult resolve(@Nullable RandomSource var1);
++   OptionResult resolve(ServerPlayer var1, YoukaiEntity var2, @Nullable RandomSource var3);
+ }

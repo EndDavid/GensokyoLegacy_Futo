@@ -1,0 +1,15 @@
+--- old
++++ new
+@@ -31,6 +31,12 @@
+          type,
+          LootTable.m_79147_()
+             .m_79161_(LootPool.m_79043_().m_79076_(getItem((Item)GLItems.REIMU_SPELL.get(), 1, 1)).m_79080_(byPlayer()).m_79080_(danmakuKill()))
++      );
++   }
++
++   public static void strayDoll(RegistrateEntityLootTables pvd, EntityType<?> type) {
++      pvd.m_245309_(
++         type, LootTable.m_79147_().m_79161_(LootPool.m_79043_().m_79076_(getItem((Item)GLItems.MYSTICAL_THREAD.get(), 1, 2).m_79078_(lootCount(pvd, 1.0F))))
+       );
+    }
+ 

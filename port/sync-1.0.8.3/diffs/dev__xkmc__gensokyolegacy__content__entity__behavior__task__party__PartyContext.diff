@@ -1,0 +1,70 @@
+--- old
++++ new
+@@ -17,6 +17,7 @@
+ import dev.xkmc.gensokyolegacy.init.data.GLModConfig;
+ import dev.xkmc.gensokyolegacy.util.BrainUtils;
+ import java.util.ArrayList;
++import java.util.List;
+ import java.util.UUID;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.RegistryAccess;
+@@ -40,6 +41,7 @@
+    private final ServerLevel level;
+    private final PartyAttachment attachment;
+    private final long gameTime;
++   private static final int NEAR_DISH = 6;
+ 
+    public PartyContext(SmartYoukaiEntity entity, ServerLevel level, @Nullable PartyAttachment attachment) {
+       this.entity = entity;
+@@ -334,7 +336,6 @@
+       RegistryAccess access = this.level.m_9598_();
+       ArrayList<BlockPos> dishes = new ArrayList<>();
+       ArrayList<Integer> weights = new ArrayList<>();
+-      long total = 0L;
+ 
+       for (BlockPos pos : this.attachment.food()) {
+          BlockState state = this.level.m_8055_(pos);
+@@ -343,9 +344,40 @@
+             if (appeal > 0) {
+                dishes.add(pos.m_7949_());
+                weights.add(appeal);
+-               total += (long)appeal;
+-            }
+-         }
++            }
++         }
++      }
++
++      if (dishes.isEmpty()) {
++         return null;
++      } else {
++         if (this.entity.m_217043_().m_188499_()) {
++            BlockPos from = this.entity.m_20183_();
++            ArrayList<BlockPos> near = new ArrayList<>();
++            ArrayList<Integer> nearWeights = new ArrayList<>();
++
++            for (int i = 0; i < dishes.size(); i++) {
++               if (!(dishes.get(i).m_123331_(from) > 36.0)) {
++                  near.add(dishes.get(i));
++                  nearWeights.add(weights.get(i));
++               }
++            }
++
++            if (!near.isEmpty()) {
++               return this.rollDish(near, nearWeights);
++            }
++         }
++
++         return this.rollDish(dishes, weights);
++      }
++   }
++
++   @Nullable
++   private BlockPos rollDish(List<BlockPos> dishes, List<Integer> weights) {
++      long total = 0L;
++
++      for (int weight : weights) {
++         total += (long)weight;
+       }
+ 
+       if (total <= 0L) {

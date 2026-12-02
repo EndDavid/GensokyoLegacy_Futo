@@ -1,0 +1,24 @@
+--- old
++++ new
+@@ -22,6 +22,7 @@
+ import net.minecraftforge.common.capabilities.Capability;
+ import net.minecraftforge.common.capabilities.CapabilityManager;
+ import net.minecraftforge.common.capabilities.CapabilityToken;
++import org.jetbrains.annotations.Nullable;
+ 
+ @SerialClass
+ public class QuestAttachment extends PlayerCapabilityTemplate<QuestAttachment> {
+@@ -39,11 +40,11 @@
+       return d != null && d.started;
+    }
+ 
+-   public void start(ServerPlayer sp, Holder<Quest> quest) {
++   public void start(ServerPlayer sp, Holder<Quest> quest, @Nullable YoukaiEntity ch) {
+       ResourceLocation id = ((ResourceKey)quest.m_203543_().orElseThrow()).m_135782_();
+       QuestData data = this.getData(id);
+       if (data.canStart(sp, (Quest)quest.m_203334_())) {
+-         data.start(sp, (Quest)quest.m_203334_());
++         data.start(sp, (Quest)quest.m_203334_(), ch);
+          sp.m_240418_(Component.m_237115_(((Quest)quest.m_203334_()).title()), true);
+          GensokyoLegacy.HANDLER.toClientPlayer(new QuestStatusToClient(id, data, QuestStatusToClient.Reason.START), sp);
+       }

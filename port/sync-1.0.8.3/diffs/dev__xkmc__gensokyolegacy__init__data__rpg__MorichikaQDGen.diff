@@ -1,0 +1,210 @@
+--- old
++++ new
+@@ -21,12 +21,15 @@
+ import net.minecraft.world.level.ItemLike;
+ 
+ public class MorichikaQDGen extends QuestDialogData {
++   private static final double DAILY_CHANCE = 0.7;
++
+    public MorichikaQDGen() {
+       this.prefix("morichika/chat");
+       this.defaultDialog(
+          (EntityType<?>)GLEntities.MORICHIKA.get(),
+          "Welcome to Kourindou! Feel free to look around.",
+          "Good to see you again. Everything going alright?",
++         "Thanks for the meal. The food is good — sit down and join us.",
+          "Let me see what you are selling?"
+       );
+       this.starter(
+@@ -38,7 +41,7 @@
+             this.dialog(
+                "hi",
+                "Welcome to Kourindou! Let me know if anything catches your eye.",
+-               List.of("dialog_talk_03"),
++               TALK_ANIMS,
+                new DialogOption[]{this.option("bye", "I'll browse the shelves.")}
+             )
+          )
+@@ -57,7 +60,7 @@
+          this.dialog(
+             "talk",
+             "There's a magician deep in the Magical Forest. She loves mushrooms, magic tools, and borrowing things without asking — if brewing troubles you, go find her; she may make it easier for you.",
+-            List.of("dialog_talk_05"),
++            TALK_ANIMS,
+             new DialogOption[]{
+                this.option(
+                   "where",
+@@ -65,7 +68,7 @@
+                   this.dialog(
+                      "where_ans",
+                      "Follow the mushrooms — and the explosions. Tell her I sent you.",
+-                     List.of("dialog_talk_02"),
++                     TALK_ANIMS,
+                      new DialogOption[]{this.option("bye", "Thanks!")}
+                   )
+                )
+@@ -82,7 +85,7 @@
+          this.dialog(
+             "talk",
+             "There's a shrine maiden in the cherry grove. If you feel short of ways to protect yourself, go and ask her for a talisman - it will keep you alive when danger comes.",
+-            List.of("dialog_talk_03"),
++            TALK_ANIMS,
+             new DialogOption[]{
+                this.option(
+                   "donation",
+@@ -90,7 +93,7 @@
+                   this.dialog(
+                      "donation_ans",
+                      "She's easygoing. As long as you don't do anything out of the ordinary, there are no real restrictions.",
+-                     List.of("dialog_think"),
++                     TALK_ANIMS,
+                      new DialogOption[]{this.option("bye", "Thanks!")}
+                   )
+                )
+@@ -104,66 +107,93 @@
+       this.prefix("morichika");
+       this.trade(
+          "sell_bread",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42406_, 12)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_bread", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42406_, 12))
++         )
+       );
+       this.trade(
+          "sell_potato",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42620_, 24)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_potato", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42620_, 24))
++         )
+       );
+       this.trade(
+          "sell_carrot",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42619_, 24)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_carrot", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42619_, 24))
++         )
+       );
+       this.trade(
+          "sell_cooked_chicken",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42582_, 4)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_cooked_chicken", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42582_, 4))
++         )
+       );
+       this.trade(
+          "sell_cooked_porkchop",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42486_, 3)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_cooked_porkchop", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42486_, 3))
++         )
+       );
+       this.trade(
+          "sell_cooked_beef",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42580_, 3)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_cooked_beef", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42580_, 3))
++         )
+       );
+       this.trade(
+          "sell_cooked_mutton",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42659_, 3)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_cooked_mutton", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42659_, 3))
++         )
+       );
+       this.trade(
+          "sell_wool",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.itemTag(ItemTags.f_13167_, 6)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_wool", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.itemTag(ItemTags.f_13167_, 6))
++         )
+       );
+       this.trade(
+          "sell_leather",
+-         (EntityType<?>)GLEntities.MORICHIKA.get(),
+-         new ItemStack((ItemLike)GLItems.COIN.get()),
+-         new TradeRecurrence(16, 24000),
+-         new IngredientEntry[]{this.item(Items.f_42454_, 1)}
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(this.dailyChance("sell_leather", 0.7)),
++            new ItemStack((ItemLike)GLItems.COIN.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item(Items.f_42454_, 1))
++         )
+       );
+       this.trade(
+          "swap_emerald_to_coin_stack",
+@@ -210,6 +240,16 @@
+          )
+       );
+       this.trade(
++         "offer_gift_box",
++         new TradeOffer(
++            (EntityType<?>)GLEntities.MORICHIKA.get(),
++            List.of(),
++            new ItemStack((ItemLike)GLItems.GIFT_BOX.get()),
++            new TradeRecurrence(16, 24000),
++            List.of(this.item((ItemLike)GLItems.COIN.get(), 8))
++         )
++      );
++      this.trade(
+          "offer_guide_book",
+          new TradeOffer(
+             (EntityType<?>)GLEntities.MORICHIKA.get(),

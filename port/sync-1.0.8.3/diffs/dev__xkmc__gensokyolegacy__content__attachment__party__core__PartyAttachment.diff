@@ -1,0 +1,114 @@
+--- old
++++ new
+@@ -1,6 +1,7 @@
+ package dev.xkmc.gensokyolegacy.content.attachment.party.core;
+ 
+ import dev.xkmc.gensokyolegacy.content.attachment.area.ChunkPosRange;
++import dev.xkmc.gensokyolegacy.init.data.GLModConfig;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+ import dev.xkmc.l2library.capability.entity.GeneralCapabilityTemplate;
+ import dev.xkmc.l2serial.serialization.SerialClass;
+@@ -45,8 +46,7 @@
+    private int hungerServed;
+    @SerialField
+    private int appealServed;
+-   private static final int FOOD_RESCAN = 40;
+-   private static final int LAYOUT_RESCAN = 200;
++   private static final int RESCAN = 40;
+    @SerialField
+    private final ArrayList<BlockPos> food = new ArrayList<>();
+    @SerialField
+@@ -55,8 +55,6 @@
+    private final HashMap<BlockPos, UUID> claims = new HashMap<>();
+    @SerialField
+    private long foodScannedAt;
+-   @SerialField
+-   private long layoutScannedAt;
+    @SerialField
+    private int layoutVersion;
+    @SerialField
+@@ -220,17 +218,18 @@
+    public void refresh(ServerLevel level, long gameTime) {
+       BlockPos at = this.anchor;
+       if (at != null) {
+-         boolean changed = false;
+          if (gameTime - this.foodScannedAt >= 40L) {
+             this.foodScannedAt = gameTime;
+-            List<BlockPos> found = PartyArea.foodAround(level, at);
+-            if (!found.equals(this.food)) {
++            PartyArea area = PartyArea.scan(level, at, (Integer)GLModConfig.SERVER.partyScanDistance.get());
++            boolean changed = false;
++            List<BlockPos> foundFood = area.food();
++            if (!foundFood.equals(this.food)) {
+                changed = true;
+             }
+ 
+             this.food.clear();
+-            this.food.addAll(found);
+-            this.emptyScans = found.isEmpty() ? this.emptyScans + 1 : 0;
++            this.food.addAll(foundFood);
++            this.emptyScans = foundFood.isEmpty() ? this.emptyScans + 1 : 0;
+             int budget = 0;
+ 
+             for (BlockPos pos : this.food) {
+@@ -242,28 +241,24 @@
+             }
+ 
+             this.hungerBudget = budget;
+-         }
+-
+-         if (gameTime - this.layoutScannedAt >= 200L) {
+-            this.layoutScannedAt = gameTime;
+-            List<BlockPos> foundx = PartyArea.seatsAround(level, at);
+-            if (!foundx.equals(this.seats)) {
++            List<BlockPos> foundSeats = area.seats();
++            if (!foundSeats.equals(this.seats)) {
+                this.layoutVersion++;
+                changed = true;
+             }
+ 
+             this.seats.clear();
+-            this.seats.addAll(foundx);
++            this.seats.addAll(foundSeats);
+             int before = this.claims.size();
+             this.claims.keySet().removeIf(seat -> !this.seats.contains(seat));
+             if (this.claims.size() != before) {
+                this.layoutVersion++;
+                changed = true;
+             }
+-         }
+-
+-         if (changed) {
+-            this.dirty();
++
++            if (changed) {
++               this.dirty();
++            }
+          }
+       }
+    }
+@@ -293,7 +288,6 @@
+       this.closingAt = 0L;
+       this.sparkAt = 0L;
+       this.foodScannedAt = gameTime;
+-      this.layoutScannedAt = gameTime;
+       this.food.clear();
+       this.food.addAll(food);
+       this.seats.clear();
+@@ -384,14 +378,8 @@
+ 
+    @Nullable
+    public static PartyAttachment of(ServerLevel level, ChunkPos pos) {
+-      LevelChunk chunk = level.m_7726_().m_62227_(pos.f_45578_, pos.f_45579_, false);
+-      if (chunk == null) {
+-         return null;
+-      } else {
+-         PartyAttachment party = (PartyAttachment)GLMeta.PARTY.type().getOrCreate(chunk);
+-         party.owner = chunk;
+-         return party;
+-      }
++      LevelChunk chunk = level.m_7726_().m_7131_(pos.f_45578_, pos.f_45579_);
++      return chunk == null ? null : of(chunk);
+    }
+ 
+    public static PartyAttachment of(LevelChunk chunk) {

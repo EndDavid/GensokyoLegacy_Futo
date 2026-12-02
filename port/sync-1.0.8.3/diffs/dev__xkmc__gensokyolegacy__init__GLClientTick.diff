@@ -1,0 +1,18 @@
+--- old
++++ new
+@@ -2,6 +2,7 @@
+ 
+ import dev.xkmc.gensokyolegacy.content.entity.dolls.client.HeadPossession;
+ import dev.xkmc.gensokyolegacy.content.item.common.client.GloveTargetCache;
++import dev.xkmc.gensokyolegacy.content.item.devil.client.DevilScrollAim;
+ import net.minecraftforge.api.distmarker.Dist;
+ import net.minecraftforge.event.TickEvent.ClientTickEvent;
+ import net.minecraftforge.event.TickEvent.Phase;
+@@ -17,6 +18,7 @@
+    public static void clientTick(ClientTickEvent event) {
+       if (event.phase == Phase.END) {
+          GloveTargetCache.tick();
++         DevilScrollAim.lock(1.0F);
+          HeadPossession.tick();
+       }
+    }

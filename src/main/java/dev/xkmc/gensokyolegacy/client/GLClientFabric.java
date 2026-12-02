@@ -80,6 +80,8 @@ public class GLClientFabric implements ClientModInitializer {
 
 	private static int reachTicks = 0;
 
+	private static int rpgTicks = 0;
+
 	private static int capTicks = 0;
 
 	// Forge's client connection events: JOIN/DISCONNECT map directly, Clone is detected by the local
@@ -1432,8 +1434,23 @@ public class GLClientFabric implements ClientModInitializer {
 			else if (menuTicks == 110) srv.execute(() -> {
 				var sp = srv.getPlayerList().getPlayers().get(0);
 				sp.closeContainer();
+				// trade is the other extended menu type (NetworkHooks + extra data); verify it opens too
+				var dir = sp.getDirection();
+				var ch = dev.xkmc.gensokyolegacy.init.registrate.GLEntities.REIMU.get()
+						.create(sp.serverLevel());
+				if (ch != null) {
+					ch.moveTo(sp.getX() + dir.getStepX() * 2.0, sp.getY(), sp.getZ() + dir.getStepZ() * 2.0, 0, 0);
+					sp.serverLevel().addFreshEntity(ch);
+					dev.xkmc.gensokyolegacy.content.ui.trade.TradeProvider.open(sp, ch);
+					log.info("menu: opened TradeProvider for {}", ch.getType());
+				}
 			});
-			else if (menuTicks == 120) client.stop();
+			else if (menuTicks == 125) reportMenu(client, log, "TradeScreen");
+			else if (menuTicks == 140) srv.execute(() -> {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				sp.closeContainer();
+			});
+			else if (menuTicks == 150) client.stop();
 		});
 
 		// Dev harness: -Dgl.join=true (via -Pgljoin=host:port) verifies the dedicated-server join
@@ -1521,6 +1538,53 @@ public class GLClientFabric implements ClientModInitializer {
 								.getAttackRange(sp, 3.0));
 			});
 			if (reachTicks == 45) client.stop();
+		});
+
+		// Dev harness: -Dgl.rpg=true reproduces the Reimu dialog crash: it spawns Reimu next to the
+		// player, starts the conversation and logs the client screen/registry state (the crash was
+		// DialogScreen#renderQuestInfo not finding the synced quest registry).
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			if (System.getProperty("gl.rpg") == null || client.player == null) return;
+			client.options.pauseOnLostFocus = false;
+			rpgTicks++;
+			var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+			var srv = client.getSingleplayerServer();
+			if (srv == null) return;
+			if (rpgTicks == 30) srv.execute(() -> {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+				var dir = sp.getDirection();
+				var reimu = dev.xkmc.gensokyolegacy.init.registrate.GLEntities.REIMU.get()
+						.create(sp.serverLevel());
+				if (reimu == null) {
+					log.warn("rpgtest: could not create Reimu");
+					return;
+				}
+				reimu.moveTo(sp.getX() + dir.getStepX() * 2.0, sp.getY(), sp.getZ() + dir.getStepZ() * 2.0,
+						sp.getYRot(), 0);
+				sp.serverLevel().addFreshEntity(reimu);
+				var res = reimu.interact(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+				log.info("rpgtest: spawned Reimu at {} result={}", reimu.blockPosition(), res);
+			});
+			if (rpgTicks == 45) {
+				var access = client.level == null ? null : client.level.registryAccess();
+				log.info("rpgtest: screen={} questReg={} tradeReg={} dialogReg={}",
+						client.screen == null ? "null" : client.screen.getClass().getSimpleName(),
+						access != null && access.registry(dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry.Keys.QUEST).isPresent(),
+						access != null && access.registry(dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry.Keys.TRADE).isPresent(),
+						access != null && access.registry(dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry.Keys.DIALOG).isPresent());
+				if (client.screen != null) {
+					client.screen.mouseMoved(client.getWindow().getGuiScaledWidth() / 2,
+							client.getWindow().getGuiScaledHeight() * 3 / 4);
+					forceQuestOption(client.screen, log);
+				}
+			} else if (rpgTicks == 70) {
+				net.minecraft.client.Screenshot.grab(client.gameDirectory, client.getMainRenderTarget(), c -> {
+				});
+				log.info("rpgtest: screenshot captured");
+			} else if (rpgTicks == 90) {
+				client.stop();
+			}
 		});
 
 		// Dev harness: -Dgl.glassestest=true equips the glasses both ways and photographs the face.
@@ -1720,6 +1784,51 @@ public class GLClientFabric implements ClientModInitializer {
 		} catch (ReflectiveOperationException e) {
 			throw new RuntimeException(e);
 		}
+	}
+
+
+	/**
+	 * Selects the first option that carries a quest, so the dialog render actually goes through
+	 * {@code DialogScreen#renderQuestInfo} (the method that crashed with "Missing registry: quest").
+	 */
+	private static void forceQuestOption(net.minecraft.client.gui.screens.Screen screen,
+										 org.apache.logging.log4j.Logger log) {
+		try {
+			var dataField = screen.getClass().getDeclaredField("data");
+			dataField.setAccessible(true);
+			var data = dataField.get(screen);
+			var options = (java.util.List<?>) data.getClass().getMethod("options").invoke(data);
+			int index = -1;
+			for (int i = 0; i < options.size(); i++) {
+				var quest = options.get(i).getClass().getMethod("quest").invoke(options.get(i));
+				if (quest != null) {
+					index = i;
+					log.info("rpgtest: forcing quest option {} ({})", i, quest);
+					break;
+				}
+			}
+			if (index < 0) return;
+			var selField = net.minecraft.client.gui.screens.Screen.class;
+			var field = findField(screen.getClass(), "sel");
+			if (field == null) {
+				log.warn("rpgtest: no sel field on {}", screen.getClass().getName());
+				return;
+			}
+			field.setAccessible(true);
+			field.setInt(screen, index);
+		} catch (ReflectiveOperationException e) {
+			log.warn("rpgtest: could not force quest option: {}", e.toString());
+		}
+	}
+
+	private static java.lang.reflect.Field findField(Class<?> type, String name) {
+		for (Class<?> c = type; c != null; c = c.getSuperclass()) {
+			try {
+				return c.getDeclaredField(name);
+			} catch (NoSuchFieldException ignored) {
+			}
+		}
+		return null;
 	}
 
 }

@@ -1,0 +1,217 @@
+--- old
++++ new
+@@ -7,19 +7,25 @@
+ import dev.xkmc.gensokyolegacy.compat.l2lib.GLRegistrate;
+ import dev.xkmc.gensokyolegacy.content.block.deco.cabinet.CabinetBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.cabinet.CabinetBlockEntity;
++import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxBlockEntity;
++import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxRenderer;
+ import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxShape;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.BookPile;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.BookShelfBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.BookStack;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.CandlestickBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.CartonShape;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.CenserBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.FlagpoleBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.GravestoneBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.GravestoneBlockEntity;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.GravestoneRenderer;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.JizoBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.LanternBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.MagicTableBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.MyourenFlagBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.SimpleDecoBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.StoneLanternBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.TableDecoBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.TeaTableBlock;
+@@ -51,10 +57,13 @@
+ import net.minecraft.world.level.block.SoundType;
+ import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
+ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
++import net.minecraft.world.level.block.state.properties.BlockStateProperties;
++import net.minecraft.world.level.block.state.properties.Half;
+ import net.minecraft.world.level.material.MapColor;
+ import net.minecraft.world.level.material.PushReaction;
+ import net.minecraft.world.phys.shapes.VoxelShape;
+ import net.minecraftforge.client.model.generators.BlockModelBuilder;
++import net.minecraftforge.client.model.generators.ConfiguredModel;
+ import net.minecraftforge.client.model.generators.ItemModelBuilder;
+ import net.minecraftforge.client.model.generators.ModelFile;
+ import net.minecraftforge.client.model.generators.VariantBlockStateBuilder;
+@@ -62,6 +71,7 @@
+ 
+ public class GLFurniture {
+    public static final BlockEntry<DelegateBlock> DONATION_BOX;
++   public static final BlockEntry<DelegateBlock> MYOUREN_DONATION_BOX;
+    public static final BlockEntityEntry<DonationBoxBlockEntity> DONATION_BOX_BE;
+    public static final BlockEntry<DelegateBlock> SHELF;
+    public static final BlockEntityEntry<ShelfBlockEntity> SHELF_BE;
+@@ -80,6 +90,11 @@
+    public static final BlockEntry<LanternBlock> WHITE_LANTERN;
+    public static final BlockEntry<LanternBlock> LETTERED_RED_LANTERN;
+    public static final BlockEntry<LanternBlock> LETTERED_WHITE_LANTERN;
++   public static final BlockEntry<LanternBlock> GREEN_FRAME_LANTERN;
++   public static final BlockEntry<SimpleDecoBlock> PAPER_LANTERN;
++   public static final BlockEntry<DelegateBlock> CENSER;
++   public static final BlockEntry<FlagpoleBlock> FLAGPOLE;
++   public static final BlockEntry<DelegateBlock> MYOUREN_FLAG;
+    public static final BlockEntry<DelegateBlock> STONE_LANTERN;
+    public static final BlockEntry<DelegateBlock> MAGIC_TABLE;
+    public static final BlockEntry<DelegateBlock> SEWING_MACHINE;
+@@ -102,13 +117,41 @@
+          .register();
+    }
+ 
+-   private static BlockEntry<LanternBlock> registerLantern(L2Registrate reg, String id, MapColor color) {
++   private static BlockEntry<DelegateBlock> registerDonationBox(L2Registrate reg, String id, DonationBoxShape shape) {
++      return ((BlockBuilder)reg.block(
++               id, p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, shape, new DonationBoxBlock(), DonationBoxBlockEntity.TE})
++            )
++            .properties(p -> p.m_284180_(MapColor.f_283762_).m_60978_(2.0F).m_60918_(SoundType.f_56736_).m_60955_())
++            .blockstate(
++               (ctx, pvd) -> {
++                  BlockModelBuilder model = (BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models()
++                              .getBuilder("block/" + ctx.getName()))
++                           .parent(new UncheckedModelFile(pvd.modLoc("custom/utensil/" + ctx.getName()))))
++                        .texture("all", pvd.modLoc("block/utensil/" + ctx.getName())))
++                     .renderType("cutout");
++                  BlockModelBuilder side = (BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/" + ctx.getName() + "_side"))
++                     .texture("particle", pvd.modLoc("block/utensil/" + ctx.getName()));
++                  pvd.horizontalBlock((Block)ctx.get(), state -> state.m_61143_(DonationBoxBlock.PART) == DonationBoxBlock.Part.MIDDLE ? model : side);
++               }
++            )
++            .loot(DonationBoxBlock::genLoot)
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item()
++            .build())
++         .register();
++   }
++
++   private static BlockEntry<LanternBlock> registerLantern(L2Registrate reg, String id, MapColor color, boolean hasConnectedTexture) {
+       return ((BlockBuilder)reg.block(id, LanternBlock::new)
+             .properties(p -> p.m_284180_(color).m_60978_(0.5F).m_60918_(SoundType.f_56736_).m_60955_().m_60953_(s -> 15))
+             .blockstate(
+                (ctx, pvd) -> {
+-                  ModelFile normal = GLBlockDatagenHelper.buildLanternModel(pvd, ctx.getName(), false);
+-                  ModelFile connected = GLBlockDatagenHelper.buildLanternModel(pvd, ctx.getName(), true);
++                  ModelFile normal = (ModelFile)(hasConnectedTexture
++                     ? GLBlockDatagenHelper.buildLanternModel(pvd, ctx.getName(), false)
++                     : ((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/furniture/" + ctx.getName()))
++                           .parent(new UncheckedModelFile(pvd.modLoc("custom/furniture/" + ctx.getName()))))
++                        .renderType("cutout"));
++                  ModelFile connected = hasConnectedTexture ? GLBlockDatagenHelper.buildLanternModel(pvd, ctx.getName(), true) : normal;
+                   VariantBlockStateBuilder builder = pvd.getVariantBuilder((Block)ctx.get());
+ 
+                   for (Direction dir : Plane.HORIZONTAL) {
+@@ -178,25 +221,12 @@
+ 
+    static {
+       GLRegistrate reg = GensokyoLegacy.REGISTRATE;
+-      DONATION_BOX = ((BlockBuilder)reg.block(
+-               "donation_box",
+-               p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new DonationBoxShape(), DonationBoxBlockEntity.TE})
+-            )
+-            .properties(p -> p.m_284180_(MapColor.f_283762_).m_60978_(2.0F).m_60918_(SoundType.f_56736_).m_60955_())
+-            .blockstate(
+-               (ctx, pvd) -> pvd.horizontalBlock(
+-                     (Block)ctx.get(),
+-                     ((BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/" + ctx.getName()))
+-                              .parent(new UncheckedModelFile(pvd.modLoc("custom/utensil/" + ctx.getName()))))
+-                           .texture("all", pvd.modLoc("block/utensil/" + ctx.getName())))
+-                        .renderType("cutout")
+-                  )
+-            )
+-            .tag(new TagKey[]{BlockTags.f_144280_})
+-            .item()
+-            .build())
+-         .register();
+-      DONATION_BOX_BE = reg.blockEntity("donation_box", DonationBoxBlockEntity::new).validBlock(DONATION_BOX).register();
++      DONATION_BOX = registerDonationBox(reg, "donation_box", new DonationBoxShape());
++      MYOUREN_DONATION_BOX = registerDonationBox(reg, "myouren_donation_box", DonationBoxShape.myouren());
++      DONATION_BOX_BE = reg.blockEntity("donation_box", DonationBoxBlockEntity::new)
++         .validBlocks(new NonNullSupplier[]{DONATION_BOX, MYOUREN_DONATION_BOX})
++         .renderer(() -> DonationBoxRenderer::new)
++         .register();
+       SHELF = ((BlockBuilder)reg.block(
+                "oak_shelf", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new ShelfBlock(), ShelfBlock.BE})
+             )
+@@ -399,10 +429,73 @@
+             }
+          )
+          .register();
+-      RED_LANTERN = registerLantern(reg, "red_lantern", MapColor.f_283913_);
+-      WHITE_LANTERN = registerLantern(reg, "white_lantern", MapColor.f_283811_);
+-      LETTERED_RED_LANTERN = registerLantern(reg, "lettered_red_lantern", MapColor.f_283913_);
+-      LETTERED_WHITE_LANTERN = registerLantern(reg, "lettered_white_lantern", MapColor.f_283811_);
++      RED_LANTERN = registerLantern(reg, "red_lantern", MapColor.f_283913_, true);
++      WHITE_LANTERN = registerLantern(reg, "white_lantern", MapColor.f_283811_, true);
++      LETTERED_RED_LANTERN = registerLantern(reg, "lettered_red_lantern", MapColor.f_283913_, true);
++      LETTERED_WHITE_LANTERN = registerLantern(reg, "lettered_white_lantern", MapColor.f_283811_, true);
++      GREEN_FRAME_LANTERN = registerLantern(reg, "green_frame_lantern", MapColor.f_283784_, false);
++      PAPER_LANTERN = ((BlockBuilder)reg.block("paper_lantern", p -> new SimpleDecoBlock(p, Block.m_49796_(2.0, 0.0, 2.0, 14.0, 16.0, 14.0)))
++            .properties(p -> p.m_284180_(MapColor.f_283761_).m_60978_(0.3F).m_60918_(SoundType.f_56736_).m_60955_().m_60953_(s -> 15))
++            .blockstate(
++               (ctx, pvd) -> pvd.simpleBlock(
++                     (Block)ctx.get(),
++                     ((BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/furniture/" + ctx.getName()))
++                              .parent(new UncheckedModelFile(pvd.modLoc("custom/furniture/paper_lantern"))))
++                           .texture("all", pvd.modLoc("block/furniture/paper_lantern")))
++                        .renderType("cutout")
++                  )
++            )
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item()
++            .tab(GLDecoBlocks.TAB.key())
++            .build())
++         .register();
++      CENSER = ((BlockBuilder)reg.block("censer", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new CenserBlock()}))
++            .properties(p -> p.m_284180_(MapColor.f_283748_).m_60978_(1.5F).m_60918_(SoundType.f_56742_).m_60955_().m_60977_())
++            .blockstate(CenserBlock::buildStates)
++            .tag(new TagKey[]{BlockTags.f_144282_})
++            .item()
++            .model((ctx, pvd) -> pvd.withExistingParent(ctx.getName(), pvd.modLoc("block/utensil/" + ctx.getName())))
++            .tab(GLDecoBlocks.TAB.key())
++            .build())
++         .register();
++      FLAGPOLE = ((BlockBuilder)reg.block("flagpole", FlagpoleBlock::new)
++            .properties(p -> p.m_284180_(MapColor.f_283825_).m_60978_(1.0F).m_60918_(SoundType.f_56736_).m_60955_())
++            .blockstate(
++               (ctx, pvd) -> {
++                  BlockModelBuilder pole = (BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/flagpole"))
++                        .parent(new UncheckedModelFile(pvd.modLoc("custom/deco/flagpole"))))
++                     .renderType("cutout");
++                  BlockModelBuilder base = (BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/flagpole_base"))
++                        .parent(new UncheckedModelFile(pvd.modLoc("custom/deco/flagpole_base"))))
++                     .renderType("cutout");
++                  pvd.getVariantBuilder((Block)ctx.get())
++                     .forAllStates(state -> ConfiguredModel.builder().modelFile(state.m_61143_(FlagpoleBlock.BASE) ? base : pole).build());
++               }
++            )
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item()
++            .model((ctx, pvd) -> ((ItemModelBuilder)pvd.getBuilder(ctx.getName())).parent(new UncheckedModelFile(pvd.modLoc("block/flagpole_base"))))
++            .build())
++         .register();
++      MYOUREN_FLAG = reg.block(
++            "myouren_flag", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new DoubleBlockImpl(), new MyourenFlagBlock()})
++         )
++         .properties(p -> p.m_284180_(MapColor.f_283889_).m_60978_(1.0F).m_60918_(SoundType.f_56736_).m_60955_())
++         .blockstate(
++            (ctx, pvd) -> {
++               BlockModelBuilder whole = (BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/" + ctx.getName()))
++                     .parent(new UncheckedModelFile(pvd.modLoc("custom/deco/myouren_flag"))))
++                  .renderType("cutout");
++               BlockModelBuilder top = (BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/" + ctx.getName() + "_top"))
++                  .texture("particle", pvd.modLoc("block/deco/myouren_flag"));
++               pvd.horizontalBlock((Block)ctx.get(), state -> state.m_61143_(BlockStateProperties.f_61402_) == Half.TOP ? top : whole);
++            }
++         )
++         .tag(new TagKey[]{BlockTags.f_144280_})
++         .simpleItem()
++         .loot(StoneLanternBlock::genLoot)
++         .register();
+       STONE_LANTERN = ((BlockBuilder)reg.block(
+                "stone_lantern", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{new StoneLanternBlock(), new DoubleBlockImpl()})
+             )

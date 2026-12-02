@@ -1,0 +1,74 @@
+{
+ "items": {
+  "added": [
+   "blue_ufo",
+   "devils_scroll",
+   "gift_box",
+   "green_ufo",
+   "interior_wand",
+   "mystical_thread",
+   "nitori_wrench",
+   "red_ufo",
+   "structure_mirror_stick",
+   "treasure_tower",
+   "water_pistol"
+  ],
+  "removed": [
+   "dowser_left",
+   "dowser_right",
+   "ufo"
+  ]
+ },
+ "entities": {
+  "added": [
+   "hijiri_byakuren",
+   "houjuu_nue",
+   "kawashiro_nitori",
+   "missing_treasure_tower",
+   "nazrin",
+   "treasure_tower"
+  ],
+  "removed": []
+ },
+ "menus": {
+  "added": [
+   "treasure_basket"
+  ],
+  "removed": []
+ },
+ "particles": {
+  "added": [
+   "black_smoke"
+  ],
+  "removed": []
+ },
+ "blocks": {
+  "added": [
+   "byakuren_bed",
+   "censer",
+   "flagpole",
+   "green_frame_lantern",
+   "green_scroll_pile",
+   "ichirin_bed",
+   "kyouko_bed",
+   "locust_plaque",
+   "locust_wall",
+   "myouren_donation_box",
+   "myouren_flag",
+   "nazrin_bed",
+   "nue_bed",
+   "paper_lantern",
+   "red_spider_lily",
+   "scroll_bishamonten",
+   "scroll_cloud",
+   "scroll_empty",
+   "scroll_pile",
+   "scroll_sun",
+   "scroll_temple",
+   "scroll_text",
+   "shou_bed",
+   "treasure_basket"
+  ],
+  "removed": []
+ }
+}

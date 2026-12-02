@@ -1,0 +1,562 @@
+--- old
++++ new
+@@ -3,38 +3,35 @@
+ import com.mojang.serialization.Codec;
+ import com.mojang.serialization.DataResult;
+ import com.mojang.serialization.codecs.RecordCodecBuilder;
++import dev.xkmc.gensokyolegacy.content.worldgen.structure.terrain.TerrainPredicate;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLWorldGen;
+-import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Optional;
+-import java.util.Set;
+-import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Holder;
+-import net.minecraft.core.QuartPos;
+ import net.minecraft.core.RegistryAccess;
+ import net.minecraft.util.ExtraCodecs;
++import net.minecraft.util.RandomSource;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.LevelHeightAccessor;
+-import net.minecraft.world.level.biome.Biome;
++import net.minecraft.world.level.StructureManager;
++import net.minecraft.world.level.WorldGenLevel;
+ import net.minecraft.world.level.chunk.ChunkGenerator;
+ import net.minecraft.world.level.levelgen.LegacyRandomSource;
+ import net.minecraft.world.level.levelgen.RandomState;
+ import net.minecraft.world.level.levelgen.WorldgenRandom;
+-import net.minecraft.world.level.levelgen.Heightmap.Types;
+ import net.minecraft.world.level.levelgen.structure.BoundingBox;
+-import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+ import net.minecraft.world.level.levelgen.structure.Structure;
+-import net.minecraft.world.level.levelgen.structure.StructurePiece;
+ import net.minecraft.world.level.levelgen.structure.StructureSet;
+ import net.minecraft.world.level.levelgen.structure.StructureType;
++import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+ import net.minecraft.world.level.levelgen.structure.Structure.GenerationContext;
+ import net.minecraft.world.level.levelgen.structure.Structure.GenerationStub;
+ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
+-import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
++import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+ 
+-public class FlatCheckStructure extends Structure {
++public class FlatCheckStructure extends Structure implements LocatableStructure {
+    public static final Codec<FlatCheckStructure> CODEC = ExtraCodecs.m_264370_(
+       RecordCodecBuilder.create(
+          i -> i.group(
+@@ -43,7 +40,7 @@
+                   Codec.intRange(0, 7).fieldOf("size").forGetter(e -> e.maxDepth),
+                   Codec.BOOL.fieldOf("use_expansion_hack").forGetter(e -> e.useExpansionHack),
+                   Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(e -> e.maxDistanceFromCenter),
+-                  Codec.intRange(1, 128).fieldOf("height_tolerance").forGetter(e -> e.flatTolerance),
++                  TerrainPredicate.CODEC.fieldOf("terrain").forGetter(e -> e.terrain),
+                   StructureSet.f_210002_.fieldOf("set").forGetter(e -> e.set),
+                   Codec.intRange(0, 16).optionalFieldOf("safety_radius", 8).forGetter(e -> e.safetyRadius),
+                   Codec.intRange(0, 128).optionalFieldOf("set_index", 0).forGetter(e -> e.setIndex),
+@@ -58,7 +55,7 @@
+    private final int maxDepth;
+    private final boolean useExpansionHack;
+    private final int maxDistanceFromCenter;
+-   private final int flatTolerance;
++   private final TerrainPredicate terrain;
+    private final int safetyRadius;
+    private final int setIndex;
+    private final int setCount;
+@@ -83,7 +80,7 @@
+       int maxDepth,
+       boolean useExpansionHack,
+       int maxDistanceFromCenter,
+-      int flatTolerance,
++      TerrainPredicate terrain,
+       Holder<StructureSet> set,
+       int safetyRadius,
+       int setIndex,
+@@ -95,7 +92,7 @@
+       this.maxDepth = maxDepth;
+       this.useExpansionHack = useExpansionHack;
+       this.maxDistanceFromCenter = maxDistanceFromCenter;
+-      this.flatTolerance = flatTolerance;
++      this.terrain = terrain;
+       this.safetyRadius = safetyRadius;
+       this.setIndex = setIndex;
+       this.setCount = setCount;
+@@ -117,16 +114,6 @@
+          WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+          random.m_190058_(seed, rx, rz, salt ^ -1640531527);
+          return random.m_188503_(count);
+-      }
+-   }
+-
+-   private boolean checkRegionPicked(long seed, MultiSpreadPlacement placement, ChunkPos chunkpos) {
+-      if (this.setCount <= 1) {
+-         return true;
+-      } else {
+-         int rx = Math.floorDiv(chunkpos.f_45578_, placement.m_205003_());
+-         int rz = Math.floorDiv(chunkpos.f_45579_, placement.m_205003_());
+-         return pickForRegion(seed, rx, rz, placement.m_227075_(), this.setCount) == this.setIndex;
+       }
+    }
+ 
+@@ -141,242 +128,82 @@
+          int idx = cands.indexOf(me);
+          if (idx < 0) {
+             return Optional.empty();
+-         } else if (!this.checkRegionPicked(ctx.f_226627_(), place, me)) {
+-            return Optional.empty();
+          } else {
+-            for (int j = 0; j < idx; j++) {
+-               ChunkPos sib = cands.get(j);
+-               GenerationContext sctx = new GenerationContext(
+-                  ctx.f_226621_(),
+-                  ctx.f_226622_(),
+-                  ctx.f_226623_(),
+-                  ctx.f_226624_(),
+-                  ctx.f_226625_(),
+-                  ctx.f_226627_(),
+-                  sib,
+-                  ctx.f_226629_(),
+-                  this.m_226559_()::m_203333_
+-               );
+-               if (this.checkCandidate(sctx, sib, place).isPresent()) {
+-                  return Optional.empty();
+-               }
+-            }
+-
+-            return this.checkCandidate(ctx, me, place);
++            int rx = Math.floorDiv(me.f_45578_, place.m_205003_());
++            int rz = Math.floorDiv(me.f_45579_, place.m_205003_());
++            return this.firstPassInRegion(ctx, place, rx, rz) != idx ? Optional.empty() : this.check().checkCandidate(ctx, me, place);
+          }
+       }
+    }
+ 
+-   private Optional<GenerationStub> checkCandidate(GenerationContext ctx, ChunkPos chunkpos, MultiSpreadPlacement placement) {
+-      FlatCheckStructure.Prefilter pre = this.prefilter(ctx, chunkpos);
+-      if (!pre.pass()) {
+-         return Optional.empty();
+-      } else if (!this.checkMarginSafe(ctx, chunkpos, placement)) {
+-         return Optional.empty();
+-      } else {
+-         FlatCheckStructure.Validated v = this.validateLayout(ctx, chunkpos, pre.y());
+-         return !v.pass() ? Optional.empty() : Optional.of(v.stub());
+-      }
+-   }
+-
+-   private FlatCheckStructure.Validated validateLayout(GenerationContext ctx, ChunkPos chunkpos, int provY) {
+-      int sea = ctx.f_226622_().m_6337_();
+-      BlockPos start = new BlockPos(chunkpos.m_45604_(), provY, chunkpos.m_45605_());
+-      Optional<GenerationStub> layout = JigsawPlacement.m_227238_(
+-         ctx, this.startPool, Optional.empty(), this.maxDepth, start, this.useExpansionHack, Optional.empty(), this.maxDistanceFromCenter
+-      );
+-      if (layout.isEmpty()) {
+-         return FlatCheckStructure.Validated.fail("no-layout");
+-      } else {
+-         List<PoolElementStructurePiece> pieces = new ArrayList<>();
+-
+-         for (StructurePiece p : layout.get().m_226677_().m_192780_().f_192741_()) {
+-            if (p instanceof PoolElementStructurePiece pool) {
+-               pieces.add(pool);
++   int firstPassInRegion(GenerationContext ctx, MultiSpreadPlacement placement, int rx, int rz) {
++      return RegionMemo.verdict(this, ctx.f_226622_(), ctx.f_226627_(), rx, rz, () -> this.computeFirstPass(ctx, placement, rx, rz));
++   }
++
++   private int computeFirstPass(GenerationContext ctx, MultiSpreadPlacement placement, int rx, int rz) {
++      if (pickForRegion(ctx.f_226627_(), rx, rz, placement.m_227075_(), this.setCount) != this.setIndex) {
++         return -1;
++      } else {
++         int spacing = placement.m_205003_();
++         List<ChunkPos> cands = placement.getPotentialChunks(ctx.f_226627_(), rx * spacing, rz * spacing);
++         JigsawCheck check = this.check();
++
++         for (int i = 0; i < cands.size(); i++) {
++            ChunkPos c = cands.get(i);
++            if (check.checkCandidate(JigsawCheck.ctxFor(ctx, c, this.m_226559_()), c, placement).isPresent()) {
++               return i;
+             }
+          }
+ 
+-         if (pieces.isEmpty()) {
+-            return FlatCheckStructure.Validated.fail("no-layout");
+-         } else {
+-            PieceTree tree = PieceTree.build(pieces);
+-            BoundingBox union = tree.unionBox();
+-            int ux0 = union.m_162395_();
+-            int uz0 = union.m_162398_();
+-            int ux1 = union.m_162399_();
+-            int uz1 = union.m_162401_();
+-            int ucx = (ux0 + ux1) / 2;
+-            int ucz = (uz0 + uz1) / 2;
+-            int[][] biomePts = new int[][]{{ux0, uz0}, {ux0, uz1}, {ux1, uz0}, {ux1, uz1}, {ucx, uz0}, {ucx, uz1}, {ux0, ucz}, {ux1, ucz}};
+-
+-            for (int[] q : biomePts) {
+-               int h = freeHeight(ctx, q[0], q[1]);
+-               Holder<Biome> biome = ctx.f_226622_()
+-                  .m_62218_()
+-                  .m_203407_(QuartPos.m_175400_(q[0]), QuartPos.m_175400_(h), QuartPos.m_175400_(q[1]), ctx.f_226624_().m_224579_());
+-               if (!this.m_226559_().m_203333_(biome)) {
+-                  return FlatCheckStructure.Validated.fail("biome");
+-               }
+-            }
+-
+-            BoundingBox rootBox = pieces.get(0).m_73547_();
+-            int rx0 = rootBox.m_162395_();
+-            int rz0 = rootBox.m_162398_();
+-            int rx1 = rootBox.m_162399_();
+-            int rz1 = rootBox.m_162401_();
+-            int rcx = (rx0 + rx1) / 2;
+-            int rcz = (rz0 + rz1) / 2;
+-            int[][] rootPts = new int[][]{{rx0, rz0}, {rx0, rz1}, {rx1, rz0}, {rx1, rz1}, {rcx, rz0}, {rcx, rz1}, {rx0, rcz}, {rx1, rcz}, {rcx, rcz}};
+-            int min = Integer.MAX_VALUE;
+-            int max = Integer.MIN_VALUE;
+-
+-            for (int[] qx : rootPts) {
+-               int h = freeHeight(ctx, qx[0], qx[1]);
+-               if (h <= sea) {
+-                  return FlatCheckStructure.Validated.fail("sea");
+-               }
+-
+-               if (h < min) {
+-                  min = h;
+-               }
+-
+-               if (h > max) {
+-                  max = h;
+-               }
+-            }
+-
+-            if (max - min > 2 * this.flatTolerance) {
+-               return FlatCheckStructure.Validated.fail("height[%d-%d]".formatted(min, max));
+-            } else {
+-               int spawn = (max + min) / 2;
+-               int delta = tree.shiftStartGroupToGround(spawn);
+-
+-               for (int i = 0; i < tree.size(); i++) {
+-                  if (tree.isRigid(i)) {
+-                     BoundingBox b = tree.piece(i).m_73547_();
+-                     int hx = freeHeight(ctx, (b.m_162395_() + b.m_162399_()) / 2, (b.m_162398_() + b.m_162401_()) / 2);
+-                     if (hx <= sea) {
+-                        return FlatCheckStructure.Validated.fail("rigid-sea-%d".formatted(i));
+-                     }
+-
+-                     int g = tree.groundOf(i);
+-                     if (Math.abs(hx - g) > this.flatTolerance) {
+-                        return FlatCheckStructure.Validated.fail("rigid-%d[%d-vs-%d]".formatted(i, hx, g));
+-                     }
+-                  }
+-               }
+-
+-               for (Set<Integer> grounds : tree.flexJointGrounds()) {
+-                  if (grounds.size() >= 2) {
+-                     int lo = grounds.stream().mapToInt(Integer::intValue).min().orElse(0);
+-                     int hi = grounds.stream().mapToInt(Integer::intValue).max().orElse(0);
+-                     if (hi - lo > this.flatTolerance) {
+-                        return FlatCheckStructure.Validated.fail("joint[%d-%d]".formatted(lo, hi));
+-                     }
+-                  }
+-               }
+-
+-               BlockPos pos = layout.get().f_226669_().m_7918_(0, delta, 0);
+-               GenerationStub stub = new GenerationStub(pos, bx -> pieces.forEach(bx::m_142679_));
+-               return new FlatCheckStructure.Validated(true, spawn, stub, "pass");
+-            }
+-         }
+-      }
+-   }
+-
+-   private static int freeHeight(GenerationContext ctx, int x, int z) {
+-      return ctx.f_226622_().m_223221_(x, z, Types.WORLD_SURFACE_WG, ctx.f_226629_(), ctx.f_226624_());
+-   }
+-
+-   private FlatCheckStructure.Prefilter prefilter(GenerationContext ctx, ChunkPos chunkpos) {
+-      int y = freeHeight(ctx, chunkpos.m_151390_(), chunkpos.m_151393_());
+-      if (y <= ctx.f_226622_().m_6337_()) {
+-         return new FlatCheckStructure.Prefilter(false, y, "sea");
+-      } else {
+-         Holder<Biome> biome = ctx.f_226622_()
+-            .m_62218_()
+-            .m_203407_(QuartPos.m_175400_(chunkpos.m_151390_()), QuartPos.m_175400_(y), QuartPos.m_175400_(chunkpos.m_151393_()), ctx.f_226624_().m_224579_());
+-         return !this.m_226559_().m_203333_(biome) ? new FlatCheckStructure.Prefilter(false, y, "biome") : new FlatCheckStructure.Prefilter(true, y, "pass");
+-      }
+-   }
+-
+-   private boolean checkMarginSafe(GenerationContext ctx, ChunkPos chunkpos, MultiSpreadPlacement placement) {
+-      if (this.safetyRadius <= 0) {
+-         return true;
+-      } else {
+-         int spacing = placement.m_205003_();
+-         int rx = Math.floorDiv(chunkpos.f_45578_, spacing);
+-         int rz = Math.floorDiv(chunkpos.f_45579_, spacing);
+-         int minX = rx * spacing;
+-         int minZ = rz * spacing;
+-         int maxX = minX + spacing - 1;
+-         int maxZ = minZ + spacing - 1;
+-         int borderDist = Math.min(Math.min(chunkpos.f_45578_ - minX, maxX - chunkpos.f_45578_), Math.min(chunkpos.f_45579_ - minZ, maxZ - chunkpos.f_45579_));
+-         if (borderDist >= this.safetyRadius) {
+-            return true;
+-         } else {
+-            double cxc = (double)minX + (double)(spacing - 1) / 2.0;
+-            double czc = (double)minZ + (double)(spacing - 1) / 2.0;
+-            double myDx = (double)chunkpos.f_45578_ - cxc;
+-            double myDz = (double)chunkpos.f_45579_ - czc;
+-            double myDist = myDx * myDx + myDz * myDz;
+-            long dist = (long)this.safetyRadius * (long)this.safetyRadius;
+-
+-            for (int drx = -1; drx <= 1; drx++) {
+-               for (int drz = -1; drz <= 1; drz++) {
+-                  if (drx != 0 || drz != 0) {
+-                     int nx = rx + drx;
+-                     int nz = rz + drz;
+-                     double nxc = (double)(nx * spacing) + (double)(spacing - 1) / 2.0;
+-                     double nzc = (double)(nz * spacing) + (double)(spacing - 1) / 2.0;
+-
+-                     for (ChunkPos c : placement.getPotentialChunks(ctx.f_226627_(), nx * spacing, nz * spacing)) {
+-                        int dxq = c.f_45578_ - chunkpos.f_45578_;
+-                        int dzq = c.f_45579_ - chunkpos.f_45579_;
+-                        if ((long)dxq * (long)dxq + (long)dzq * (long)dzq <= dist) {
+-                           double dxc = (double)c.f_45578_ - nxc;
+-                           double dzc = (double)c.f_45579_ - nzc;
+-                           double cDist = dxc * dxc + dzc * dzc;
+-                           if (!(cDist > myDist)) {
+-                              GenerationContext sctx = this.ctxFor(
+-                                 ctx.f_226621_(), ctx.f_226622_(), ctx.f_226624_(), ctx.f_226625_(), ctx.f_226627_(), c, ctx.f_226629_()
+-                              );
+-                              if (this.prefilter(sctx, c).pass()) {
+-                                 return false;
+-                              }
+-                           }
+-                        }
+-                     }
+-                  }
+-               }
+-            }
+-
+-            return true;
+-         }
+-      }
++         return -1;
++      }
++   }
++
++   private JigsawCheck check() {
++      return new JigsawCheck(
++         this.startPool, this.maxDepth, this.useExpansionHack, this.maxDistanceFromCenter, this.terrain, this.m_226559_(), this.safetyRadius
++      );
++   }
++
++   int setIndex() {
++      return this.setIndex;
++   }
++
++   int setCount() {
++      return this.setCount;
++   }
++
++   int safetyRadius() {
++      return this.safetyRadius;
+    }
+ 
+    public StructureType<?> m_213658_() {
+       return GLWorldGen.FLAT.get();
+    }
+ 
+-   private GenerationContext ctxFor(
+-      RegistryAccess registries,
++   public void m_214110_(
++      WorldGenLevel level,
++      StructureManager structureManager,
+       ChunkGenerator generator,
+-      RandomState randomState,
+-      StructureTemplateManager templates,
+-      long seed,
+-      ChunkPos pos,
+-      LevelHeightAccessor heightAccessor
++      RandomSource random,
++      BoundingBox box,
++      ChunkPos chunkPos,
++      PiecesContainer pieces
+    ) {
+-      WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+-      random.m_190068_(seed, pos.f_45578_, pos.f_45579_);
+-      return new GenerationContext(
+-         registries, generator, generator.m_62218_(), randomState, templates, random, seed, pos, heightAccessor, this.m_226559_()::m_203333_
+-      );
+-   }
+-
+-   public FlatCheckStructure.RegionReport diagnoseRegion(
++      this.terrain.afterPlace(level, box, pieces);
++   }
++
++   public TerrainAdjustment m_226620_() {
++      return JigsawCheck.adaptation(this.terrain, super.m_226620_());
++   }
++
++   @Override
++   public int spacing() {
++      return this.placement().map(MultiSpreadPlacement::m_205003_).orElse(0);
++   }
++
++   @Override
++   public Optional<LocatableStructure.Located> locateRegion(
+       long seed,
+       int regionX,
+       int regionZ,
+@@ -386,146 +213,25 @@
+       StructureTemplateManager templates,
+       LevelHeightAccessor heightAccessor
+    ) {
+-      List<String> lines = new ArrayList<>();
+       Optional<MultiSpreadPlacement> resolved = this.placement();
+       if (resolved.isEmpty()) {
+-         lines.add("no multi-spread structure set places this structure");
+-         return new FlatCheckStructure.RegionReport(lines, FlatCheckStructure.RegionStats.zero());
++         return Optional.empty();
+       } else {
+          MultiSpreadPlacement placement = resolved.get();
+          int spacing = placement.m_205003_();
+          List<ChunkPos> cands = placement.getPotentialChunks(seed, regionX * spacing, regionZ * spacing);
+-         StringBuilder head = new StringBuilder("region [%d, %d] spacing %d salt %d candidates:".formatted(regionX, regionZ, spacing, placement.m_227075_()));
+-
+-         for (int n = 0; n < cands.size(); n++) {
+-            ChunkPos c = cands.get(n);
+-            head.append(" #%d (%d, %d)".formatted(n, c.f_45578_, c.f_45579_));
+-         }
+-
+-         lines.add(head.toString());
+-         int prePassed = 0;
+-
+-         for (ChunkPos c : cands) {
+-            GenerationContext ctx = this.ctxFor(registries, generator, randomState, templates, seed, c, heightAccessor);
+-            if (this.prefilter(ctx, c).pass()) {
+-               prePassed++;
++         if (cands.isEmpty()) {
++            return Optional.empty();
++         } else {
++            GenerationContext ctx = JigsawCheck.context(registries, generator, randomState, templates, seed, cands.get(0), heightAccessor, this.m_226559_());
++            int idx = this.firstPassInRegion(ctx, placement, regionX, regionZ);
++            if (idx < 0) {
++               return Optional.empty();
++            } else {
++               ChunkPos chunk = cands.get(idx);
++               return Optional.of(new LocatableStructure.Located(chunk, placement.m_227039_(chunk), regionX, regionZ));
+             }
+          }
+-
+-         lines.add("  prefilter: %d/%d passed".formatted(prePassed, cands.size()));
+-         int pick = pickForRegion(seed, regionX, regionZ, placement.m_227075_(), this.setCount);
+-         lines.add("  region pick: #%d (mine #%d of %d)".formatted(pick, this.setIndex, this.setCount));
+-         if (pick == this.setIndex) {
+-            int tried = 0;
+-            int pre = 0;
+-            int mar = 0;
+-            int bio = 0;
+-            int roo = 0;
+-            int det = 0;
+-            int pas = 0;
+-            int firstPass = -1;
+-
+-            for (int i = 0; i < cands.size(); i++) {
+-               ChunkPos me = cands.get(i);
+-               String verdict;
+-               int stage;
+-               if (firstPass >= 0) {
+-                  verdict = "suppressed-by-#" + firstPass;
+-                  stage = -1;
+-               } else {
+-                  tried++;
+-                  GenerationContext ctx = this.ctxFor(registries, generator, randomState, templates, seed, me, heightAccessor);
+-                  FlatCheckStructure.Prefilter prefilter = this.prefilter(ctx, me);
+-                  if (!prefilter.pass()) {
+-                     verdict = "place-" + prefilter.reason();
+-                     stage = 0;
+-                  } else {
+-                     pre++;
+-                     if (!this.checkMarginSafe(ctx, me, placement)) {
+-                        verdict = "margin-fail";
+-                        stage = 1;
+-                     } else {
+-                        mar++;
+-                        FlatCheckStructure.Validated v = this.validateLayout(ctx, me, prefilter.y());
+-                        if (!v.pass()) {
+-                           verdict = "place-" + v.reason();
+-                           stage = stageOf(v.reason());
+-                        } else {
+-                           verdict = "pass(checks)";
+-                           stage = 5;
+-                           pas++;
+-                           firstPass = i;
+-                        }
+-                     }
+-                  }
+-               }
+-
+-               if (stage >= 3) {
+-                  bio++;
+-               }
+-
+-               if (stage >= 4) {
+-                  roo++;
+-               }
+-
+-               if (stage >= 5) {
+-                  det++;
+-               }
+-
+-               lines.add("  #%d (%d, %d): %s".formatted(i, me.f_45578_, me.f_45579_, verdict));
+-            }
+-
+-            lines.add("  funnel tried=%d prefilter=%d margin=%d biome=%d root=%d detailed=%d pass=%d".formatted(tried, pre, mar, bio, roo, det, pas));
+-            return new FlatCheckStructure.RegionReport(lines, new FlatCheckStructure.RegionStats(tried, pre, mar, bio, roo, det, pas));
+-         } else {
+-            for (int i = 0; i < cands.size(); i++) {
+-               ChunkPos mex = cands.get(i);
+-               lines.add("  #%d (%d, %d): suppressed-by-pick-#%d".formatted(i, mex.f_45578_, mex.f_45579_, pick));
+-            }
+-
+-            lines.add("  funnel tried=0 prefilter=0 margin=0 biome=0 root=0 detailed=0 pass=0");
+-            return new FlatCheckStructure.RegionReport(lines, FlatCheckStructure.RegionStats.zero());
+-         }
+-      }
+-   }
+-
+-   private static int stageOf(String reason) {
+-      if (reason.startsWith("joint[")) {
+-         return 5;
+-      } else if (reason.startsWith("rigid-")) {
+-         return 4;
+-      } else {
+-         return !reason.equals("sea") && !reason.startsWith("height[") ? 2 : 3;
+-      }
+-   }
+-
+-   private static record Prefilter(boolean pass, int y, String reason) {
+-   }
+-
+-   public static record RegionReport(List<String> lines, FlatCheckStructure.RegionStats stats) {
+-   }
+-
+-   public static record RegionStats(int tried, int prefilter, int margin, int biome, int root, int detailed, int pass) {
+-      public FlatCheckStructure.RegionStats add(FlatCheckStructure.RegionStats o) {
+-         return new FlatCheckStructure.RegionStats(
+-            this.tried + o.tried,
+-            this.prefilter + o.prefilter,
+-            this.margin + o.margin,
+-            this.biome + o.biome,
+-            this.root + o.root,
+-            this.detailed + o.detailed,
+-            this.pass + o.pass
+-         );
+-      }
+-
+-      public static FlatCheckStructure.RegionStats zero() {
+-         return new FlatCheckStructure.RegionStats(0, 0, 0, 0, 0, 0, 0);
+-      }
+-   }
+-
+-   private static record Validated(boolean pass, int spawnY, GenerationStub stub, String reason) {
+-      static FlatCheckStructure.Validated fail(String reason) {
+-         return new FlatCheckStructure.Validated(false, 0, null, reason);
+       }
+    }
+ }

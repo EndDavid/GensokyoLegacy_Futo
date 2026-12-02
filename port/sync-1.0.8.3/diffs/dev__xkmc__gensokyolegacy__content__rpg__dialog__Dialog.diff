@@ -1,0 +1,20 @@
+--- old
++++ new
+@@ -3,9 +3,9 @@
+ import com.mojang.serialization.Codec;
+ import com.mojang.serialization.codecs.RecordCodecBuilder;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
++import dev.xkmc.gensokyolegacy.content.rpg.core.LenientRegistryFileCodec;
+ import java.util.List;
+ import net.minecraft.core.Holder;
+-import net.minecraft.resources.RegistryFileCodec;
+ 
+ public record Dialog(String text, List<DialogOption<?>> options, List<String> animations) {
+    public static final Codec<Dialog> CODEC = RecordCodecBuilder.create(
+@@ -16,5 +16,5 @@
+             )
+             .apply(i, Dialog::new)
+    );
+-   public static final Codec<Holder<Dialog>> HOLDER = RegistryFileCodec.m_135589_(CodecRegistry.Keys.DIALOG, CODEC);
++   public static final Codec<Holder<Dialog>> HOLDER = LenientRegistryFileCodec.create(CodecRegistry.Keys.DIALOG, CODEC);
+ }

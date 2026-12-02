@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -15,4 +15,8 @@
+          return new SetContext(self.set(), members.indexOf(self), total);
+       }
+    }
++
++   public static SetContext tiny(StructStructure self) {
++      return new SetContext(self.set(), -1, -1);
++   }
+ }

@@ -1,0 +1,100 @@
+--- old
++++ new
+@@ -199,8 +199,8 @@
+                      } else {
+                         BlockPos feet = entity.m_20183_();
+                         if (from >= 0 && to >= 0) {
+-                           List<BlockPos> waypoints = new ArrayList<>();
+-                           return !appendRoute(interior, waypoints, from, to) ? finalPos : firstUnreached(feet, waypoints, finalPos);
++                           List<BlockPos> waypoints = interior.route(from, to);
++                           return waypoints.isEmpty() ? finalPos : firstUnreached(feet, waypoints, finalPos);
+                         } else if (from < 0 && to >= 0) {
+                            InteriorNode entry = nearestEntry(interior, feet);
+                            if (entry == null) {
+@@ -208,20 +208,25 @@
+                            } else {
+                               List<BlockPos> waypoints = new ArrayList<>();
+                               waypoints.add(entry.posA());
+-                              return !appendRoute(interior, waypoints, entry.roomA(), to) ? finalPos : firstUnreached(feet, waypoints, finalPos);
++                              if (entry.roomA() != to) {
++                                 List<BlockPos> inside = interior.route(entry.roomA(), to);
++                                 if (inside.isEmpty()) {
++                                    return finalPos;
++                                 }
++
++                                 waypoints.addAll(inside);
++                              }
++
++                              return firstUnreached(feet, waypoints, finalPos);
+                            }
+                         } else if (from >= 0) {
+                            InteriorNode entry = bestExit(interior, from, finalPos);
+                            if (entry == null) {
+                               return finalPos;
+                            } else {
+-                              List<BlockPos> waypoints = new ArrayList<>();
+-                              if (!appendRoute(interior, waypoints, from, entry.roomA())) {
+-                                 return finalPos;
+-                              } else {
+-                                 waypoints.add(entry.posA());
+-                                 return firstUnreached(feet, waypoints, finalPos);
+-                              }
++                              List<BlockPos> waypoints = new ArrayList<>(interior.route(from, entry.roomA()));
++                              waypoints.add(entry.posA());
++                              return firstUnreached(feet, waypoints, finalPos);
+                            }
+                         } else {
+                            return finalPos;
+@@ -240,43 +245,6 @@
+       }
+    }
+ 
+-   private static boolean appendRoute(StructureInterior interior, List<BlockPos> waypoints, int from, int to) {
+-      if (from == to) {
+-         return true;
+-      } else {
+-         List<InteriorNode> route = interior.findRoute(from, to);
+-         if (route.isEmpty()) {
+-            return false;
+-         } else {
+-            int side = from;
+-
+-            for (InteriorNode edge : route) {
+-               if (side == edge.roomA()) {
+-                  waypoints.add(edge.posA());
+-                  if (edge.isDual()) {
+-                     waypoints.add(edge.posB());
+-                  }
+-
+-                  side = edge.roomB();
+-               } else {
+-                  if (side != edge.roomB()) {
+-                     return false;
+-                  }
+-
+-                  if (edge.isDual()) {
+-                     waypoints.add(edge.posB());
+-                  }
+-
+-                  waypoints.add(edge.posA());
+-                  side = edge.roomA();
+-               }
+-            }
+-
+-            return side == to;
+-         }
+-      }
+-   }
+-
+    @Nullable
+    private static InteriorNode nearestEntry(StructureInterior interior, BlockPos pos) {
+       InteriorNode ans = null;
+@@ -307,7 +275,7 @@
+             if (node.roomA() == from) {
+                legs = 0;
+             } else {
+-               List<InteriorNode> route = interior.findRoute(from, node.roomA());
++               List<BlockPos> route = interior.route(from, node.roomA());
+                if (route.isEmpty()) {
+                   continue;
+                }

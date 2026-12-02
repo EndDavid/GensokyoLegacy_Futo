@@ -1,0 +1,31 @@
+--- old
++++ new
+@@ -22,7 +22,6 @@
+ import net.minecraft.world.item.UseAnim;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.Level;
+-import net.minecraft.world.level.chunk.ChunkStatus;
+ import net.minecraft.world.phys.Vec3;
+ 
+ public class TravelMode extends UmbrellaMode {
+@@ -83,7 +82,6 @@
+             ServerLevel sl = sp.m_284548_();
+             ChunkPos cpos = new ChunkPos(tposx);
+             sl.m_7726_().m_8387_(TicketType.f_9447_, cpos, 2, tposx);
+-            sl.m_7726_().m_7587_(cpos.f_45578_, cpos.f_45579_, ChunkStatus.f_62326_, false);
+             sp.m_5661_(GLLang.ItemUmbrella.TRAVEL_START.get(new Object[0]), true);
+          }
+ 
+@@ -122,11 +120,7 @@
+                }
+ 
+                ChunkPos cpos = new ChunkPos(tpos);
+-               if (!sl.m_7726_().m_5563_(cpos.f_45578_, cpos.f_45579_)) {
+-                  if (remainingUseDuration % 10 == 0) {
+-                     sl.m_7726_().m_7587_(cpos.f_45578_, cpos.f_45579_, ChunkStatus.f_62326_, false);
+-                  }
+-               } else {
++               if (sl.m_7726_().m_7131_(cpos.f_45578_, cpos.f_45579_) != null) {
+                   Vec3 dst = TravelModeUtil.findSafePosition(sl, tpos);
+                   dst = TravelModeUtil.adjustToFreeSpace(sl, sp, dst);
+                   if (data != null) {

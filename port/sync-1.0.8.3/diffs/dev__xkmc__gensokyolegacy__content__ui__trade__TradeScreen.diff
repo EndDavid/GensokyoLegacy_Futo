@@ -1,0 +1,442 @@
+--- old
++++ new
+@@ -1,29 +1,30 @@
+ package dev.xkmc.gensokyolegacy.content.ui.trade;
+ 
++import dev.xkmc.gensokyolegacy.content.item.currency.CoinPurse;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.IngredientEntry;
+-import dev.xkmc.gensokyolegacy.content.rpg.trade.IClientOffer;
++import dev.xkmc.gensokyolegacy.content.rpg.trade.OfferKind;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeAttachment;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeOffer;
+ import dev.xkmc.gensokyolegacy.content.ui.util.SpriteButton;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.data.GLLang;
++import dev.xkmc.gensokyolegacy.init.data.GLTagGen;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+ import dev.xkmc.gensokyolegacy.util.GuiSprites;
+ import java.util.ArrayList;
+ import java.util.Optional;
+ import net.minecraft.ChatFormatting;
+-import net.minecraft.Util;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.Button;
++import net.minecraft.client.gui.components.Tooltip;
+ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+ import net.minecraft.core.Holder;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.network.chat.MutableComponent;
+ import net.minecraft.resources.ResourceLocation;
+-import net.minecraft.sounds.SoundEvent;
+ import net.minecraft.sounds.SoundEvents;
+ import net.minecraft.world.entity.player.Inventory;
+ import net.minecraft.world.inventory.ClickType;
+@@ -31,151 +32,203 @@
+ import net.minecraft.world.item.ItemStack;
+ 
+ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
+-   private static final ResourceLocation[] FRAMES = new ResourceLocation[5];
+-   private static final int FRAME_MS = 20;
+-   private static final ResourceLocation PRICE_SELL = GensokyoLegacy.loc("trade/price_sell");
+-   private static final ResourceLocation PRICE_WANT = GensokyoLegacy.loc("trade/price_want");
++   private static final ResourceLocation TEXTURE = GensokyoLegacy.loc("textures/gui/container/trade.png");
++   private static final ResourceLocation PRICE_TRADE = GensokyoLegacy.loc("trade/price_trade");
++   private static final ResourceLocation PRICE_BUYING = GensokyoLegacy.loc("trade/price_buying");
++   private static final ResourceLocation PRICE_PROCESSING = GensokyoLegacy.loc("trade/price_processing");
++   private static final ResourceLocation[] FILTER_NORMAL = new ResourceLocation[]{
++      GensokyoLegacy.loc("trade/tab_trade_normal"), GensokyoLegacy.loc("trade/tab_buying_normal"), GensokyoLegacy.loc("trade/tab_processing_normal")
++   };
++   private static final ResourceLocation[] FILTER_HOVER = new ResourceLocation[]{
++      GensokyoLegacy.loc("trade/tab_trade_hover"), GensokyoLegacy.loc("trade/tab_buying_hover"), GensokyoLegacy.loc("trade/tab_processing_hover")
++   };
++   private static final ResourceLocation[] FILTER_DISABLED = new ResourceLocation[]{
++      GensokyoLegacy.loc("trade/tab_trade_disabled"), GensokyoLegacy.loc("trade/tab_buying_disabled"), GensokyoLegacy.loc("trade/tab_processing_disabled")
++   };
++   private static final GLLang.Trade[] FILTER_LANG = new GLLang.Trade[]{GLLang.Trade.FILTER_TRADE, GLLang.Trade.FILTER_BUYING, GLLang.Trade.FILTER_PROCESSING};
+    private static final ResourceLocation PREV_NORMAL = GensokyoLegacy.loc("trade/prev_normal");
+    private static final ResourceLocation PREV_HOVER = GensokyoLegacy.loc("trade/prev_hover");
+-   private static final ResourceLocation PREV_PRESSED = GensokyoLegacy.loc("trade/prev_pressed");
++   private static final ResourceLocation PREV_DISABLED = GensokyoLegacy.loc("trade/prev_disabled");
+    private static final ResourceLocation NEXT_NORMAL = GensokyoLegacy.loc("trade/next_normal");
+    private static final ResourceLocation NEXT_HOVER = GensokyoLegacy.loc("trade/next_hover");
+-   private static final ResourceLocation NEXT_PRESSED = GensokyoLegacy.loc("trade/next_pressed");
++   private static final ResourceLocation NEXT_DISABLED = GensokyoLegacy.loc("trade/next_disabled");
++   private static final int BUTTON_SIZE = 12;
++   private static final int BUTTON_X = 217;
++   private static final int FILTER_Y = 61;
++   private static final int BUTTON_STEP = 14;
++   private static final int NEXT_Y = 103;
++   private static final int PREV_Y = 117;
++   private static final int MONEY_X = 24;
++   private static final int MONEY_Y = 76;
++   private static final int MONEY_W = 13;
++   private static final int MONEY_H = 7;
++   private static final OfferKind[] KINDS = OfferKind.values();
++   private final SpriteButton[] filterButtons = new SpriteButton[KINDS.length];
+    private Button prevButton;
+    private Button nextButton;
+-   private long timer = Util.m_137550_();
+-   private boolean closing;
+-   private int closeStart;
+ 
+    public TradeScreen(TradeMenu cont, Inventory plInv, Component title) {
+       super(cont, plInv, title);
+       this.f_97726_ = 252;
+-      this.f_97727_ = 220;
+-      playChestSound(SoundEvents.f_11749_);
++      this.f_97727_ = 240;
++      playChestSound();
+    }
+ 
+    protected void m_7856_() {
+       super.m_7856_();
+-      int y = this.f_97736_ + 6;
+-      this.prevButton = (Button)this.m_142416_(new SpriteButton(PREV_NORMAL, PREV_HOVER, PREV_PRESSED, this.f_97735_ + 95, y, 16, 16, b -> this.click(-1)));
+-      this.nextButton = (Button)this.m_142416_(new SpriteButton(NEXT_NORMAL, NEXT_HOVER, NEXT_PRESSED, this.f_97735_ + 139, y, 16, 16, b -> this.click(-2)));
+-   }
+-
+-   private int currentFrame() {
+-      long steps = (Util.m_137550_() - this.timer) / 20L;
+-      return this.closing ? Math.min(FRAMES.length, this.closeStart + (int)steps) : Math.max(1, FRAMES.length - (int)steps);
+-   }
+-
+-   private boolean isOpen() {
+-      return !this.closing && this.currentFrame() == 1;
+-   }
+-
+-   public void m_88315_(GuiGraphics g, int mx, int my, float pt) {
+-      if (this.closing && Util.m_137550_() - this.timer >= (long)(FRAMES.length - this.closeStart + 1) * 20L) {
+-         this.closeNow();
+-      } else {
+-         super.m_88315_(g, mx, my, pt);
+-         this.m_280072_(g, mx, my);
+-      }
+-   }
+-
+-   public void m_7379_() {
+-      if (this.closing) {
+-         this.closeNow();
+-      } else {
+-         this.closeStart = this.currentFrame();
+-         this.timer = Util.m_137550_();
+-         this.closing = true;
+-         playChestSound(SoundEvents.f_11747_);
+-      }
+-   }
+-
+-   private static void playChestSound(SoundEvent sound) {
++
++      for (int i = 0; i < KINDS.length; i++) {
++         OfferKind kind = KINDS[i];
++         SpriteButton btn = new SpriteButton(
++            FILTER_NORMAL[i],
++            FILTER_HOVER[i],
++            FILTER_DISABLED[i],
++            this.f_97735_ + 217,
++            this.f_97736_ + 61 + i * 14,
++            12,
++            12,
++            () -> ((TradeMenu)this.f_97732_).getFilter() == kind,
++            b -> this.click(TradeMenu.filterButtonId(kind))
++         );
++         btn.m_257544_(Tooltip.m_257550_(FILTER_LANG[i].get(new Object[0])));
++         this.filterButtons[i] = (SpriteButton)this.m_142416_(btn);
++      }
++
++      this.nextButton = (Button)this.m_142416_(
++         new SpriteButton(NEXT_NORMAL, NEXT_HOVER, NEXT_DISABLED, this.f_97735_ + 217, this.f_97736_ + 103, 12, 12, b -> this.click(-2))
++      );
++      this.prevButton = (Button)this.m_142416_(
++         new SpriteButton(PREV_NORMAL, PREV_HOVER, PREV_DISABLED, this.f_97735_ + 217, this.f_97736_ + 117, 12, 12, b -> this.click(-1))
++      );
++   }
++
++   private static void playChestSound() {
+       Minecraft mc = Minecraft.m_91087_();
+       if (mc.f_91074_ != null) {
+-         mc.f_91074_.m_5496_(sound, 0.5F, 0.9F + mc.f_91074_.m_217043_().m_188501_() * 0.1F);
+-      }
+-   }
+-
+-   private void closeNow() {
+-      if (this.f_96541_ != null) {
+-         if (this.f_96541_.f_91074_ != null) {
+-            this.f_96541_.f_91074_.m_6915_();
++         mc.f_91074_.m_5496_(SoundEvents.f_11749_, 0.5F, 0.9F + mc.f_91074_.m_217043_().m_188501_() * 0.1F);
++      }
++   }
++
++   public void m_7379_() {
++      Minecraft mc = Minecraft.m_91087_();
++      if (mc.f_91074_ != null) {
++         mc.f_91074_.m_5496_(SoundEvents.f_11747_, 0.5F, 0.9F + mc.f_91074_.m_217043_().m_188501_() * 0.1F);
++      }
++
++      super.m_7379_();
++   }
++
++   public void m_88315_(GuiGraphics g, int mx, int my, float pt) {
++      super.m_88315_(g, mx, my, pt);
++      this.m_280072_(g, mx, my);
++   }
++
++   protected void m_7286_(GuiGraphics g, float pt, int mx, int my) {
++      for (int i = 0; i < KINDS.length; i++) {
++         if (this.filterButtons[i] != null) {
++            this.filterButtons[i].f_93623_ = ((TradeMenu)this.f_97732_).isAvailable(KINDS[i]);
+          }
+-
+-         this.f_96541_.m_91152_(null);
+-      }
+-   }
+-
+-   public boolean m_6375_(double mx, double my, int button) {
+-      return !this.isOpen() ? false : super.m_6375_(mx, my, button);
+-   }
+-
+-   public boolean m_7933_(int keyCode, int scanCode, int modifiers) {
+-      return !this.isOpen() && keyCode != 256 ? false : super.m_7933_(keyCode, scanCode, modifiers);
+-   }
+-
+-   protected void m_7286_(GuiGraphics g, float pt, int mx, int my) {
+-      boolean ready = this.currentFrame() == 1;
+-      boolean showPages = ready && ((TradeMenu)this.f_97732_).getMaxPage() > 1;
++      }
++
+       if (this.prevButton != null) {
+-         this.prevButton.f_93624_ = showPages;
++         this.prevButton.f_93623_ = ((TradeMenu)this.f_97732_).getPage() > 0;
+       }
+ 
+       if (this.nextButton != null) {
+-         this.nextButton.f_93624_ = showPages;
++         this.nextButton.f_93623_ = ((TradeMenu)this.f_97732_).getPage() < ((TradeMenu)this.f_97732_).getMaxPage() - 1;
++      }
++
++      g.m_280218_(TEXTURE, this.f_97735_, this.f_97736_, 0, 0, 256, 240);
++   }
++
++   protected void m_280003_(GuiGraphics g, int mx, int my) {
++      int money = CoinPurse.money(((TradeMenu)this.f_97732_).player);
++      this.drawMoney(g, money);
++      if (((TradeMenu)this.f_97732_).getMaxPage() > 1) {
++         MutableComponent text = Component.m_237113_(((TradeMenu)this.f_97732_).getPage() + 1 + "/" + ((TradeMenu)this.f_97732_).getMaxPage());
++         int x = this.f_97726_ / 2 - this.f_96547_.m_92852_(text) / 2;
++         g.m_280614_(this.f_96547_, text, x, 29, 16777215, true);
+       }
+ 
+       for (TradeSlot ts : ((TradeMenu)this.f_97732_).getTradeSlots()) {
+-         ts.active = ready;
+-      }
+-
+-      g.m_280218_(FRAMES[this.currentFrame() - 1], this.f_97735_, this.f_97736_, 0, 0, 256, 220);
+-   }
+-
+-   protected void m_280003_(GuiGraphics g, int mx, int my) {
+-      if (this.currentFrame() == 1) {
+-         if (((TradeMenu)this.f_97732_).getMaxPage() > 1) {
+-            MutableComponent text = Component.m_237113_(((TradeMenu)this.f_97732_).getPage() + 1 + "/" + ((TradeMenu)this.f_97732_).getMaxPage());
+-            int x = 124 - this.f_96547_.m_92852_(text) / 2;
+-            int y = 9;
+-            g.m_280614_(this.f_96547_, text, x, y, 4210752, false);
+-         }
+-
+-         for (TradeSlot ts : ((TradeMenu)this.f_97732_).getTradeSlots()) {
+-            if (ts.m_6657_()) {
+-               ResourceLocation offerId = GLItems.DC_OFFER.get(ts.m_7993_());
+-               if (offerId != null) {
+-                  Holder<TradeOffer> offer = CodecRegistry.TRADE.get(((TradeMenu)this.f_97732_).player.m_9236_().m_9598_(), offerId);
+-                  if (offer != null) {
+-                     if (!((TradeOffer)offer.m_203334_()).isSellOffer() && ts.m_7993_().m_41613_() != 1) {
+-                        String s = String.valueOf(ts.m_7993_().m_41613_());
+-                        g.m_280056_(
+-                           this.f_96547_,
+-                           s,
+-                           ts.f_40220_ + 19 - 2 - this.f_96547_.m_92895_(s),
+-                           ts.f_40221_ + 6 + 3,
+-                           ((TradeOffer)offer.m_203334_()).canTrade(((TradeMenu)this.f_97732_).player) ? 5635925 : 16733525,
+-                           true
+-                        );
+-                     }
+-
+-                     ItemStack currency = IClientOffer.resolve((TradeOffer)offer.m_203334_()).currency();
+-                     if (!currency.m_41619_()) {
+-                        MutableComponent price = Component.m_237113_("¥" + currency.m_41613_());
+-                        boolean sell = ((TradeOffer)offer.m_203334_()).isSellOffer();
+-                        ResourceLocation tag = sell ? PRICE_SELL : PRICE_WANT;
+-                        int tw = sell ? 31 : 30;
+-                        int x = ts.f_40220_ + 9 - tw / 2;
+-                        int y = ts.f_40221_ + 17 - (12 - 9) / 2;
+-                        GuiSprites.blit(g, tag, x, y, tw, 12);
+-                        g.m_280614_(this.f_96547_, price, ts.f_40220_ + 9 - this.f_96547_.m_92852_(price) / 2, ts.f_40221_ + 19, 16777215, true);
+-                     }
++         if (ts.m_6657_()) {
++            ResourceLocation offerId = GLItems.DC_OFFER.get(ts.m_7993_());
++            if (offerId != null) {
++               Holder<TradeOffer> offer = CodecRegistry.TRADE.get(((TradeMenu)this.f_97732_).player.m_9236_().m_9598_(), offerId);
++               if (offer != null) {
++                  OfferKind kind = ((TradeOffer)offer.m_203334_()).kind();
++                  int x = ts.f_40220_ - 6;
++                  int y = ts.f_40221_ + 17;
++                  GuiSprites.blit(g, tag(kind), x, y, 27, 12);
++                  if (kind == OfferKind.BUYING && ts.m_7993_().m_41613_() != 1) {
++                     String s = String.valueOf(ts.m_7993_().m_41613_());
++                     g.m_280056_(
++                        this.f_96547_,
++                        s,
++                        ts.f_40220_ + 19 - 2 - this.f_96547_.m_92895_(s),
++                        ts.f_40221_ + 6 + 3,
++                        ((TradeOffer)offer.m_203334_()).canTrade(((TradeMenu)this.f_97732_).player) ? 5635925 : 16733525,
++                        true
++                     );
++                  }
++
++                  ItemStack price = price((TradeOffer)offer.m_203334_());
++                  if (!price.m_41619_()) {
++                     MutableComponent text = Component.m_237113_("¥" + price.m_41613_());
++                     int color = kind == OfferKind.TRADE && price.m_41613_() > money ? 16733525 : 16777215;
++                     g.m_280614_(this.f_96547_, text, x + (27 - this.f_96547_.m_92852_(text)) / 2, y + 2, color, true);
+                   }
+                }
+             }
+          }
+       }
++   }
++
++   private void drawMoney(GuiGraphics g, int money) {
++      MutableComponent text = Component.m_237113_(String.valueOf(money));
++      int width = this.f_96547_.m_92852_(text) - 1;
++      int height = 9 - 2;
++      float scale = Math.min(1.0F, Math.min(13.0F / (float)width, 7.0F / (float)height));
++      float x = 24.0F + (13.0F - (float)width * scale) / 2.0F;
++      float y = 76.0F + (7.0F - (float)height * scale) / 2.0F - scale;
++      g.m_280168_().m_85836_();
++      g.m_280168_().m_252880_(x, y, 0.0F);
++      g.m_280168_().m_85841_(scale, scale, 1.0F);
++      g.m_280614_(this.f_96547_, text, 0, 0, 16777215, true);
++      g.m_280168_().m_85849_();
++   }
++
++   private static ResourceLocation tag(OfferKind kind) {
++      return switch (kind) {
++         case TRADE -> PRICE_TRADE;
++         case BUYING -> PRICE_BUYING;
++         case PROCESSING -> PRICE_PROCESSING;
++      };
++   }
++
++   private static ItemStack price(TradeOffer offer) {
++      return switch (offer.kind()) {
++         case TRADE -> {
++            ItemStack ans = ItemStack.f_41583_;
++
++            for (IngredientEntry entry : offer.ingredients()) {
++               for (ItemStack stack : entry.ingredient().m_43908_()) {
++                  if (stack.m_204117_(GLTagGen.CURRENCY)) {
++                     ans = stack.m_255036_(entry.count());
++                     break;
++                  }
++               }
++
++               if (!ans.m_41619_()) {
++                  break;
++               }
++            }
++
++            yield ans;
++         }
++         case BUYING -> offer.result();
++         case PROCESSING -> ItemStack.f_41583_;
++      };
+    }
+ 
+    protected void m_6597_(Slot slot, int slotId, int mouseButton, ClickType clickType) {
+@@ -197,18 +250,16 @@
+ 
+    public static Component actionText(TradeOffer offer) {
+       Component character = bracket(offer.character().m_20676_(), ChatFormatting.AQUA);
+-      if (!offer.isSellOffer()) {
+-         IngredientEntry entry = offer.ingredients().get(0);
+-         return GLLang.Trade.SELL.get(new Object[]{bracket(ingredientName(entry), ChatFormatting.YELLOW), character});
+-      } else {
+-         return IClientOffer.resolve(offer).currency().m_41619_()
+-            ? GLLang.Trade.CRAFT.get(new Object[]{character, bracket(offer.result().m_41786_(), ChatFormatting.YELLOW)})
+-            : GLLang.Trade.BUY.get(new Object[]{bracket(offer.result().m_41786_(), ChatFormatting.YELLOW), character});
+-      }
++
++      return switch (offer.kind()) {
++         case TRADE -> GLLang.Trade.BUY.get(new Object[]{bracket(offer.result().m_41786_(), ChatFormatting.YELLOW), character});
++         case BUYING -> GLLang.Trade.SELL.get(new Object[]{bracket(ingredientName(offer.ingredients().get(0)), ChatFormatting.YELLOW), character});
++         case PROCESSING -> GLLang.Trade.CRAFT.get(new Object[]{character, bracket(offer.result().m_41786_(), ChatFormatting.YELLOW)});
++      };
+    }
+ 
+    private static boolean showIngredients(TradeOffer offer) {
+-      return IClientOffer.resolve(offer).currency().m_41619_() || offer.ingredients().size() > 1;
++      return offer.kind() == OfferKind.PROCESSING || offer.ingredients().size() > 1;
+    }
+ 
+    private static Component bracket(Component inner, ChatFormatting color) {
+@@ -225,38 +276,30 @@
+    }
+ 
+    protected void m_280072_(GuiGraphics g, int x, int y) {
+-      if (this.isOpen()) {
+-         if (((TradeMenu)this.f_97732_).m_142621_().m_41619_() && this.f_97734_ instanceof TradeSlot ts && ts.m_6657_()) {
+-            ItemStack stack = ts.m_7993_();
+-            ResourceLocation offerId = GLItems.DC_OFFER.get(stack);
+-            if (offerId != null) {
+-               Holder<TradeOffer> offer = CodecRegistry.TRADE.get(((TradeMenu)this.f_97732_).player.m_9236_().m_9598_(), offerId);
+-               if (offer != null) {
+-                  TradeAttachment data = (TradeAttachment)GLMeta.TRADE.type().getOrCreate(((TradeMenu)this.f_97732_).player);
+-                  ArrayList<Component> list = new ArrayList<>();
+-                  list.add(actionText((TradeOffer)offer.m_203334_()));
+-                  list.add(GLLang.Trade.STOCK.get(new Object[]{data.getRemainingTrades(((TradeMenu)this.f_97732_).player, offer), data.getMaxTrades(offer)}));
+-                  if (showIngredients((TradeOffer)offer.m_203334_())) {
+-                     list.add(GLLang.Trade.INGREDIENTS.get(new Object[0]));
+-
+-                     for (IngredientEntry entry : ((TradeOffer)offer.m_203334_()).ingredients()) {
+-                        list.add(entry.getDesc(((TradeMenu)this.f_97732_).player));
+-                     }
++      if (((TradeMenu)this.f_97732_).m_142621_().m_41619_() && this.f_97734_ instanceof TradeSlot ts && ts.m_6657_()) {
++         ItemStack stack = ts.m_7993_();
++         ResourceLocation offerId = GLItems.DC_OFFER.get(stack);
++         if (offerId != null) {
++            Holder<TradeOffer> offer = CodecRegistry.TRADE.get(((TradeMenu)this.f_97732_).player.m_9236_().m_9598_(), offerId);
++            if (offer != null) {
++               TradeAttachment data = (TradeAttachment)GLMeta.TRADE.type().getOrCreate(((TradeMenu)this.f_97732_).player);
++               ArrayList<Component> list = new ArrayList<>();
++               list.add(actionText((TradeOffer)offer.m_203334_()));
++               list.add(GLLang.Trade.STOCK.get(new Object[]{data.getRemainingTrades(((TradeMenu)this.f_97732_).player, offer), data.getMaxTrades(offer)}));
++               if (showIngredients((TradeOffer)offer.m_203334_())) {
++                  list.add(GLLang.Trade.INGREDIENTS.get(new Object[0]));
++
++                  for (IngredientEntry entry : ((TradeOffer)offer.m_203334_()).ingredients()) {
++                     list.add(entry.getDesc(((TradeMenu)this.f_97732_).player));
+                   }
+-
+-                  g.m_280677_(this.f_96547_, list, Optional.empty(), x, y);
+-                  return;
+                }
++
++               g.m_280677_(this.f_96547_, list, Optional.empty(), x, y);
++               return;
+             }
+          }
+-
+-         super.m_280072_(g, x, y);
+-      }
+-   }
+-
+-   static {
+-      for (int i = 0; i < FRAMES.length; i++) {
+-         FRAMES[i] = GensokyoLegacy.loc("textures/gui/container/trade_" + (i + 1) + ".png");
+-      }
++      }
++
++      super.m_280072_(g, x, y);
+    }
+ }

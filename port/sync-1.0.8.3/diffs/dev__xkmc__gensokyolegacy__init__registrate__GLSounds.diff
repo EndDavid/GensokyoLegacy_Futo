@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -8,7 +8,7 @@
+ 
+ public class GLSounds {
+    public static final SimpleEntry<SoundEvent> KOISHI_RING = reg("koishi_ring");
+-   public static final SimpleEntry<SoundEvent> DIALOG_BLIP = reg("dialog_blip");
++   public static final SimpleEntry<SoundEvent> DIALOG_CHAT_REGULAR = reg("dialog_chat_regular");
+    public static final SimpleEntry<SoundEvent> DIALOG_CHAT_YOUNG = reg("dialog_chat_young");
+    public static final SimpleEntry<SoundEvent> DIALOG_CHAT_MATURE = reg("dialog_chat_mature");
+    public static final SimpleEntry<SoundEvent> DOLL_ATTACK = reg("doll_attack");

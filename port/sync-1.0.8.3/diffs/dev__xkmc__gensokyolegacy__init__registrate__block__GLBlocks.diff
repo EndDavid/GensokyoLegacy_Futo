@@ -1,0 +1,67 @@
+--- old
++++ new
+@@ -21,6 +21,9 @@
+ import dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalBlockEntity;
+ import dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalItem;
+ import dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalRenderer;
++import dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketBlock;
++import dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketBlockEntity;
++import dev.xkmc.gensokyolegacy.content.block.functional.treasure.TreasureBasketShape;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.l2modularblock.BlockTemplates;
+ import dev.xkmc.l2modularblock.DelegateBlock;
+@@ -107,6 +110,39 @@
+          )
+          .build())
+       .register();
++   public static final BlockEntry<DelegateBlock> TREASURE_BASKET = ((BlockBuilder)GensokyoLegacy.REGISTRATE
++         .block(
++            "treasure_basket",
++            p -> DelegateBlock.newBaseBlock(
++                  p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new TreasureBasketShape(), new TreasureBasketBlock(), TreasureBasketBlock.BE}
++               )
++         )
++         .properties(p -> p.m_284180_(MapColor.f_283825_).m_60978_(2.0F).m_60918_(SoundType.f_56736_).m_60955_())
++         .tag(new TagKey[]{BlockTags.f_144280_})
++         .blockstate(
++            (ctx, pvd) -> pvd.horizontalBlock(
++                  (Block)ctx.get(),
++                  state -> {
++                     int fill = (Integer)state.m_61143_(TreasureBasketBlock.FILL);
++                     String id = fill == 0 ? ctx.getName() : ctx.getName() + "_" + fill;
++                     return ((BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)pvd.models().getBuilder("block/" + id))
++                              .parent(new UncheckedModelFile(pvd.modLoc("custom/utensil/treasure_basket"))))
++                           .texture("all", pvd.modLoc("block/utensil/treasure_basket_" + fill)))
++                        .renderType("cutout");
++                  }
++               )
++         )
++         .item()
++         .model(
++            (ctx, pvd) -> ((ItemModelBuilder)pvd.withExistingParent(ctx.getName(), "item/generated"))
++                  .texture("layer0", pvd.modLoc("item/utensil/" + ctx.getName()))
++         )
++         .build())
++      .register();
++   public static final BlockEntityEntry<TreasureBasketBlockEntity> TREASURE_BASKET_BE = GensokyoLegacy.REGISTRATE
++      .blockEntity("treasure_basket", TreasureBasketBlockEntity::new)
++      .validBlock(TREASURE_BASKET)
++      .register();
+    public static final BlockEntry<DelegateBlock> PLATE = ((BlockBuilder)GensokyoLegacy.REGISTRATE
+          .block("plate", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new PlateBlock(), PlateBlock.BE}))
+          .properties(p -> p.m_284268_(DyeColor.WHITE).m_60978_(1.4F).m_60918_(SoundType.f_56742_).m_60955_())
+@@ -175,7 +211,13 @@
+       MORICHIKA(Blocks.f_50017_, new FlatBedShape()),
+       MARISA(Blocks.f_50029_, new WesternBedShape()),
+       ALICE(Blocks.f_50066_, new WesternBedShape()),
+-      MINAMITSU(Blocks.f_50023_, new FlatBedShape());
++      MINAMITSU(Blocks.f_50023_, new FlatBedShape()),
++      NUE(Blocks.f_50029_, new FlatBedShape()),
++      BYAKUREN(Blocks.f_50024_, new FlatBedShape()),
++      KYOUKO(Blocks.f_50027_, new FlatBedShape()),
++      ICHIRIN(Blocks.f_50025_, new FlatBedShape()),
++      NAZRIN(Blocks.f_50021_, new FlatBedShape()),
++      SHOU(Blocks.f_50018_, new FlatBedShape());
+ 
+       private final BedBlock template;
+       private final BedShape shape;

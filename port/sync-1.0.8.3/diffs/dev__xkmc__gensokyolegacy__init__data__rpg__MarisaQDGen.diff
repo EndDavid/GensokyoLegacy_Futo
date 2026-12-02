@@ -1,0 +1,834 @@
+--- old
++++ new
+@@ -73,10 +73,7 @@
+    private final String byeKey;
+    private final String dailyGroupKey;
+    private final String dailyStartKey;
+-   private final String dailyAcceptKey;
+    private final String dailyRejectKey;
+-   private final String dailyFollowKey;
+-   private final String dailyFollowEndKey;
+    private final String dailyThanksKey;
+ 
+    public MarisaQDGen() {
+@@ -84,14 +81,15 @@
+       this.byeKey = this.text("option", "bye", "Bye!");
+       this.dailyGroupKey = this.text("option", "daily_group", "Daily Tasks");
+       this.dailyStartKey = this.text("option", "daily_start", "What can I help?");
+-      this.dailyAcceptKey = this.text("option", "daily_accept", "I'll do it!");
+       this.dailyRejectKey = this.text("option", "daily_reject", "Maybe later.");
+-      this.dailyFollowKey = this.text("option", "daily_follow", "Could you go over the task again?");
+-      this.dailyFollowEndKey = this.text("option", "daily_follow_end", "Alright, I'll get on it.");
+       this.dailyThanksKey = this.text("option", "daily_thanks", "You're welcome!");
+       this.prefix("marisa/chat");
+       this.defaultDialog(
+-         (EntityType<?>)GLEntities.MARISA.get(), "Yo, hey~ welcome to the Kirisame Magic Shop!", "Yo, hey~ hey, you too!", "What are you offering today?"
++         (EntityType<?>)GLEntities.MARISA.get(),
++         "Yo, hey~ welcome to the Kirisame Magic Shop!",
++         "Hey! You made it too.",
++         "Thanks for the treat - time to dig in~",
++         "I want to buy something."
+       );
+       this.starter(
+          "marisa/chat",
+@@ -102,7 +100,7 @@
+             this.dialog(
+                "hi",
+                "Used to get plenty, but everything around here changed big-time lately — no idea where my customers went.",
+-               List.of("dialog_confused"),
++               TALK_ANIMS,
+                new DialogOption[]{this.option("hi/end", "I see.")}
+             )
+          )
+@@ -122,8 +120,8 @@
+          this.starterText("wander", "Not a bad place."),
+          this.dialog(
+             "wander",
+-            "Not bad, not bad! Kinda cramped, but honestly? I like it. There's more room to think in here than in my own shop, somehow.",
+-            List.of("dialog_talk_01"),
++            "Kinda cramped, but I like it. Somehow this place gets my brain going better than my own shop.",
++            TALK_ANIMS,
+             new DialogOption[]{
+                this.option(
+                   "stay",
+@@ -144,20 +142,20 @@
+          "marisa/visit_shrine_donate",
+          (EntityType<?>)GLEntities.MARISA.get(),
+          List.of(this.visitingAt(GLStructureGen.HAKUREI_SHRINE)),
+-         this.starterText("donate", "Is the offering box really as empty as it looks?"),
++         this.starterText("donate", "Does anyone actually put money in the offering box?"),
+          this.dialog(
+             "donate",
+-            "Oh, it's always empty — that's the whole problem. I come by sometimes to see if anyone's dropped anything in, and to check the money isn't leaking out, but plainly nobody comes at all.",
++            "The offering box is basically always empty — the coins visitors donate probably don't even match what the youkai toss in when they gather to drink.",
+             List.of("dialog_think_02"),
+             new DialogOption[]{
+                this.option(
+                   "leave",
+-                  "Should I put something in it?",
++                  "Isn't this a place for exterminating youkai? Why do youkai come here to party?",
+                   this.dialog(
+                      "leave_ans",
+-                     "Really? She'd never say thank you — she'd just float a little higher. She's that blunt.",
++                     "Youkai are part of the balance too — it's not like I exterminate every youkai I see. In other words, even humans who try to upset the balance become targets.",
+                      List.of("dialog_agree"),
+-                     new DialogOption[]{this.option("leave/end", "Well, making a friend happy is not a bad thing.")}
++                     new DialogOption[]{this.option("leave/end", "Seems my understanding was too one-sided.")}
+                   )
+                )
+             }
+@@ -185,10 +183,10 @@
+          "marisa/chat_reimu",
+          (EntityType<?>)GLEntities.MARISA.get(),
+          List.of(this.homeBound(), this.missingAdv(GLAdvGen.ENTER_HAKUREI_SHRINE), new SelfReputationCondition(50)),
+-         this.starterText("start", "Do you know anyone who is strong in a fight?"),
++         this.starterText("start", "Do you know anyone skilled in a fight?"),
+          this.dialog(
+             "talk",
+-            "You'll find the Hakurei Shrine out in the cherry grove — an old friend of mine's there, a real incident-resolving expert. If you're heading into danger, she may provide something to aid you in a fight.",
++            "You'll find the Hakurei Shrine in the cherry grove — an old friend of mine is there, good with spells for all sorts of trouble. If you're heading somewhere dangerous, she may give you something useful in a fight.",
+             List.of("dialog_think"),
+             new DialogOption[]{
+                this.option(
+@@ -196,9 +194,9 @@
+                   "Anything I should know before visiting?",
+                   this.dialog(
+                      "where_ans",
+-                     "She's easygoing, though a little aloof. She does help the village drive off calamities - on the condition that you don't forget the donation.",
+-                     List.of("dialog_talk_03"),
+-                     new DialogOption[]{this.option("where/end", "I'll drop by when I get the chance.")}
++                     "She's easygoing; I think as long as you don't go too far, there won't be a problem.",
++                     TALK_ANIMS,
++                     new DialogOption[]{this.option("where/end", "I'll pay a visit when I get the chance.")}
+                   )
+                )
+             }
+@@ -213,16 +211,16 @@
+          this.starterText("start", "I wish I had tools to aid exploration…"),
+          this.dialog(
+             "talk",
+-            "Funny you mention tools — not all of my trinkets are handmade. There's another shop in this Magical Forest, Kourindou, run by an old acquaintance of mine. He deals all kinds of curios and tools, kinda a secondhand shop — if you need gear for exploring, he may sell you something useful.",
+-            List.of("dialog_talk_05"),
++            "Funny you mention tools — not all my trinkets are handmade. There's another shop in the Magical Forest, Kourindou, run by an old acquaintance of mine.",
++            TALK_ANIMS,
+             new DialogOption[]{
+                this.option(
+                   "where",
+                   "What does he sell?",
+                   this.dialog(
+                      "where_ans",
+-                     "Sells everything from charms to junk — and he'll buy your spare curios too.",
+-                     List.of("dialog_talk_04"),
++                     "He buys and sells all sorts of trinkets and tools — call it a secondhand shop. If you need gear for exploring, he may have something. Everything from charms to junk, and he buys everyday supplies too.",
++                     TALK_ANIMS,
+                      new DialogOption[]{this.option("where/end", "I'll have to pay it a visit sometime.")}
+                   )
+                )
+@@ -238,7 +236,7 @@
+          this.starterText("start", "Are there any other magic users in this forest?"),
+          this.dialog(
+             "talk",
+-            "There's a mansion out in the forest, home to Alice. She studies magic like I do, except she wears a scowl all day - the two of us spar a lot. But when you actually want help she's very warm-hearted, so get to know her.",
++            "There's a mansion in the forest, home to Alice. She studies magic like me, but wears a scowl all day; the two of us are always butting heads. But when you actually need help, she's warm-hearted — you should get to know her.",
+             List.of("dialog_talk_02"),
+             new DialogOption[]{
+                this.option(
+@@ -246,7 +244,7 @@
+                   "Is she as good at potions as you are?",
+                   this.dialog(
+                      "where_ans",
+-                     "No - every magic user has their own speciality. She handles all manner of things by working dolls, so if dolls interest you, she's the one to see.",
++                     "Not exactly — magic users have their own specialties. She's better with dolls; if that interests you, she's the one to see.",
+                      List.of("dialog_decline"),
+                      new DialogOption[]{this.option("where/end", "Now I'm curious.")}
+                   )
+@@ -259,9 +257,9 @@
+ 
+    private void quests() {
+       this.prefix("marisa/first_mushroom");
+-      this.questAnims("start", new String[]{"dialog_greet", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_talk_02", "dialog_greet"});
+-      this.questAnims("complete", new String[]{"dialog_talk_05", "dialog_think", "dialog_agree"});
++      this.questAnims("start", new Object[]{List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"), "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{TALK_ANIMS, List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04")});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, "dialog_think", "dialog_agree"});
+       this.quest(
+          "marisa/first_mushroom",
+          new Quest(
+@@ -278,37 +276,34 @@
+             ),
+             this.start(
+                "I saw some requests posted outside your shop?",
+-               "A new face! Marisa Kirisame, the ordinary magician, reportin' for duty, ze! I'm Marisa Kirisame the magician — just an ordinary human, ze! Say, you live around here, right? This area's still real strange to me — even the forest plants look different. I'm just getting my magic research started and I'm short on honest-to-goodness samples. How about fetching me some red and brown mushrooms?",
++               "This area's still real strange to me — even the forest plants look different. I'm just getting my magic research started and I'm short on honest-to-goodness samples. How about fetching me some local mushrooms?",
+                "Sure, I'll gather some.",
+                "You're a lifesaver! — Eight red and eight brown mushrooms'll do. Bring me the good stuff!",
+                "Okay, wait for me to get back.",
+-               "Ehh, sounds like a hassle.",
++               "But I refuse.",
+                "Aw, c'mon~ Mushrooms are the foundation of every potion recipe — you'd be helping real magic research here!",
+                "Maybe when I have time."
+             ),
+             this.follow(
+                "Just double-checking — the request hasn't changed, right?",
+                "Hey, I'm not that kind of client — so how's the job going?",
+-               "Not yet, still looking.",
+-               "Take your time — just don't skimp on me, now!",
+-               null
++               "Not yet.",
++               "Take your time, no rush.",
++               "See you."
+             ),
+             this.complete(
+-               "Here — what you asked for.",
+-               "Ohoho, these are perfect! Just the right moisture and bite. This'll jump-start my research something fierce!",
+-               "Here you go.",
+-               "Wahoo! Thanks a ton!",
+-               "Don't mention it.",
+-               "Sorry, looks like I don't have enough.",
+-               "Sure, no rush. Come back when you're ready.",
+-               "Okay."
++               "I brought what you asked for.",
++               "Really? Then I can start my research.",
++               "(Hand over the items)",
++               "These are just right — thanks a ton!",
++               "Don't mention it."
+             )
+          )
+       );
+       this.prefix("marisa/huge_mushroom");
+-      this.questAnims("start", new String[]{"dialog_think", "dialog_talk_05", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_talk_04", "dialog_agree"});
+-      this.questAnims("complete", new String[]{"dialog_talk_05", null, "dialog_agree"});
++      this.questAnims("start", new Object[]{THINK_ANIMS_ALL, TALK_ANIMS, "dialog_agree"});
++      this.questAnims("follow", new Object[]{TALK_ANIMS, "dialog_agree"});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, null, "dialog_agree"});
+       this.quest(
+          "marisa/huge_mushroom",
+          new Quest(
+@@ -325,34 +320,30 @@
+             ),
+             this.start(
+                "This posted request — mushrooms again?",
+-               "Speaking of which — have ya seen the mushrooms around here? They're practically trees! I've never seen anything this huge — real whoppers. I tried pluckin' one, but it just shattered into little bits in my hands. There's gotta be a proper way to harvest the solid blocks. Think ya can bring me some whole giant mushroom blocks?",
+-               "I'll bring you fresh blocks.",
+-               "Now that's a good assistant! Bring 'em back intact — caps and stems, either kind is fine. I'll be sitting tight!",
++               "Speaking of which — have ya seen the mushrooms around here? They're practically trees! Never seen anything this huge, real whoppers. I tried pluckin' one and it just shattered into little bits. There's gotta be a proper way to harvest the whole thing. Think ya can bring me some whole giant mushroom blocks?",
++               "Can't be helped — I'll get them for you.",
++               "Thanks!",
+                "Wait for me to get back.",
+-               "Uh... why don't you try yourself? It's close by.",
+-               "Tried it! They shatter into tiny bits — useless to me. I need 'em in whole blocks — that's your specialty, right?",
+-               "I see."
++               "This stuff is hard to get without enchantments.",
++               "That's your specialty, right? Give me a hand.",
++               "I don't have the enchantment yet, wait a bit longer."
+             ),
+             this.follow(
+                "Let me double-check the request.",
+                "I need whole blocks of those giant mushrooms — got any yet? I can hardly wait!",
+                "Still working on it.",
+-               "Okay, okay — just don't bring me crumbs. I want whole blocks!",
+-               "Okay, okay."
++               "Waiting for your good news.",
++               "No problem."
+             ),
+             this.complete(
+-               "Took some doing, but I got it — here you go.",
+-               "THESE! Feel that? They're packed full of magic!",
+-               "Glad I could help.",
+-               "You're a lifesaver! Now I've got dinner and research!",
+-               "Wait — you're gonna eat your research results?"
++               "This is what you asked for.", "This is it — thanks a lot.", "Glad I could help.", "Now I've got dinner and research sorted!", "What dinner?"
+             )
+          )
+       );
+       this.prefix("marisa/nether_mushroom_prep");
+-      this.questAnims("start", new String[]{"dialog_think", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_talk_02", "dialog_greet"});
+-      this.questAnims("complete", new String[]{"dialog_talk_04", null, "dialog_agree"});
++      this.questAnims("start", new Object[]{THINK_ANIMS_ALL, "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{TALK_ANIMS, "dialog_greet"});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, null, "dialog_agree"});
+       this.quest(
+          "marisa/nether_mushroom_prep",
+          new Quest(
+@@ -374,34 +365,34 @@
+             ),
+             this.start(
+                "I saw the new request — has your mushroom obsession spread to the Nether?",
+-               "The big-nosed natives around here say the mushrooms down there are something else entirely. No way I'm going there myself — all that fire and lava, and it ain't anything like the Former Hell. But you've been there, right? Bring me back some Nether mushrooms!",
++               "The big-nosed residents here say the mushrooms down there are something else entirely. No way I'm going there myself — all that fire and lava, nothing like the Former Hell. But you've been there, right? Bring me some Nether mushrooms!",
+                "I know the place — I can handle this.",
+                "Knew I could count on ya! Bring those mushrooms back safe!",
+                "Wait for good news.",
+-               "Uh, I don't dare go there yet.",
+-               "Heh, fair enough. But that's where the really good research material is! Come back when you're feelin' brave.",
+-               "Okay."
++               "Not really free right now.",
++               "Then come back when you're free.",
++               "Fine."
+             ),
+             this.follow(
+                "Let me confirm the request.",
+                "I need Nether mushrooms — found any yet? I hear they grow like weeds down there.",
+-               "Haven't got any yet.",
++               "Not yet.",
+                "Okay, stay safe~",
+                "See you."
+             ),
+             this.complete(
+                "I brought them back.",
+                "Wow, look at this — it's like a living chunk of sulfur! That this world's plants can adapt to that place is fascinating. Amazing research material — thank you!",
+-               "Well — all for research.",
++               "(Hand over the items)",
+                "Either way, thanks a bunch!",
+-               "You're too kind — I got paid for it, after all."
++               "You're too kind — I got paid for it."
+             )
+          )
+       );
+       this.prefix("marisa/shroomlight");
+-      this.questAnims("start", new String[]{"dialog_talk_05", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_talk_04", "dialog_think"});
+-      this.questAnims("complete", new String[]{"dialog_talk_02", null, "dialog_agree"});
++      this.questAnims("start", new Object[]{TALK_ANIMS, "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{TALK_ANIMS, THINK_ANIMS_ALL});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, null, "dialog_agree"});
+       this.quest(
+          "marisa/shroomlight",
+          new Quest(
+@@ -423,9 +414,9 @@
+             ),
+             this.start(
+                "What's this glowing mushroom in the request?",
+-               "I hear the Nether has giant mushrooms too — with flesh like wood! And a glowing core inside, right? I need that thing — bring me back a few.",
++               "I hear the Nether has giant mushrooms too, with a glowing core inside, right? I want that thing — bring me back a few.",
+                "I'll take the job.",
+-               "Now we're talkin'! Glowing cores — as many as ya can carry!",
++               "Now we're talkin'! It's called shroomlight, right? Bring back eight.",
+                "Okay.",
+                "Why didn't you have me bring it last time...",
+                "Hehe, I didn't know about this stuff last time — one more trip, pretty please.",
+@@ -433,24 +424,24 @@
+             ),
+             this.follow(
+                "Let me confirm the request.",
+-               "You gettin' any of that glowing stuff? I wanna see how it lights up!",
++               "Got the shroomlight yet?",
+                "Not yet.",
+                "Take care down there — don't get turned into a mushroom yourself!",
+                "There's no such legend!"
+             ),
+             this.complete(
+-               "Hand over the shroomlights.",
+-               "Ohhh, so pretty! And look at the structure inside this stem! The magic must flow right through here.",
+-               "Glad you like them.",
+-               "Like 'em? I love 'em!",
+-               "Just saying — the glowy ones are usually poisonous."
++               "I brought the stuff back.",
++               "Ohhh, so pretty! Look at the veins inside! The magic must flow right through here.",
++               "(Hand over the items)",
++               "Can you eat this?",
++               "The glowy ones are usually poisonous, right?"
+             )
+          )
+       );
+       this.prefix("marisa/brewing");
+-      this.questAnims("start", new String[]{"dialog_think", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_think", "dialog_think"});
+-      this.questAnims("complete", new String[]{"dialog_agree", null, "dialog_talk_05"});
++      this.questAnims("start", new Object[]{"dialog_think", "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{"dialog_think", "dialog_think_02"});
++      this.questAnims("complete", new Object[]{"dialog_agree", null, TALK_ANIMS});
+       this.quest(
+          "marisa/brewing",
+          new Quest(
+@@ -472,20 +463,20 @@
+             ),
+             this.start(
+                "Come to think of it, brewing here is nothing like those witches' — shouldn't it be blazes and nether wart based?",
+-               "Different schools, y'know — but what you describe interests me too. Fetch me some of both — price is negotiable!",
++               "Different understandings, then — but what you describe interests me too. Fetch me some of both — price is negotiable!",
+                "Fine, I'll help you.",
+                "I'll wait for good news.",
+                "Okay.",
+                "I'm busy with other stuff.",
+-               "Fine, I'm real patient — tell me when you're free?",
++               "Fine, tell me when you're free?",
+                "You really don't give up."
+             ),
+             this.follow(
+                "Let me confirm the request.",
+                "Blaze rods and nether wart — I'm itchin' to fire up a brewing stand and study 'em!",
+-               "I haven't actually gone yet — don't rush me.",
+-               "Okay, I admit I'm rushing — go on, get going.",
+-               "Okay, going now."
++               "I haven't gone yet.",
++               "Be careful on the way.",
++               "Got it."
+             ),
+             this.complete(
+                "I got the stuff.",
+@@ -497,9 +488,9 @@
+          )
+       );
+       this.prefix("marisa/hakkero");
+-      this.questAnims("start", new String[]{null, "dialog_decline", "dialog_talk_04"});
+-      this.questAnims("follow", new String[]{null, "dialog_agree"});
+-      this.questAnims("complete", new String[]{"dialog_talk_02", "dialog_decline", "dialog_talk_05"});
++      this.questAnims("start", new Object[]{THINK_ANIMS_ALL, "dialog_decline", TALK_ANIMS});
++      this.questAnims("follow", new Object[]{THINK_ANIMS_ALL, "dialog_agree"});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, "dialog_decline", TALK_ANIMS});
+       this.quest(
+          "marisa/hakkero",
+          new Quest(
+@@ -524,38 +515,35 @@
+                this.loot("marisa/hakkero", LootTable.m_79147_().m_79161_(this.lootItem((ItemLike)GLItems.MINI_HAKKERO.get(), 1)))
+             ),
+             this.start(
+-               "Say, is that prototype of yours working out for you?",
+-               "There it is! Say, I've had a look at that little prototype of yours - the old man sells them as curiosities, but the shape of that thing is interesting. It's a furnace that runs off nothing but itself, and it shouldn't be possible - the casing alone is a problem. There's real magic potential in there if somebody sat down and finished it properly. I could do that, if I had the parts.",
++               "(Show the prototype hakkero)",
++               "I feel nostalgic about this thing — the old man sells it as a curiosity, but the shape is interesting. If I gather the materials, I can improve it for you, at least make it less hot to the touch.",
+                "What would you need?",
+-               "A little of everything: eight redstone to run the circuit, four gold for the contacts, sixteen iron to shore up the casing, and one netherite scrap to anchor the whole thing. Don't think that leaves your prototype in a bad way - I'll hand you back something better than what you gave me.",
+-               "Off you go, then! One netherite scrap - don't get clever and try to fake it, I can tell.",
+-               "I'm not going to part with any netherite.",
+-               "It's one scrap, not a nugget. And you'll get a proper hakkero out of it - that's worth more than the scrap in your pocket, trust me.",
++               "Eight redstone for conduction, four gold for contacts, sixteen iron to shore up the casing, plus one netherite scrap to anchor the whole structure. Don't worry — it'll be much stronger than the prototype.",
++               "All right, I'll go get the stuff.",
++               "I think it works fine as is, maybe later.",
++               "Then just find me when you want to upgrade it; I have experience.",
+                "I'll think about it."
+             ),
+             this.follow(
+                "Just to confirm - the parts for the repair?",
+-               "Eight redstone, four gold, sixteen iron, one netherite scrap - and don't forget the prototype itself, I can't work on a copy!",
+-               "Still getting them together.",
+-               "Take your time. The prototype isn't going anywhere without you.",
+-               null
++               "Eight redstone, four gold, sixteen iron, one netherite scrap — and don't forget to bring the prototype itself.",
++               "All right.",
++               "Take your time, no rush.",
++               "(Leave)"
+             ),
+             this.complete(
+                "Here - the parts, and the prototype.",
+-               "Right, let's see... redstone for the circuit, gold to carry it, iron to hold it all together, and there we go - netherite, the part that actually matters. Hold still. ...There! Feel the difference? It runs cooler now, and it doesn't take nearly so long to finish a job. Morichika can have his little curiosity back.",
+-               "Now that's a proper hakkero.",
+-               "A deal's a deal - it's yours.",
+-               "Huh, you know, that thing's practically a whole workshop in one hand.",
+-               "Sorry, I don't have everything yet.",
+-               "No rush. Get the rest and come back.",
+-               "Okay."
++               "Let's see... redstone, gold, and iron — right, the netherite is the truly crucial part... There! Feel the difference? It runs cooler now, and smelting doesn't take as long.",
++               "The furnace really doesn't leak heat now.",
++               "There, it's yours.",
++               "Huh, you know, that thing's practically a workshop in one hand."
+             )
+          )
+       );
+       this.prefix("marisa/golden_apple");
+-      this.questAnims("start", new String[]{"dialog_think", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_talk_01", "dialog_think_02"});
+-      this.questAnims("complete", new String[]{"dialog_talk_04", null, "dialog_think"});
++      this.questAnims("start", new Object[]{THINK_ANIMS_ALL, "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{TALK_ANIMS, TALK_ANIMS});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, null, TALK_ANIMS});
+       this.quest(
+          "marisa/golden_apple",
+          new Quest(
+@@ -572,33 +560,34 @@
+             ),
+             this.start(
+                "Finally a request that's not about mushrooms?",
+-               "Ever seen those fancy golden apples — the glowy kind? Nobody in this world knows how to make 'em anymore, but I reckon I can figure it out! Find me one as a sample and I'll reverse-engineer the whole thing, then share the knowledge. Whaddaya say?",
++               "Ever seen those fancy golden apples — the enchanted kind? Nobody in this world knows how to make 'em anymore, but I can figure it out! Find me one as a sample, and once I've researched it I can reproduce it — whaddaya say?",
+                "I'll try to find one.",
+-               "No pressure — this request has no deadline.",
+-               "Taking it or not, same thing really — wish me luck.",
+-               "Too hard to find — I don't want it.",
+-               "Rare stuff is exactly the fun stuff! No hurry — look around when ya can.",
++               "No pressure — the request has no deadline.",
++               "Whether you take it or not is the same, really — don't get your hopes up too high.",
++               "Too hard to find — maybe later.",
++               "If you happen to find one, you can reconsider — let's leave it for now.",
+                "Depends on my luck."
+             ),
+             this.follow(
+-               "Let me double-check the request.",
+-               "Any news on the apple?",
+-               "Haven't found one yet.",
++               "It's really not that easy to find.",
++               "You mean the enchanted golden apple — found one?",
++               "Not yet.",
+                "I hear there are lots of abandoned buildings underground — rummage through chests and you'll run into one.",
+                "Okay, I'll keep looking."
+             ),
+             this.complete(
+                "Finally — never mind how I got it, I found one.",
+-               "Look at that glow — that's genuine lost technology. I'm gonna take it apart, learn every secret inside, and build my own!",
+-               "No need to take it apart — you can just bite right in.",
+-               "Hey — ever heard of appreciating the moment?!",
+-               "That was on purpose."
++               "Look at that glow — that's genuine lost technology. I'm gonna learn every secret inside, and build my own!",
++               "Good luck.",
++               "Wait for my good news — I'll be able to make these for you later!",
++               "That'd be great."
+             )
+          )
+       );
+       this.prefix("marisa/koishi_hat");
+-      this.questAnims("follow", new String[]{"dialog_confused", "dialog_agree"});
+-      this.questAnims("complete", new String[]{"dialog_agree", null, "dialog_talk_05"});
++      this.questAnims("start", new Object[]{TALK_ANIMS});
++      this.questAnims("follow", new Object[]{"dialog_confused", "dialog_agree"});
++      this.questAnims("complete", new Object[]{"dialog_agree", null, TALK_ANIMS});
+       this.quest(
+          "marisa/koishi_hat",
+          new Quest(
+@@ -619,23 +608,23 @@
+                new StartQuestAction(),
+                this.dialog(
+                   "start/dialog_1",
+-                  "Heard the news coming outta the Nether lately? Travelers comin' back white as sheets, swearin' somethin' followed 'em home — but none of 'em can say what. Gives me the creeps just thinkin' about it, ze. You're braver than me, though. Poke around down there for me, would ya? And... watch yourself.",
+-                  List.of("dialog_talk_01"),
+-                  new DialogOption[]{this.option("start/end", "Really? I'll go take a look.")}
++                  "Heard the news coming outta the Nether lately? Travelers comin' back white as sheets, swearin' somethin' followed 'em home — but none can say what. Bring a shield before you go; witnesses claim they heard a strange bell, then took a sharp blow to the back without ever seeing the attacker. You're a real fighter — how about poking around the Nether for me?",
++                  TALK_ANIMS,
++                  new DialogOption[]{this.option("start/end", "Sounds dangerous — I'll keep an eye out.")}
+                )
+             ),
+             this.follow(
+                "Hm — nothing seems to be happening?",
+-               "Best if nothing's wrong — but while you were gone, travelers started going missing.",
+-               "That dangerous? Boss, I've suddenly lost my nerve.",
+-               "That's fine too — best stay out of the Nether till this blows over.",
++               "Best if nothing's wrong — but if you hear a bell, be careful.",
++               "Is this really not just a popular urban legend?",
++               "If nobody had really been hurt, I doubt anyone would've actually commissioned an investigation. Better safe than sorry.",
+                "I'll keep that in mind."
+             ),
+             this.complete(
+-               "I ran into what you mentioned — and I dealt with it.",
+-               "Not a scratch? Knew you had it in you — travelers stopped ravin' about bein' followed, too.",
+-               "Here — look at the loot.",
+-               "Haha! Another mystery laid to rest — this is for you.",
++               "I ran into it and got out unscathed. No idea who it was in the end, but judging by the hat they dropped, it seems solved.",
++               "As expected of you — I never thought this commission would be completed; I was using it as a notice board.",
++               "Here, look at the hat left at the scene.",
++               "Haha! So that's how it was. You keep this hat — I know what's going on now.",
+                "Then I'll take it with a clear conscience."
+             )
+          )
+@@ -646,9 +635,9 @@
+ 
+    private void talismanQuests() {
+       this.prefix("marisa/talisman_request");
+-      this.questAnims("start", new String[]{"dialog_talk_04", "dialog_decline", "dialog_agree"});
+-      this.questAnims("follow", new String[]{"dialog_think", "dialog_agree"});
+-      this.questAnims("complete", new String[]{"dialog_agree", null, "dialog_agree"});
++      this.questAnims("start", new Object[]{TALK_ANIMS, "dialog_decline", "dialog_agree"});
++      this.questAnims("follow", new Object[]{THINK_ANIMS_ALL, "dialog_agree"});
++      this.questAnims("complete", new Object[]{TALK_ANIMS, null, "dialog_agree"});
+       this.quest(
+          "marisa/talisman_request",
+          new Quest(
+@@ -675,34 +664,43 @@
+                )
+             ),
+             this.start(
+-               "A talisman request?",
+-               "Say — you've seen Reimu's ofuda, right? Those little papers pack a real punch! Lately my experiments keep leaving me singed, and healing's such a hassle. I wanna keep four for myself. Reimu sells 'em, so bring your coins. And... don't tell her they're for me. Whaddaya say?",
+-               "I'll get them from Reimu.",
++               "Why commission talisman papers?",
++               "Say — you've seen Reimu's talisman papers, right? Lately my experiments keep leaving me a mess; my safety measures still aren't good enough, so I thought of these. Buy me a few. And... don't tell her they're for me, okay?",
++               "Fine, I'll take the job.",
+                "Great! Four healing papers — no knockoffs, got it?",
+                "As if I would.",
+-               "Aren't you two close? Why not ask her yourself?",
++               "Aren't you two close? Why not just ask her?",
+                "Reimu charges even me full price — and she'd tease me about it forever. Just help me out here.",
+-               "Let me think about it."
++               "Let me get ready first."
+             ),
+             this.follow(
+                "What was I supposed to buy again?",
+                "Healing papers — Reimu sells 'em at the shrine — four of 'em, burn that into your brain!",
+                "I remember they weren't cheap.",
+-               "Her prices are brutal, huh? But worth every coin, trust me!",
+-               "Ugh, so I'm paying out of pocket after all."
++               "Her prices are brutal, huh? I'll pay you back once you've bought them!",
++               "Ugh, so I'm fronting the money after all."
+             ),
+             this.complete(
+-               "Here, the papers.",
+-               "That's it! One ofuda and every ache is gone — I never could've asked her myself without you.",
+-               "You didn't ask at all, though.",
+-               "Aw, never mind that — I've got good stuff for you too: a broom I whittled down this morning, and a star wand of my own making. The wand's the real prize — point one of Alice's dolls with it and she won't need a hand anymore. Keep it secret for me!",
+-               "At this point I kinda have to."
++               "Bought the talisman papers.",
++               "Haha, I really couldn't have asked her myself without you — sorry for the trouble.",
++               "Running errands really is a hassle.",
++               "I've got good stuff for you — a broom I whittled this morning, and a star wand I made. With the broom you won't have to worry about running errands at all~",
++               "This really is much more convenient — I'll take it."
+             )
+          )
+       );
+       this.prefix("marisa/daily_talisman");
+       this.questAnims(
+-         "daily", new String[]{"dialog_talk_03", "dialog_decline", "dialog_agree", "dialog_talk_04", "dialog_greet", "dialog_greet", "dialog_agree"}
++         "daily",
++         new Object[]{
++            TALK_ANIMS,
++            "dialog_decline",
++            TALK_ANIMS,
++            TALK_ANIMS,
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"),
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"),
++            "dialog_agree"
++         }
+       );
+       ResourceLocation talismanTable = this.requestTable(
+          "daily_talisman",
+@@ -727,15 +725,17 @@
+          150,
+          0,
+          0,
+-         "Yo! I've already used up the papers — help me make another trip to Reimu's and buy a few more healing papers, would ya?",
+-         "Thanks! Still the usual four, got it?",
++         "The talisman papers are all used up — help me make another trip to Reimu's and buy a few talismans, would ya?",
++         "I'll do it!",
++         "Thanks! This is what the request needs~",
+          "How could you—",
+-         "Healing papers — I burn through 'em fast with all my experimenting. Gotta keep 'em stocked!",
+-         "Okay, I'll go buy them.",
++         "What talismans did you need again?",
++         "Here, take a look.",
++         "I'll go make the trip.",
+          "Good, waiting for you to get back!",
+-         "I bought them back.",
++         "Bought them.",
+          "You're a huge help!",
+-         "Here.",
++         "(Hand over the items)",
+          "Thanks a bunch!",
+          "You're welcome.",
+          new TreeMap<>(Map.of("a-talisman", this.rollItem(talismanTable))),
+@@ -745,9 +745,7 @@
+ 
+    private void dailyQuests() {
+       this.prefix("marisa/daily_mycelium");
+-      this.questAnims(
+-         "daily", new String[]{"dialog_talk_02", "dialog_decline", "dialog_agree", "dialog_think", "dialog_talk_01", "dialog_greet", "dialog_agree"}
+-      );
++      this.questAnims("daily", new Object[]{TALK_ANIMS, "dialog_decline", "dialog_agree", THINK_ANIMS_ALL, TALK_ANIMS, TALK_ANIMS, "dialog_agree"});
+       ResourceLocation myceliumTable = this.requestTable(
+          "daily_mycelium",
+          LootTable.m_79147_()
+@@ -766,23 +764,34 @@
+          150,
+          0,
+          0,
+-         "Morning! My stock's runnin' low again. Bring me a fresh bundle of forest mushrooms — the glowing ones, the dreamy ones, whatever ya can find. Fresh research material, stat!",
+-         "That's the spirit! Bring me the good stuff!",
+-         "Aw, c'mon! The specialty mushrooms are the best part of this world's flora!",
+-         "Stock's runnin' low again — the glowing ones, the dreamy ones, whatever ya can find. Remember?",
+-         null,
++         "My stock's runnin' low again — bring me a batch of forest mushrooms.",
++         "I'll go.",
++         "That's the spirit — these are what I need this time.",
++         "Ugh, fine.",
++         "What mushrooms did you need again?",
++         "Take a look at the list.",
++         "Thanks.",
+          "Good, don't take too long!",
+          "How about these mushrooms?",
+          "Oh, you got 'em? Let me see!",
+          "Here you go!",
+-         "Oh, these are perfect! Thanks, buddy!",
++         "These mushrooms look great! Thanks!",
+          null,
+          new TreeMap<>(Map.of("a-special", this.rollItem(myceliumTable))),
+          LootTable.m_79147_().m_79161_(this.lootItem((ItemLike)GLItems.COIN.get(), 1))
+       );
+       this.prefix("marisa/daily_witchcraft");
+       this.questAnims(
+-         "daily", new String[]{"dialog_talk_04", "dialog_decline", "dialog_greet", "dialog_talk_02", "dialog_agree", "dialog_greet", "dialog_agree"}
++         "daily",
++         new Object[]{
++            TALK_ANIMS,
++            "dialog_decline",
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"),
++            TALK_ANIMS,
++            "dialog_agree",
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"),
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04")
++         }
+       );
+       ResourceLocation witchcraftTable = this.requestTable(
+          "daily_witchcraft",
+@@ -819,15 +828,17 @@
+          150,
+          0,
+          0,
+-         "Yo! I'm mid-brew and runnin' short on necro-materials. Think ya can scrounge up some rotten flesh, spider eyes, and a few miasma mushrooms? For, uh... research. Yeah. Research.",
+-         "Thanks — waiting for you to get back!",
+-         "What, too gross? Magic research can't be picky! Please!",
+-         "Rotten flesh, spider eyes, miasma mushrooms — don't forget.",
+-         null,
+-         "Good, I'll have the brew ready!",
+-         "I got them.",
+-         "Oh, you got 'em? Let me see!",
+-         "Here.",
++         "I'm mid-brew and running short on materials — can you get me some monster materials?",
++         "Let me help.",
++         "Thanks — here are the requirements, take a look.",
++         "That's a problem — guess I'll take my time on my own.",
++         "Could you go over the task again?",
++         "These are the materials I need.",
++         "Got it.",
++         "I'll get ready — waiting for you to get back.",
++         "I got them",
++         "Thanks for the work — you're not hurt, are you?",
++         "Safe and sound (Hand over the items)",
+          "Just what I needed! Thanks!",
+          null,
+          new TreeMap<>(Map.of("a-grubby", this.rollItem(witchcraftTable))),
+@@ -837,7 +848,16 @@
+       );
+       this.prefix("marisa/daily_shroomlight");
+       this.questAnims(
+-         "daily", new String[]{"dialog_talk_02", "dialog_decline", "dialog_agree", "dialog_talk_04", "dialog_greet", "dialog_greet", "dialog_agree"}
++         "daily",
++         new Object[]{
++            TALK_ANIMS,
++            "dialog_decline",
++            "dialog_agree",
++            TALK_ANIMS,
++            List.of("dialog_talk_01", "dialog_talk_04", "dialog_talk_05"),
++            List.of("dialog_talk_01", "dialog_talk_03", "dialog_talk_04"),
++            List.of("dialog_talk_01", "dialog_talk_02", "dialog_talk_05")
++         }
+       );
+       ResourceLocation shroomlightTable = this.requestTable(
+          "daily_shroomlight",
+@@ -862,21 +882,23 @@
+          0,
+          0,
+          "I need more Nether shroomlights and fungus — help me out~",
++         "I'll go gather some.",
+          "Thanks~ come back safe!",
+-         "What? The Nether's not that bad! Just watch out for the lava!",
+-         "Nether fungus and shroomlights — remember, okay?",
+-         null,
++         "Fine, then.",
++         "What did I need from the Nether again?",
++         "Nether fungus and shroomlight — don't forget.",
++         "All right, I'll get on it.",
+          "Stay safe down there!",
+-         "I got them!",
+-         "Oh, you got 'em? Let me see.",
++         "I'm back from the Nether.",
++         "Oh? Did you get the materials?",
+          "Here.",
+-         "That's the one — thanks!",
++         "That's the one — here, your hard-earned pay~",
+          null,
+          new TreeMap<>(Map.of("a-light", this.rollItem(shroomlightTable))),
+          LootTable.m_79147_().m_79161_(this.lootItem((ItemLike)GLItems.COIN.get(), 2))
+       );
+       this.prefix("marisa/daily_brewing");
+-      this.questAnims("daily", new String[]{"dialog_think", "dialog_decline", "dialog_agree", "dialog_think", "dialog_agree", "dialog_talk_03", "dialog_agree"});
++      this.questAnims("daily", new Object[]{THINK_ANIMS_ALL, "dialog_decline", "dialog_agree", THINK_ANIMS_ALL, "dialog_agree", TALK_ANIMS, "dialog_agree"});
+       this.daily(
+          "marisa/daily_brewing",
+          "Brewing Errand",
+@@ -889,10 +911,12 @@
+          5,
+          130,
+          "Brewin' up a storm over here, and I'm fresh outta base ingredients! Please head to the Nether and grab me some blaze rods and nether wart.",
++         "I'll handle it.",
+          "Waiting for good news.",
+-         "Aw, don't leave me hangin'! The brew won't brew itself!",
++         "Fine, I'll wait a bit longer.",
++         "Could you go over the task again?",
+          "Blaze rods and nether wart — remember!",
+-         null,
++         "All right, I'll get on it.",
+          "Hurry back — the brew waits for no one!",
+          "I got them.",
+          "Oh, you got 'em? Let me see.",
+@@ -1283,10 +1307,12 @@
+       int capIncrease,
+       int maxCap,
+       String intro,
++      String accept,
+       String acceptLine,
+       String rejectLine,
++      String follow,
+       String followLine,
+-      @Nullable String followEndOverride,
++      String followButton,
+       String optLine,
+       String completeOpener,
+       String gotemLine,
+@@ -1306,14 +1332,14 @@
+             Optional.of(rec),
+             new TreeMap<>(reqs),
+             List.of(new ExpReward(exp), new ReputationReward(rep, softCap, capIncrease, maxCap), this.loot(id, loot)),
+-            this.dailyStart(intro, acceptLine, rejectLine),
+-            this.dailyFollow(followLine, followEndOverride, optLine),
++            this.dailyStart(intro, accept, acceptLine, rejectLine),
++            this.dailyFollow(follow, followLine, followButton, optLine),
+             this.dailyComplete(completeOpener, gotemLine, handover, completeLine, thanks)
+          )
+       );
+    }
+ 
+-   private GroupDialogOption dailyStart(String intro, String acceptLine, String rejectLine) {
++   private GroupDialogOption dailyStart(String intro, String accept, String acceptLine, String rejectLine) {
+       return this.groupKey(
+          this.dailyGroupKey,
+          this.dailyStartKey,
+@@ -1323,8 +1349,9 @@
+             this.anims("daily", 0, THINK_ANIMS),
+             new DialogOption[]{
+                this.optionKey(this.dailyRejectKey, this.dialog("start/reject/dialog_1", rejectLine, this.anims("daily", 1, List.of()), new DialogOption[0])),
+-               this.optionKey(
+-                  this.dailyAcceptKey,
++               this.option(
++                  "start/accept",
++                  accept,
+                   new StartQuestAction(),
+                   this.dialog("start/accept/dialog_1", acceptLine, this.anims("daily", 2, List.of()), new DialogOption[0])
+                )
+@@ -1333,12 +1360,21 @@
+       );
+    }
+ 
+-   private GroupDialogOption dailyFollow(String followLine, @Nullable String endOverride, String optLine) {
+-      SimpleDialogOption end = endOverride == null
+-         ? this.optionKey(this.dailyFollowEndKey, this.dialog("follow_up/end/dialog_1", optLine, this.anims("daily", 4, List.of()), new DialogOption[0]))
+-         : this.option("follow_up/end", endOverride, this.dialog("follow_up/end/dialog_1", optLine, this.anims("daily", 4, List.of()), new DialogOption[0]));
+-      return this.groupKey(
+-         this.dailyGroupKey, this.dailyFollowKey, this.dialog("follow_up/dialog_1", followLine, this.anims("daily", 3, THINK_ANIMS), new DialogOption[]{end})
++   private GroupDialogOption dailyFollow(String follow, String followLine, String followButton, String optLine) {
++      return this.groupOption(
++         this.dailyGroupKey,
++         "follow_up",
++         follow,
++         this.dialog(
++            "follow_up/dialog_1",
++            followLine,
++            this.anims("daily", 3, THINK_ANIMS),
++            new DialogOption[]{
++               this.option(
++                  "follow_up/end", followButton, this.dialog("follow_up/end/dialog_1", optLine, this.anims("daily", 4, List.of()), new DialogOption[0])
++               )
++            }
++         )
+       );
+    }
+ 

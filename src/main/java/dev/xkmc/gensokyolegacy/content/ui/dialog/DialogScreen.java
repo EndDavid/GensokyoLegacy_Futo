@@ -625,7 +625,11 @@ public abstract class DialogScreen extends Screen {
 		if (questId == null) return;
 		var level = minecraft.level;
 		if (level == null) return;
-		var holder = level.registryAccess().registryOrThrow(CodecRegistry.Keys.QUEST).getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, questId));
+		// Defensive: the quest registry is synced, but if a client ever ends up without it
+		// (version mismatch / inlined server) a missing sidebar must not crash the screen.
+		var registry = level.registryAccess().registry(CodecRegistry.Keys.QUEST);
+		if (registry.isEmpty()) return;
+		var holder = registry.get().getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, questId));
 		if (holder.isEmpty()) return;
 		var data = GLMeta.QUEST.type().getOrCreate(minecraft.player);
 		QuestInfo info;

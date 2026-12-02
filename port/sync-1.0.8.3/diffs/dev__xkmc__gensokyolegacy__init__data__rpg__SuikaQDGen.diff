@@ -1,0 +1,12 @@
+--- old
++++ new
+@@ -8,8 +8,8 @@
+       this.prefix("suika/chat");
+       this.defaultDialog(
+          (EntityType<?>)GLEntities.IBUKI_SUIKA.get(),
++         "Welcome to my turf! Fancy a drinking contest?",
+          "Oh? You came too. I'm enjoying a nice little buzz right now.",
+-         "",
+          "Yo, I'm here for the feast — you'd better show me a good time.",
+          ""
+       );

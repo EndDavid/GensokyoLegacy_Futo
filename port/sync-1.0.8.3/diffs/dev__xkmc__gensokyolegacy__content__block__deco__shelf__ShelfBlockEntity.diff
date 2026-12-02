@@ -1,0 +1,60 @@
+--- old
++++ new
+@@ -1,6 +1,7 @@
+ package dev.xkmc.gensokyolegacy.content.block.deco.shelf;
+ 
+ import dev.xkmc.gensokyolegacy.content.attachment.storage.PendingItemStorage;
++import dev.xkmc.gensokyolegacy.content.item.currency.CoinPurse;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import dev.xkmc.l2library.base.tile.BaseBlockEntity;
+ import dev.xkmc.l2serial.serialization.SerialClass;
+@@ -183,47 +184,13 @@
+ 
+    public boolean buy(Level level, ItemStack held, Player player) {
+       if (!this.stack.m_41619_() && this.stock > 0) {
+-         int coins = 0;
+-         int stacks = 0;
+-
+-         for (ItemStack e : player.m_150109_().f_35974_) {
+-            if (e.m_150930_((Item)GLItems.COIN.get())) {
+-               coins += e.m_41613_();
+-            } else if (e.m_150930_((Item)GLItems.COIN_STACK.get())) {
+-               stacks += e.m_41613_();
+-            }
+-         }
+-
+-         if (coins + stacks * 8 < this.cost) {
++         if (CoinPurse.coins(player) < this.cost) {
+             return false;
+          } else {
+             if (!level.m_5776_()) {
+                this.stock--;
+                this.earning = this.earning + this.cost;
+-               int coinCost = Math.min(coins, this.cost);
+-               int stackCost = Math.min(stacks, (this.cost - coinCost + 8 - 1) / 8);
+-               int change = coinCost + stackCost * 8 - this.cost;
+-
+-               for (ItemStack ex : player.m_150109_().f_35974_) {
+-                  if (ex.m_150930_((Item)GLItems.COIN_STACK.get()) && stackCost > 0) {
+-                     int remove = Math.min(stackCost, ex.m_41613_());
+-                     ex.m_41774_(remove);
+-                     stackCost -= remove;
+-                  }
+-               }
+-
+-               for (ItemStack exx : player.m_150109_().f_35974_) {
+-                  if (exx.m_150930_((Item)GLItems.COIN.get()) && coinCost > 0) {
+-                     int remove = Math.min(coinCost, exx.m_41613_());
+-                     exx.m_41774_(remove);
+-                     coinCost -= remove;
+-                  }
+-               }
+-
+-               if (change > 0) {
+-                  player.m_150109_().m_150079_(new ItemStack((ItemLike)GLItems.COIN.get(), change));
+-               }
+-
++               CoinPurse.pay(player, this.cost);
+                player.m_150109_().m_150079_(this.stack.m_255036_(1));
+                this.notifyTile();
+             }

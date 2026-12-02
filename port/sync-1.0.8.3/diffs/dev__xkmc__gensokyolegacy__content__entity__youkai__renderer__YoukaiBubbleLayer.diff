@@ -1,0 +1,113 @@
+--- old
++++ new
+@@ -9,11 +9,14 @@
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.GeoYoukaiAnim;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import net.minecraft.client.Minecraft;
++import net.minecraft.client.player.LocalPlayer;
+ import net.minecraft.client.renderer.MultiBufferSource;
+ import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+ import net.minecraft.client.renderer.texture.OverlayTexture;
+ import net.minecraft.resources.ResourceLocation;
++import net.minecraft.util.Mth;
++import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+ import org.jetbrains.annotations.Nullable;
+@@ -30,11 +33,9 @@
+    private static final float PILL_H = 24.0F;
+    private static final float TAIL_SIZE = 16.0F;
+    private static final float TAIL_Y = 24.0F;
+-   private static final float ICON_CX = 23.5F;
+-   private static final float ICON_CY = 14.5F;
+-   private static final float ICON_LIFT = -0.01F;
++   private static final float SCALE = 0.025F;
+    private static final float LIFT = 0.25F;
+-   private static final float SIDE_SHIFT = 0.3F;
++   private static final float SIDE_SHIFT = 12.0F;
+    private static final int SHOW_TICKS = 200;
+    private static final double RANGE = 64.0;
+ 
+@@ -63,29 +64,21 @@
+                   Minecraft mc = Minecraft.m_91087_();
+                   EntityRenderDispatcher dispatcher = mc.m_91290_();
+                   if (!(dispatcher.m_114471_(entity) > 4096.0)) {
+-                     poseStack.m_85836_();
+-                     poseStack.m_252880_(0.0F, entity.m_20206_() + 0.25F, 0.0F);
+-                     poseStack.m_252781_(dispatcher.m_253208_());
+-                     poseStack.m_252781_(Axis.f_252436_.m_252977_(180.0F));
+-                     switch (module.getWantPlacement()) {
+-                        case 0:
+-                           poseStack.m_252880_(1.0F, 0.0F, 0.0F);
+-                           break;
+-                        case 2:
+-                           poseStack.m_252880_(-1.0F, 0.0F, 0.0F);
+-                           break;
+-                        default:
+-                           poseStack.m_85837_(0.0, 0.2, 0.0);
++                     LocalPlayer player = mc.f_91074_;
++                     if (player != null) {
++                        poseStack.m_85836_();
++                        poseStack.m_252880_(0.0F, entity.m_20206_() + 0.25F + 0.3F, 0.0F);
++                        poseStack.m_252781_(Axis.f_252436_.m_252977_(-yawToPlayer(entity, player, partialTick)));
++                        poseStack.m_85841_(-0.025F, -0.025F, 0.025F);
++                        poseStack.m_252880_(sideShift(module.getWantPlacement()), 0.0F, 0.0F);
++                        VertexConsumer bubbleBuffer = bufferSource.m_6299_(BUBBLE);
++                        drawPill(poseStack, bubbleBuffer);
++                        drawTail(poseStack, bubbleBuffer, module.getWantPlacement());
++                        poseStack.m_85841_(16.0F, 16.0F, 16.0F);
++                        poseStack.m_252781_(Axis.f_252529_.m_252977_(180.0F));
++                        mc.m_91291_().m_269128_(want, ItemDisplayContext.GUI, 15728880, OverlayTexture.f_118083_, poseStack, bufferSource, entity.m_9236_(), 0);
++                        poseStack.m_85849_();
+                      }
+-
+-                     poseStack.m_85841_(-0.025F, -0.025F, 0.025F);
+-                     VertexConsumer bubbleBuffer = bufferSource.m_6299_(BUBBLE);
+-                     drawPill(poseStack, bubbleBuffer);
+-                     drawTail(poseStack, bubbleBuffer, module.getWantPlacement());
+-                     poseStack.m_85841_(16.0F, 16.0F, 16.0F);
+-                     poseStack.m_252781_(Axis.f_252529_.m_252977_(180.0F));
+-                     mc.m_91291_().m_269128_(want, ItemDisplayContext.GUI, 15728880, OverlayTexture.f_118083_, poseStack, bufferSource, entity.m_9236_(), 0);
+-                     poseStack.m_85849_();
+                   }
+                }
+             }
+@@ -93,10 +86,18 @@
+       }
+    }
+ 
++   private static float yawToPlayer(YoukaiEntity entity, Player player, float pTick) {
++      double ex = Mth.m_14139_((double)pTick, entity.f_19854_, entity.m_20185_());
++      double ez = Mth.m_14139_((double)pTick, entity.f_19856_, entity.m_20189_());
++      double px = Mth.m_14139_((double)pTick, player.f_19854_, player.m_20185_());
++      double pz = Mth.m_14139_((double)pTick, player.f_19856_, player.m_20189_());
++      return (float)Math.toDegrees(Math.atan2(px - ex, ez - pz));
++   }
++
+    private static float sideShift(int placement) {
+       return switch (placement) {
+-         case 0 -> -0.3F;
+-         case 2 -> 0.3F;
++         case 0 -> -12.0F;
++         case 2 -> 12.0F;
+          default -> 0.0F;
+       };
+    }
+@@ -115,13 +116,13 @@
+       int offset = 24;
+       switch (placement) {
+          case 0:
+-            poseStack.m_85837_((double)offset, 9.0, -0.05);
++            poseStack.m_85837_((double)offset, 9.0, 0.05);
+             break;
+          case 2:
+-            poseStack.m_85837_((double)(-offset), 9.0, -0.05);
++            poseStack.m_85837_((double)(-offset), 9.0, 0.05);
+             break;
+          default:
+-            poseStack.m_85837_(0.0, 8.0, -0.05);
++            poseStack.m_85837_(0.0, 8.0, 0.05);
+       }
+ 
+       drawTextureRect(poseStack, vc, sourceX, 24, 16, 16, -8.0F, -8.0F);

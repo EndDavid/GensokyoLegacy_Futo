@@ -36,7 +36,9 @@ public record QuestStatusToClient(
 		public static void setQuest(ResourceLocation id) {
 			var level = Minecraft.getInstance().level;
 			if (level == null) return;
-			var quest = level.registryAccess().registryOrThrow(CodecRegistry.Keys.QUEST).getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, id));
+			var registry = level.registryAccess().registry(CodecRegistry.Keys.QUEST);
+			if (registry.isEmpty()) return;
+			var quest = registry.get().getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, id));
 			if (quest.isEmpty()) return;
 			QuestOverlay.setQuest(quest.get(), level.getGameTime());
 		}

@@ -1,0 +1,29 @@
+--- old
++++ new
+@@ -25,12 +25,14 @@
+ import dev.xkmc.gensokyolegacy.content.item.ingredient.FrozenFrogItem;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLBrains;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
++import dev.xkmc.gensokyolegacy.init.registrate.GLSounds;
+ import dev.xkmc.l2serial.serialization.SerialClass;
+ import java.util.List;
+ import java.util.Optional;
+ import net.minecraft.network.syncher.EntityDataAccessor;
+ import net.minecraft.network.syncher.EntityDataSerializer;
+ import net.minecraft.network.syncher.SynchedEntityData;
++import net.minecraft.sounds.SoundEvent;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.InteractionResult;
+ import net.minecraft.world.entity.EntityType;
+@@ -89,6 +91,11 @@
+       super(type, level);
+    }
+ 
++   @Override
++   public SoundEvent getDialogChatSound() {
++      return GLSounds.DIALOG_CHAT_YOUNG.get();
++   }
++
+    public boolean m_142079_() {
+       return false;
+    }

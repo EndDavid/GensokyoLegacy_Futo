@@ -1,0 +1,181 @@
+--- old
++++ new
+@@ -1,13 +1,16 @@
+ package dev.xkmc.gensokyolegacy.content.attachment.home.datamap;
+ 
+-import java.util.ArrayDeque;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
+ import net.minecraft.core.BlockPos;
++import org.jetbrains.annotations.Nullable;
+ 
+ public record StructureInterior(ArrayList<InteriorRoom> rooms, ArrayList<InteriorNode> nodes) {
++   public static final double TRANSFER_BASE = 3.0;
++   public static final double TRANSFER_WEIGHT = 16.0;
++
+    public static StructureInterior empty() {
+       return new StructureInterior(new ArrayList<>(), new ArrayList<>());
+    }
+@@ -26,55 +29,127 @@
+       return -1;
+    }
+ 
+-   public List<InteriorNode> findRoute(int from, int to) {
++   public List<BlockPos> route(int from, int to) {
+       if (from == to) {
+          return List.of();
+-      } else if (from >= 0 && to >= 0 && from < this.rooms.size() && to < this.rooms.size()) {
++      } else {
+          int n = this.rooms.size();
+-         boolean[] seen = new boolean[n];
+-         int[] prevRoom = new int[n];
+-         InteriorNode[] prevEdge = new InteriorNode[n];
+-         Arrays.fill(prevRoom, -1);
+-         seen[from] = true;
+-         ArrayDeque<Integer> queue = new ArrayDeque<>();
+-         queue.add(from);
++         if (from >= 0 && to >= 0 && from < n && to < n) {
++            double[] dist = new double[n];
++            boolean[] done = new boolean[n];
++            int[] prevRoom = new int[n];
++            StructureInterior.Step[] prevStep = new StructureInterior.Step[n];
++            Arrays.fill(dist, Double.MAX_VALUE);
++            Arrays.fill(prevRoom, -1);
++            dist[from] = 0.0;
+ 
+-         while (!queue.isEmpty()) {
+-            int cur = queue.removeFirst();
++            for (int iter = 0; iter < n; iter++) {
++               int cur = -1;
+ 
+-            for (InteriorNode edge : this.nodes) {
+-               if (!edge.isEntry()) {
+-                  int next = -1;
+-                  if (edge.roomA() == cur) {
+-                     next = edge.roomB();
+-                  } else if (edge.roomB() == cur) {
+-                     next = edge.roomA();
++               for (int i = 0; i < n; i++) {
++                  if (!done[i] && dist[i] != Double.MAX_VALUE && (cur < 0 || dist[i] < dist[cur])) {
++                     cur = i;
+                   }
++               }
+ 
+-                  if (next >= 0 && next < n && !seen[next]) {
+-                     seen[next] = true;
+-                     prevRoom[next] = cur;
+-                     prevEdge[next] = edge;
+-                     if (next == to) {
+-                        ArrayList<InteriorNode> ans = new ArrayList<>();
++               if (cur < 0) {
++                  break;
++               }
+ 
+-                        for (int r = to; r != from; r = prevRoom[r]) {
+-                           ans.add(prevEdge[r]);
++               done[cur] = true;
++               if (cur == to) {
++                  break;
++               }
++
++               for (InteriorNode edge : this.nodes) {
++                  if (!edge.isEntry()) {
++                     int next = edge.roomA() == cur ? edge.roomB() : (edge.roomB() == cur ? edge.roomA() : -1);
++                     if (next >= 0) {
++                        relax(dist, prevRoom, prevStep, cur, next, 1.0, new StructureInterior.Step(edge, null, null));
++                     }
++                  }
++               }
++
++               for (InteriorNode exit : this.nodes) {
++                  if (exit.isEntry() && exit.roomA() == cur) {
++                     for (InteriorNode entry : this.nodes) {
++                        if (entry.isEntry() && entry.roomA() != cur) {
++                           double cost = 3.0 + Math.sqrt(exit.posA().m_123331_(entry.posA())) / 16.0;
++                           relax(dist, prevRoom, prevStep, cur, entry.roomA(), cost, new StructureInterior.Step(null, exit, entry));
+                         }
+-
+-                        Collections.reverse(ans);
+-                        return ans;
+                      }
+-
+-                     queue.add(next);
+                   }
+                }
+             }
++
++            if (dist[to] == Double.MAX_VALUE) {
++               return List.of();
++            } else {
++               ArrayList<StructureInterior.Step> steps = new ArrayList<>();
++
++               for (int r = to; r != from; r = prevRoom[r]) {
++                  steps.add(prevStep[r]);
++               }
++
++               Collections.reverse(steps);
++               ArrayList<BlockPos> ans = new ArrayList<>();
++               int side = from;
++
++               for (StructureInterior.Step step : steps) {
++                  if (step.edge() == null) {
++                     if (step.exit() == null || step.entry() == null || step.exit().roomA() != side) {
++                        return List.of();
++                     }
++
++                     ans.add(step.exit().posA());
++                     ans.add(step.entry().posA());
++                     side = step.entry().roomA();
++                  } else {
++                     if (!appendNode(ans, step.edge(), side)) {
++                        return List.of();
++                     }
++
++                     side = step.edge().roomA() == side ? step.edge().roomB() : step.edge().roomA();
++                  }
++               }
++
++               return (List<BlockPos>)(side == to ? ans : List.of());
++            }
++         } else {
++            return List.of();
++         }
++      }
++   }
++
++   private static void relax(double[] dist, int[] prevRoom, StructureInterior.Step[] prevStep, int cur, int next, double cost, StructureInterior.Step step) {
++      double cand = dist[cur] + cost;
++      if (!(cand >= dist[next])) {
++         dist[next] = cand;
++         prevRoom[next] = cur;
++         prevStep[next] = step;
++      }
++   }
++
++   private static boolean appendNode(List<BlockPos> waypoints, InteriorNode edge, int side) {
++      if (side == edge.roomA()) {
++         waypoints.add(edge.posA());
++         if (edge.isDual()) {
++            waypoints.add(edge.posB());
+          }
+ 
+-         return List.of();
++         return true;
++      } else if (side == edge.roomB()) {
++         if (edge.isDual()) {
++            waypoints.add(edge.posB());
++         }
++
++         waypoints.add(edge.posA());
++         return true;
+       } else {
+-         return List.of();
++         return false;
+       }
+    }
++
++   private static record Step(@Nullable InteriorNode edge, @Nullable InteriorNode exit, @Nullable InteriorNode entry) {
++   }
+ }

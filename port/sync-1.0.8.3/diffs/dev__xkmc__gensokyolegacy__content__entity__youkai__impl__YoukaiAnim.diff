@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -15,6 +15,8 @@
+    SKILL_03("skill_03"),
+    SKILL_04("skill_04"),
+    SKILL_05("skill_05"),
++   SHOP_START("shop_start"),
++   SHOP_END("shop_end"),
+    GREET("dialog_greet"),
+    TALK_01("dialog_talk_01"),
+    TALK_02("dialog_talk_02"),

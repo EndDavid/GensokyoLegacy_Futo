@@ -1,0 +1,20 @@
+--- old
++++ new
+@@ -617,7 +617,7 @@
+       Builder<ResourceLocation> list = SimpleWeightedRandomList.m_146263_();
+ 
+       for (String id : templates) {
+-         list.m_146271_(GensokyoLegacy.loc("magical_forest/" + id), 1);
++         list.m_146271_(GensokyoLegacy.loc("biome/" + id), 1);
+       }
+ 
+       return vegetation(footprint, floor, list.m_146270_());
+@@ -629,7 +629,7 @@
+       Builder<ResourceLocation> list = SimpleWeightedRandomList.m_146263_();
+ 
+       for (Entry<String, Integer> e : templates) {
+-         list.m_146271_(GensokyoLegacy.loc("magical_forest/" + e.getKey()), e.getValue());
++         list.m_146271_(GensokyoLegacy.loc("biome/" + e.getKey()), e.getValue());
+       }
+ 
+       return vegetation(footprint, floor, list.m_146270_());

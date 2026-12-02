@@ -1,0 +1,35 @@
+--- old
++++ new
+@@ -101,11 +101,12 @@
+             }
+          }
+ 
+-         if (!takeDaggers(player, mode.count())) {
++         int shots = takeDaggers(player, mode.count());
++         if (shots == 0) {
+             player.m_5661_(GLLang.ItemDaggerGlove.NO_DAGGER.get(new Object[0]), true);
+             return InteractionResultHolder.m_19100_(stack);
+          } else {
+-            mode.fire(sp.m_284548_(), sp, DaggerGloveMode.dagger(), getRuneId(stack), target);
++            mode.fire(sp.m_284548_(), sp, DaggerGloveMode.dagger(), getRuneId(stack), target, shots);
+             playThrowSound(level, player);
+             player.m_36246_(Stats.f_12982_.m_12902_(this));
+             player.m_36335_().m_41524_(this, this.cooldown(stack));
+@@ -140,7 +141,7 @@
+       return getMode(stack).needsTarget() ? getMode(stack).glowColor() : null;
+    }
+ 
+-   private static boolean takeDaggers(Player player, int count) {
++   private static int takeDaggers(Player player, int count) {
+       Inventory inventory = player.m_150109_();
+       int taken = 0;
+ 
+@@ -157,7 +158,7 @@
+          }
+       }
+ 
+-      return taken == count;
++      return taken;
+    }
+ 
+    private static void playThrowSound(Level level, Player player) {

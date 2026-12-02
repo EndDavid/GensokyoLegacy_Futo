@@ -1,0 +1,63 @@
+--- old
++++ new
+@@ -4,7 +4,6 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.party.food.ContainerFoodHandler;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.food.FoodAppeal;
+ import dev.xkmc.gensokyolegacy.content.block.deco.seat.ISeatableBlock;
+-import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.data.GLTagGen;
+ import java.util.ArrayDeque;
+ import java.util.ArrayList;
+@@ -27,7 +26,6 @@
+    private static final Direction[] FACES = Direction.values();
+    private static final Direction[] TOUCHING = new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.UP};
+    private static final int MAX_VISITED = 65536;
+-   public static final int GUEST_RADIUS = 6;
+ 
+    public static PartyArea scan(ServerLevel level, BlockPos anchor, int distance) {
+       RegistryAccess access = level.m_9598_();
+@@ -90,44 +88,11 @@
+       return dx * dx + dy * dy + dz * dz <= reach;
+    }
+ 
+-   public static List<BlockPos> foodAround(Level level, BlockPos anchor) {
+-      RegistryAccess access = level.m_9598_();
+-      ArrayList<BlockPos> ans = new ArrayList<>();
+-
+-      for (BlockPos pos : box(anchor)) {
+-         BlockState state = level.m_8055_(pos);
+-         if (PartyFoodValue.isFood(level, pos, state) && isLaidOut(level, pos, state) && PartyFoodValue.attracts(access, level, pos, state)) {
+-            ans.add(pos.m_7949_());
+-         }
+-      }
+-
+-      return ans;
+-   }
+-
+-   public static List<BlockPos> seatsAround(Level level, BlockPos anchor) {
+-      ArrayList<BlockPos> ans = new ArrayList<>();
+-
+-      for (BlockPos pos : box(anchor)) {
+-         BlockState state = level.m_8055_(pos);
+-         if (isSeatState(state)) {
+-            ans.add(pos.m_7949_());
+-         }
+-      }
+-
+-      return ans;
+-   }
+-
+    public static boolean isSeatState(BlockState state) {
+       return state.m_204336_(GLTagGen.PARTY_SEAT) && ISeatableBlock.isSeatPos(state);
+    }
+ 
+-   private static Iterable<BlockPos> box(BlockPos anchor) {
+-      return BlockPos.m_121940_(anchor.m_7918_(-6, -6, -6), anchor.m_7918_(6, 6, 6));
+-   }
+-
+    private static void poke(Deque<BlockPos> queue, BlockPos from) {
+-      GensokyoLegacy.LOGGER.info("Poke " + from);
+-
+       for (int dx = -4; dx <= 4; dx++) {
+          for (int dy = -1; dy <= 1; dy++) {
+             for (int dz = -4; dz <= 4; dz++) {

@@ -37,9 +37,11 @@ public class QuestInfoScreen extends BaseTextScreen {
 		g.drawString(this.font, GLLang.Quest.TAB.get().append(":").withStyle(ChatFormatting.UNDERLINE), x, y, 0, false);
 		y += font.lineHeight;
 		x += 8;
+		var questRegistry = player.level().registryAccess().registry(CodecRegistry.Keys.QUEST);
+		if (questRegistry.isEmpty()) return;
 		for (var e : quest.data.entrySet()) {
 			if (!e.getValue().started) continue;
-			var holder = player.level().registryAccess().registryOrThrow(CodecRegistry.Keys.QUEST).getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, e.getKey()));
+			var holder = questRegistry.get().getHolder(ResourceKey.create(CodecRegistry.Keys.QUEST, e.getKey()));
 			if (holder.isEmpty()) continue;
 			var comp = Component.translatable(holder.get().value().title());
 			if (e.getValue().isCompletable(player, holder.get().value()))

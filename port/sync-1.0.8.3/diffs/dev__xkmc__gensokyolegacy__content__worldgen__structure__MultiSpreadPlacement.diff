@@ -1,0 +1,23 @@
+--- old
++++ new
+@@ -87,6 +87,20 @@
+       return candidates(seed, chunkX, chunkZ, this.spacing, this.spreadType, this.m_227075_(), this.attempts);
+    }
+ 
++   public static int borderDistance(ChunkPos pos, int spacing) {
++      int minX = Math.floorDiv(pos.f_45578_, spacing) * spacing;
++      int minZ = Math.floorDiv(pos.f_45579_, spacing) * spacing;
++      int maxX = minX + spacing - 1;
++      int maxZ = minZ + spacing - 1;
++      return Math.min(Math.min(pos.f_45578_ - minX, maxX - pos.f_45578_), Math.min(pos.f_45579_ - minZ, maxZ - pos.f_45579_));
++   }
++
++   public static long distanceSquared(ChunkPos a, ChunkPos b) {
++      long dx = (long)a.f_45578_ - (long)b.f_45578_;
++      long dz = (long)a.f_45579_ - (long)b.f_45579_;
++      return dx * dx + dz * dz;
++   }
++
+    public ChunkPos m_227008_(long seed, int regionX, int regionZ) {
+       return this.getPotentialChunks(seed, regionX, regionZ).get(0);
+    }

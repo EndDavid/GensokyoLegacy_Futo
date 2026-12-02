@@ -1,0 +1,3039 @@
+{
+ "assets/gensokyolegacy/lang/en_us.json": {
+  "added": {
+   "advancements.gensokyolegacy.advancements.main.enter_myouren_temple.description": "Enter the Myouren Temple",
+   "advancements.gensokyolegacy.advancements.main.enter_myouren_temple.title": "Myouren Temple",
+   "advancements.gensokyolegacy.advancements.main.koishi_hat.description": "Obtain Mr. Hat",
+   "advancements.gensokyolegacy.advancements.main.koishi_hat.title": "Mr. Hat",
+   "advancements.gensokyolegacy.advancements.main.obtain_anchor.description": "Obtain Minamitsu's Anchor",
+   "advancements.gensokyolegacy.advancements.main.obtain_anchor.title": "Minamitsu's Anchor",
+   "advancements.gensokyolegacy.advancements.main.obtain_nue_trident.description": "Obtain Nue's Trident",
+   "advancements.gensokyolegacy.advancements.main.obtain_nue_trident.title": "Nue's Trident",
+   "advancements.gensokyolegacy.advancements.main.obtain_treasure_basket.description": "Obtain a Treasure Basket",
+   "advancements.gensokyolegacy.advancements.main.obtain_treasure_basket.title": "Treasure Basket",
+   "advancements.gensokyolegacy.advancements.main.obtain_treasure_tower.description": "Obtain a Treasure Tower",
+   "advancements.gensokyolegacy.advancements.main.obtain_treasure_tower.title": "Treasure Tower",
+   "advancements.gensokyolegacy.advancements.main.suwako_hat.description": "Give a frog a straw hat",
+   "advancements.gensokyolegacy.advancements.main.suwako_hat.title": "Suwako Hat",
+   "block.gensokyolegacy.byakuren_bed": "Byakuren Bed",
+   "block.gensokyolegacy.censer": "Censer",
+   "block.gensokyolegacy.flagpole": "Flagpole",
+   "block.gensokyolegacy.green_frame_lantern": "Green Frame Lantern",
+   "block.gensokyolegacy.green_scroll_pile": "Green Scroll Pile",
+   "block.gensokyolegacy.ichirin_bed": "Ichirin Bed",
+   "block.gensokyolegacy.kyouko_bed": "Kyouko Bed",
+   "block.gensokyolegacy.locust_plaque": "Locust Plaque",
+   "block.gensokyolegacy.locust_wall": "Locust Wall",
+   "block.gensokyolegacy.myouren_donation_box": "Myouren Donation Box",
+   "block.gensokyolegacy.myouren_flag": "Myouren Flag",
+   "block.gensokyolegacy.nazrin_bed": "Nazrin Bed",
+   "block.gensokyolegacy.nue_bed": "Nue Bed",
+   "block.gensokyolegacy.paper_lantern": "Paper Lantern",
+   "block.gensokyolegacy.red_spider_lily": "Red Spider Lily",
+   "block.gensokyolegacy.scroll_bishamonten": "Bishamonten Scroll",
+   "block.gensokyolegacy.scroll_cloud": "Cloud Scroll",
+   "block.gensokyolegacy.scroll_empty": "Empty Scroll",
+   "block.gensokyolegacy.scroll_pile": "Scroll Pile",
+   "block.gensokyolegacy.scroll_sun": "Sun Scroll",
+   "block.gensokyolegacy.scroll_temple": "Temple Scroll",
+   "block.gensokyolegacy.scroll_text": "Text Scroll",
+   "block.gensokyolegacy.shou_bed": "Shou Bed",
+   "block.gensokyolegacy.treasure_basket": "Treasure Basket",
+   "effect.gensokyolegacy.hakurei_bless": "Hakurei Bless",
+   "effect.gensokyolegacy.hakurei_bless.description": "Reduce damage taken from undead and youkai by 20%/30%/40%",
+   "entity.gensokyolegacy.hijiri_byakuren": "Hijiri Byakuren",
+   "entity.gensokyolegacy.houjuu_nue": "Houjuu Nue",
+   "entity.gensokyolegacy.kawashiro_nitori": "Kawashiro Nitori",
+   "entity.gensokyolegacy.missing_treasure_tower": "Missing Treasure Tower",
+   "entity.gensokyolegacy.nazrin": "Nazrin",
+   "entity.gensokyolegacy.treasure_tower": "Treasure Tower",
+   "gensokyolegacy.configuration.donationEffectDuration": "Ticks the effect from a donation box lasts",
+   "gensokyolegacy.configuration.donationEffectDuration.tooltip": "Range: 1 ~ 1000000",
+   "gensokyolegacy.configuration.donationRegenDuration": "Ticks the regeneration III from a donation box lasts",
+   "gensokyolegacy.configuration.donationRegenDuration.tooltip": "Range: 1 ~ 1000000",
+   "gensokyolegacy.configuration.treasureBasketExpirySpeed": "Ticks an item ages per game tick for each treasure basket covering its chunk; 1 disables the acceleration",
+   "gensokyolegacy.configuration.treasureBasketExpirySpeed.tooltip": "Range: 1 ~ 100",
+   "gensokyolegacy.configuration.treasureBasketRadius": "Radius in chunks of the area around a treasure basket that catches expiring items",
+   "gensokyolegacy.configuration.treasureBasketRadius.tooltip": "Range: 1 ~ 15",
+   "gensokyolegacy.debug.door_debug_bound": "Bound to %s",
+   "gensokyolegacy.debug.door_debug_click": "Right-click block: tell bound youkai to go there",
+   "gensokyolegacy.debug.door_debug_missing": "Bound youkai is not loaded",
+   "gensokyolegacy.debug.door_debug_moving": "Youkai moving to (%s, %s, %s)",
+   "gensokyolegacy.debug.door_debug_no_youkai": "No youkai nearby",
+   "gensokyolegacy.debug.door_debug_overlay": "Shows DOORS_TO_CLOSE of the bound youkai while held",
+   "gensokyolegacy.debug.door_debug_unbound": "Not bound to a youkai. Right-click to bind.",
+   "gensokyolegacy.debug.door_debug_use": "Right-click: bind nearest youkai",
+   "gensokyolegacy.debug.ghost_tamed": "Tamed %s: %s / %s power",
+   "gensokyolegacy.debug.ghost_wild": "Wild %s: %s / %s power",
+   "gensokyolegacy.debug.glass_bed": "Display bed info",
+   "gensokyolegacy.debug.glass_character": "Display character info",
+   "gensokyolegacy.debug.glass_ghost": "Display ghost power",
+   "gensokyolegacy.debug.glass_path": "Display character path finding",
+   "gensokyolegacy.debug.interior_air_hint": "Right-click air to preview the JSON; shift-right-click to clear",
+   "gensokyolegacy.debug.interior_bound_added": "Added bound #%s",
+   "gensokyolegacy.debug.interior_bound_deleted": "Deleted bound #%s",
+   "gensokyolegacy.debug.interior_bound_expanded": "Expanded bound #%s toward %s",
+   "gensokyolegacy.debug.interior_bound_hint": "Bound: right-click two corners; left-click a bound to delete",
+   "gensokyolegacy.debug.interior_bound_selected": "Selected bound #%s",
+   "gensokyolegacy.debug.interior_bound_shrunk": "Shrunk bound #%s toward %s",
+   "gensokyolegacy.debug.interior_bound_start": "Bound start at %s; right-click the opposite corner",
+   "gensokyolegacy.debug.interior_bound_too_small": "Cannot shrink bound #%s further",
+   "gensokyolegacy.debug.interior_cleared": "Cleared interior data",
+   "gensokyolegacy.debug.interior_counts": "%s rooms, %s nodes recorded",
+   "gensokyolegacy.debug.interior_deselected": "Deselected bound",
+   "gensokyolegacy.debug.interior_dual_exit": "Dual waypoint needs two bounds; use waypoint mode for an exit",
+   "gensokyolegacy.debug.interior_dual_hint": "Dual waypoint: two bounds, then two blocks off faces",
+   "gensokyolegacy.debug.interior_edit_hint": "Bound edit: right-click to select/expand, left-click to shrink",
+   "gensokyolegacy.debug.interior_export_failed": "Could not write interior JSON: %s",
+   "gensokyolegacy.debug.interior_export_header": "Interior of %s: %s rooms, %s nodes (template-local)",
+   "gensokyolegacy.debug.interior_export_hint": "Export: right-click to write out/interior/<name>.json",
+   "gensokyolegacy.debug.interior_export_no_block": "Structure block missing or unloaded; assuming no rotation",
+   "gensokyolegacy.debug.interior_export_ok": "Wrote interior JSON to %s",
+   "gensokyolegacy.debug.interior_first_bound": "Right-click inside a bound first",
+   "gensokyolegacy.debug.interior_mode": "Mode: %s",
+   "gensokyolegacy.debug.interior_mode_bound": "Bound",
+   "gensokyolegacy.debug.interior_mode_bound_edit": "Bound Edit",
+   "gensokyolegacy.debug.interior_mode_dual_waypoint": "Dual Waypoint",
+   "gensokyolegacy.debug.interior_mode_export": "Export",
+   "gensokyolegacy.debug.interior_mode_waypoint": "Waypoint",
+   "gensokyolegacy.debug.interior_no_data": "No interior data recorded",
+   "gensokyolegacy.debug.interior_no_node": "No waypoint at this position",
+   "gensokyolegacy.debug.interior_no_structure": "No structure block bounds contain this block",
+   "gensokyolegacy.debug.interior_node_added": "Added node #%s between room %s and %s",
+   "gensokyolegacy.debug.interior_node_deleted": "Deleted node #%s",
+   "gensokyolegacy.debug.interior_not_in_bound": "That block is not inside a bound",
+   "gensokyolegacy.debug.interior_origin": "Recorded structure origin %s",
+   "gensokyolegacy.debug.interior_room_a": "Selected room A: bound #%s",
+   "gensokyolegacy.debug.interior_room_b": "Selected room B: bound #%s",
+   "gensokyolegacy.debug.interior_room_exit": "Selected room B: exit (outside every bound)",
+   "gensokyolegacy.debug.interior_same_bound": "Select two different bounds",
+   "gensokyolegacy.debug.interior_use_hint": "Right-click a block inside a structure bound to record its origin",
+   "gensokyolegacy.debug.interior_waypoint_a": "First waypoint at %s; right-click the second",
+   "gensokyolegacy.debug.interior_waypoint_hint": "Waypoint: right-click two bounds, then a block off the face",
+   "gensokyolegacy.debug.mirror_air_hint": "Right-click air to print the tree; shift-right-click to repair",
+   "gensokyolegacy.debug.mirror_already": "Both pieces are already recorded; a piece has exactly one parent",
+   "gensokyolegacy.debug.mirror_ambiguous": "Multiple recorded pairs share this jigsaw",
+   "gensokyolegacy.debug.mirror_corner": "This block is on an edge or corner (%s out-of-bound neighbours)",
+   "gensokyolegacy.debug.mirror_delete_hint": "Left-click a jigsaw to delete its pair and leaf child",
+   "gensokyolegacy.debug.mirror_deleted": "Removed pair and entry #%s",
+   "gensokyolegacy.debug.mirror_duplicate": "Duplicate structure name: %s",
+   "gensokyolegacy.debug.mirror_jigsaw": "A jigsaw already exists at %s",
+   "gensokyolegacy.debug.mirror_link_hint": "Click a face block to link the adjacent piece",
+   "gensokyolegacy.debug.mirror_linked": "Linked %s -> %s",
+   "gensokyolegacy.debug.mirror_no_child": "No structure block bounds contain the counterpart cell at %s",
+   "gensokyolegacy.debug.mirror_no_data": "No structure data recorded",
+   "gensokyolegacy.debug.mirror_no_parent_name": "Structure block at %s is missing, unloaded or unnamed",
+   "gensokyolegacy.debug.mirror_no_structure": "No structure block bounds contain this block",
+   "gensokyolegacy.debug.mirror_not_air": "Block at %s is not air; a jigsaw may only replace air",
+   "gensokyolegacy.debug.mirror_not_face": "This block is not on a bound face",
+   "gensokyolegacy.debug.mirror_not_leaf": "Entry #%s is not a leaf piece (%s children); delete its children first",
+   "gensokyolegacy.debug.mirror_not_pair": "This jigsaw is not part of a recorded pair",
+   "gensokyolegacy.debug.mirror_not_recorded": "This block is not inside a recorded piece",
+   "gensokyolegacy.debug.mirror_pieces": "%s pieces recorded",
+   "gensokyolegacy.debug.mirror_place_failed": "Could not place the jigsaw pair",
+   "gensokyolegacy.debug.mirror_renamed": "Structure piece #%s renamed %s -> %s",
+   "gensokyolegacy.debug.mirror_repair_ok": "All %s jigsaw pairs are valid",
+   "gensokyolegacy.debug.mirror_repair_summary": "Jigsaw pairs: %s total, %s valid, %s fixed, %s failed",
+   "gensokyolegacy.debug.mirror_root": "Recorded root piece %s",
+   "gensokyolegacy.debug.mirror_save_failed": "Could not save %s",
+   "gensokyolegacy.debug.mirror_save_hint": "Right-click bedrock outside the bounds to save every piece",
+   "gensokyolegacy.debug.mirror_save_ok": "Saved all %s pieces",
+   "gensokyolegacy.debug.mirror_save_summary": "Saved %s of %s pieces",
+   "gensokyolegacy.debug.mirror_structure_block": "A structure block occupies %s",
+   "gensokyolegacy.debug.mirror_tree": "Structure mirror tree: %s pieces, %s links",
+   "gensokyolegacy.debug.mirror_tree_empty": "Structure mirror tree is empty",
+   "gensokyolegacy.debug.mirror_use_hint": "Click a block inside a structure bound to record the root",
+   "gensokyolegacy.debug.party_wand_attraction": "attraction: %s",
+   "gensokyolegacy.debug.party_wand_counts": "tables: %s   seats: %s   food: %s",
+   "gensokyolegacy.debug.party_wand_eat": "Click a food block to take one serving",
+   "gensokyolegacy.debug.party_wand_food": "%s",
+   "gensokyolegacy.debug.party_wand_food_values": "hunger: %s   saturation: %s",
+   "gensokyolegacy.debug.party_wand_guest": "  %s",
+   "gensokyolegacy.debug.party_wand_hover": "Look at a food block to see what it is worth",
+   "gensokyolegacy.debug.party_wand_invalid": "That is tagged food but nothing to eat",
+   "gensokyolegacy.debug.party_wand_nobody": "Nobody would come",
+   "gensokyolegacy.debug.party_wand_party": "Party simulated at (%s, %s, %s)",
+   "gensokyolegacy.debug.party_wand_serves": "serves: %s",
+   "gensokyolegacy.debug.party_wand_serving": "serving size: %s",
+   "gensokyolegacy.debug.party_wand_simulate": "Click a party table to simulate a party",
+   "gensokyolegacy.debug.party_wand_stale": "(taken away from that table - may be out of date)",
+   "gensokyolegacy.debug.party_wand_total_hunger": "hunger total: %s",
+   "gensokyolegacy.debug.party_wand_totals": "hunger: %s   appeal: %s",
+   "gensokyolegacy.debug.wand_bed": "Click bed to reset character",
+   "gensokyolegacy.debug.wand_block": "Click block to show structure bounds",
+   "gensokyolegacy.debug.wand_character": "Click character to reset global character data for you",
+   "gensokyolegacy.debug.wand_ghost": "Click a ghost to show its power",
+   "gensokyolegacy.debug.wand_structure": "Sneak-click block to show structure option screen",
+   "gensokyolegacy.devils_scroll.desc_devil": "Either hand: every hit calls four orange lasers.",
+   "gensokyolegacy.devils_scroll.desc_passive": "Only the attributes of the hand holding it apply.",
+   "gensokyolegacy.devils_scroll.desc_superhuman": "Main hand: unstoppable melee, a permanent leap, and a dashing strike.",
+   "gensokyolegacy.devils_scroll.mode": "Mode: %s",
+   "gensokyolegacy.devils_scroll.mode_devil": "Devil",
+   "gensokyolegacy.devils_scroll.mode_passive": "Passive",
+   "gensokyolegacy.devils_scroll.mode_superhuman": "Superhuman",
+   "gensokyolegacy.gift_box.open": "Hold right-click for half a second to open",
+   "gensokyolegacy.info.donation_credit": "Donation credit: %s / %s",
+   "gensokyolegacy.info.donation_wrong_structure": "This donation box is not inside the structure it belongs to",
+   "gensokyolegacy.item.repair_doll": "Can be used to repair a doll",
+   "gensokyolegacy.item.water_tank": "Water: %s / %s mB",
+   "gensokyolegacy.item.wrench_anvil": "Right-click a damaged anvil to restore one stage",
+   "gensokyolegacy.item.wrench_repair": "Right-click a dropped tool or armor to repair 25% durability",
+   "gensokyolegacy.jei.reward_all": "All of the following rewards",
+   "gensokyolegacy.jei.reward_choice": "Any of the following rewards of your choice",
+   "gensokyolegacy.jei.reward_mixed": "Complex drop with mixed rule",
+   "gensokyolegacy.jei.reward_random": "Any of the following rewards (loot table randomization)",
+   "gensokyolegacy.jei.treasure_tower_note": "The gem is spent; the tower flies out and returns to the hand",
+   "gensokyolegacy.jei.treasure_tower_tag": "Stone tag: #%s",
+   "gensokyolegacy.lore.devils_scroll_lore": "Signed in a hand that was never quite human.",
+   "gensokyolegacy.lore.gift_box_lore": "What could be inside?",
+   "gensokyolegacy.lore.mystical_thread_lore": "The thread a stray doll is stitched from — steeped in the malice of a world that emerged from the dark.",
+   "gensokyolegacy.lore.nitori_wrench_lore": "A kappa's answer to everything that will not stay put.",
+   "gensokyolegacy.missing_tower.carried": "You are already carrying a tower",
+   "gensokyolegacy.missing_tower.not_started": "You have no reason to take this tower",
+   "gensokyolegacy.missing_tower.pickup": "You lift the missing treasure tower",
+   "gensokyolegacy.trade.filter_buying": "Sell",
+   "gensokyolegacy.trade.filter_processing": "Processing",
+   "gensokyolegacy.trade.filter_trade": "Buy",
+   "gensokyolegacy.treasure_tower.need_power": "The tower needs at least %s spiritual power",
+   "gensokyolegacy.treasure_tower.tooltip": "The tower flies out and fires a beam, spending a gem to turn the stone and the connected stones of its kind into that gem's ore",
+   "gensokyolegacy.ufo.open": "Hold right-click for two seconds to open",
+   "gensokyolegacy/alice/chat/party_greeting": "Thanks for having me. Did you make all of this yourself? Quite impressive.",
+   "gensokyolegacy/alice/gift/dialog/neutral": "Thank you for the gift. I'll accept it, then.",
+   "gensokyolegacy/alice/gift/option/dislike/leave": "All right, then.",
+   "gensokyolegacy/alice/gift/option/like/leave": "I'll be sure to come by.",
+   "gensokyolegacy/cirno/chat/dialog/cirno/chat/hi": "These frogs are the proof of my training! Don't worry, I'll thaw them out. They've only been frozen for... a few days now?",
+   "gensokyolegacy/cirno/chat/option/hi/end": "I'm a little worried about these little guys' future.",
+   "gensokyolegacy/cirno/chat/starter/start": "Your collection is... rather unique.",
+   "gensokyolegacy/marisa/chat/party_greeting": "Thanks for the treat - time to dig in~",
+   "gensokyolegacy/marisa/daily_brewing/option/follow_up": "Could you go over the task again?",
+   "gensokyolegacy/marisa/daily_brewing/option/follow_up/end": "All right, I'll get on it.",
+   "gensokyolegacy/marisa/daily_brewing/option/start/accept": "I'll handle it.",
+   "gensokyolegacy/marisa/daily_mycelium/option/follow_up": "What mushrooms did you need again?",
+   "gensokyolegacy/marisa/daily_mycelium/option/follow_up/end": "Thanks.",
+   "gensokyolegacy/marisa/daily_mycelium/option/start/accept": "I'll go.",
+   "gensokyolegacy/marisa/daily_shroomlight/option/follow_up": "What did I need from the Nether again?",
+   "gensokyolegacy/marisa/daily_shroomlight/option/follow_up/end": "All right, I'll get on it.",
+   "gensokyolegacy/marisa/daily_shroomlight/option/start/accept": "I'll go gather some.",
+   "gensokyolegacy/marisa/daily_talisman/option/follow_up": "What talismans did you need again?",
+   "gensokyolegacy/marisa/daily_talisman/option/start/accept": "I'll do it!",
+   "gensokyolegacy/marisa/daily_witchcraft/option/follow_up": "Could you go over the task again?",
+   "gensokyolegacy/marisa/daily_witchcraft/option/follow_up/end": "Got it.",
+   "gensokyolegacy/marisa/daily_witchcraft/option/start/accept": "Let me help.",
+   "gensokyolegacy/marisa/first_mushroom/option/follow_up/end/end": "See you.",
+   "gensokyolegacy/marisa/gift/dialog/neutral": "Hehe, thanks! I'll take it, then.",
+   "gensokyolegacy/marisa/hakkero/option/follow_up/end/end": "(Leave)",
+   "gensokyolegacy/morichika/chat/party_greeting": "Thanks for the meal. The food is good — sit down and join us.",
+   "gensokyolegacy/morichika/gift/dialog/neutral": "You're too kind — bringing a gift to my shop. I'm quite flattered.",
+   "gensokyolegacy/nazrin/chat/greeting": "Hold still — my dowsers are twitching, and they never twitch for nothing.",
+   "gensokyolegacy/nazrin/chat/party_greeting": "A feast? Fine, but only if the food is worth the trip.",
+   "gensokyolegacy/nazrin/chat/trade": "What do you need from me?",
+   "gensokyolegacy/nazrin/chat/visit_greeting": "Back again? There is always something worth digging up around here.",
+   "gensokyolegacy/nazrin/gift/dialog/dislike": "I don't collect this sort of thing. You'd better keep it for yourself.",
+   "gensokyolegacy/nazrin/gift/dialog/like": "Where did you find this treasure? Are you really giving it to me? You're so kind!",
+   "gensokyolegacy/nazrin/gift/dialog/neutral": "I can feel the thought behind it. I'll take the gift.",
+   "gensokyolegacy/nazrin/gift/dialog/return": "Here — I dug this up on the way. It's yours.",
+   "gensokyolegacy/nazrin/gift/option/return/take": "Thanks. I'll take it.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/dialog_1": "Ha! That's Shou's tower — I'd know that gleam anywhere. She'll be insufferable about this. Hand it over.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/coins/dialog_1": "Four stacks, counted. Spend it however you like — I know I would.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/dialog_1": "Much obliged. Now then — pick your payment. A little tower I put together myself, one of my dowsers, or a few stacks of coins? Choose one.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/dowser/dialog_1": "My spare dowser. It twitches for treasure, and only treasure. Take good care of it, or I'll know.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/tower/dialog_1": "An ordinary wooden tower I infused with a spark of Shou's power. It holds only a fraction of the real thing — but a fraction of a treasure tower is still treasure. Don't lose it.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/follow_up/far": "Nothing. Not a twitch. It's not anywhere near here — Shou carried it further than she thinks. Follow the path she took.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/follow_up/near": "My dowsers say it's close — keep looking around here, on the surface. A treasure tower is not easy to miss.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/accept/dialog_1": "Good. It is still out there, and it is above ground — Shou never buries anything. Follow the twitch and you'll have it.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/dialog_1": "Shou lost her treasure tower again — set it down somewhere and walked off without it. She has been tearing the temple apart, and my dowsers have been twitching since dawn. Lend me a hand: find it and bring it back, and I'll make it worth your while.",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/reject/dialog_1": "Tch. Fine. Shou and I will keep looking... after a nap.",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/coins": "Four coin stacks.",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/dowser": "One of your dowsers.",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/tower": "The tower replica.",
+   "gensokyolegacy/nazrin/lost_tower/option/follow_up/far/end": "I'll go further out.",
+   "gensokyolegacy/nazrin/lost_tower/option/follow_up/near/end": "I'll look around.",
+   "gensokyolegacy/nazrin/lost_tower/quest/desc": "Help Nazrin find Shou's lost treasure tower and bring it back.",
+   "gensokyolegacy/nazrin/lost_tower/quest/title": "The Lost Tower",
+   "gensokyolegacy/nazrin/lost_tower/requirement/tower": "Find and pick up Shou's treasure tower",
+   "gensokyolegacy/nazrin/shared/option/daily_accept": "I'll find it.",
+   "gensokyolegacy/nazrin/shared/option/daily_complete": "[Daily] I found the tower.",
+   "gensokyolegacy/nazrin/shared/option/daily_follow": "[Daily] Where should I look?",
+   "gensokyolegacy/nazrin/shared/option/daily_handover": "Here it is.",
+   "gensokyolegacy/nazrin/shared/option/daily_reject": "Not right now.",
+   "gensokyolegacy/nazrin/shared/option/daily_start": "[Daily] Need something found?",
+   "gensokyolegacy/nazrin/shared/option/leave": "(Leave)",
+   "gensokyolegacy/nitori/chat/greeting": "A human? You startled me. I'm Nitori Kawashiro — kappa engineer, the best in Gensokyo.",
+   "gensokyolegacy/nitori/chat/party_greeting": "I brought cucumbers. What? Kappa love them. Try one.",
+   "gensokyolegacy/nitori/chat/trade": "Kappa-made gadgets, guaranteed to work. Probably.",
+   "gensokyolegacy/nitori/chat/visit_greeting": "Oh, it's you. I'm just showing Rinnosuke my newest gadget — don't touch it, it's delicate.",
+   "gensokyolegacy/nitori/gift/dialog/dislike": "What am I supposed to do with this? You keep it.",
+   "gensokyolegacy/nitori/gift/dialog/like": "Oh! You actually have good taste. I'll take it — thanks!",
+   "gensokyolegacy/nitori/gift/dialog/neutral": "For me? Huh. Well, I won't say no.",
+   "gensokyolegacy/nitori/gift/dialog/return": "Here — I made this myself. Don't tell anyone I gave it away.",
+   "gensokyolegacy/nitori/gift/option/return/take": "Really? Thanks!",
+   "gensokyolegacy/nitori/visit_morichika_shop/dialog/nitori/visit_morichika_shop/greet": "See this? A water-powered lamp. No fire, no fuel — just a stream and a clever little wheel. ...You want one? It's not for sale. Yet.",
+   "gensokyolegacy/nitori/visit_morichika_shop/dialog/nitori/visit_morichika_shop/greet/why_ans": "Because it keeps exploding. Give me a week and a bigger bucket.",
+   "gensokyolegacy/nitori/visit_morichika_shop/option/greet/end": "I'll come back then.",
+   "gensokyolegacy/nitori/visit_morichika_shop/option/greet/why": "Why not?",
+   "gensokyolegacy/nitori/visit_morichika_shop/starter/greet": "Rinnosuke, this one is a masterpiece, I tell you!",
+   "gensokyolegacy/nue/gift/dialog/dislike": "This is still too much of a mystery to me. You'd better keep it.",
+   "gensokyolegacy/nue/gift/dialog/like": "Thank you. I like this one.",
+   "gensokyolegacy/nue/gift/dialog/neutral": "For me? Thank you.",
+   "gensokyolegacy/nue/gift/dialog/return": "Take this. Don't ask me where it came from.",
+   "gensokyolegacy/nue/gift/option/return/take": "Mm. I'll take it.",
+   "gensokyolegacy/reimu/chat/party_greeting": "A good meal is hard to come by. Oh, can I get this boxed up later?",
+   "gensokyolegacy/reimu/daily_food/dialog/reimu/daily_food/complete/dialog_1": "Oh, you got 'em? Let me see!",
+   "gensokyolegacy/reimu/daily_food/option/complete": "I've got the goods.",
+   "gensokyolegacy/reimu/daily_food/option/start/reject": "I have other things to do.",
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/complete/dialog_1": "Oh, you got 'em? Let me see!",
+   "gensokyolegacy/reimu/daily_hunt/option/complete": "I've got the goods.",
+   "gensokyolegacy/reimu/daily_talisman/dialog/reimu/daily_talisman/complete/dialog_1": "Let me see.",
+   "gensokyolegacy/reimu/daily_talisman/option/complete": "I've got the goods.",
+   "gensokyolegacy/reimu/daily_talisman/option/start/reject": "Forget it.",
+   "gensokyolegacy/reimu/gift/dialog/neutral": "Didn't expect a gift. Thanks.",
+   "gensokyolegacy/sakuya/chat/party_greeting": "This time I'm the one being entertained. If you're short-handed, I can teach you how to raise an excellent maid one day.",
+   "gensokyolegacy/sakuya/gift/dialog/neutral": "I may have no use for it, but I'll accept your kindness all the same.",
+   "gensokyolegacy/suika/chat/visit_greeting": "Oh? You came too. I'm enjoying a nice little buzz right now.",
+   "item.gensokyolegacy.blue_ufo": "Blue UFO",
+   "item.gensokyolegacy.devils_scroll": "Devil's Scroll",
+   "item.gensokyolegacy.gift_box": "Gift Box",
+   "item.gensokyolegacy.green_ufo": "Green UFO",
+   "item.gensokyolegacy.interior_wand": "Interior Wand",
+   "item.gensokyolegacy.mystical_thread": "Mystical Thread",
+   "item.gensokyolegacy.nitori_wrench": "Nitori's Wrench",
+   "item.gensokyolegacy.red_ufo": "Red UFO",
+   "item.gensokyolegacy.structure_mirror_stick": "Structure Mirror Stick",
+   "item.gensokyolegacy.treasure_tower": "Treasure Tower",
+   "item.gensokyolegacy.water_pistol": "Water Pistol",
+   "jei.gensokyolegacy.treasure_tower": "Treasure Tower"
+  },
+  "removed": [
+   "gensokyolegacy.item.door_debug_bound",
+   "gensokyolegacy.item.door_debug_click",
+   "gensokyolegacy.item.door_debug_missing",
+   "gensokyolegacy.item.door_debug_moving",
+   "gensokyolegacy.item.door_debug_no_youkai",
+   "gensokyolegacy.item.door_debug_overlay",
+   "gensokyolegacy.item.door_debug_unbound",
+   "gensokyolegacy.item.door_debug_use",
+   "gensokyolegacy.item.ghost_tamed",
+   "gensokyolegacy.item.ghost_wild",
+   "gensokyolegacy.item.glass_bed",
+   "gensokyolegacy.item.glass_character",
+   "gensokyolegacy.item.glass_ghost",
+   "gensokyolegacy.item.glass_path",
+   "gensokyolegacy.item.party_wand_attraction",
+   "gensokyolegacy.item.party_wand_counts",
+   "gensokyolegacy.item.party_wand_eat",
+   "gensokyolegacy.item.party_wand_food",
+   "gensokyolegacy.item.party_wand_food_values",
+   "gensokyolegacy.item.party_wand_guest",
+   "gensokyolegacy.item.party_wand_hover",
+   "gensokyolegacy.item.party_wand_invalid",
+   "gensokyolegacy.item.party_wand_nobody",
+   "gensokyolegacy.item.party_wand_party",
+   "gensokyolegacy.item.party_wand_serves",
+   "gensokyolegacy.item.party_wand_serving",
+   "gensokyolegacy.item.party_wand_simulate",
+   "gensokyolegacy.item.party_wand_stale",
+   "gensokyolegacy.item.party_wand_total_hunger",
+   "gensokyolegacy.item.party_wand_totals",
+   "gensokyolegacy.item.wand_bed",
+   "gensokyolegacy.item.wand_block",
+   "gensokyolegacy.item.wand_character",
+   "gensokyolegacy.item.wand_ghost",
+   "gensokyolegacy.item.wand_structure",
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/complete/reject/dialog_1",
+   "gensokyolegacy/alice/first_doll/option/complete/reject",
+   "gensokyolegacy/alice/first_doll/option/complete/reject/end",
+   "gensokyolegacy/alice/seven_colors/dialog/alice/seven_colors/complete/reject/dialog_1",
+   "gensokyolegacy/alice/seven_colors/option/complete/reject",
+   "gensokyolegacy/alice/seven_colors/option/complete/reject/end",
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/reject/dialog_1",
+   "gensokyolegacy/marisa/first_mushroom/option/complete/reject",
+   "gensokyolegacy/marisa/first_mushroom/option/complete/reject/end",
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/reject/dialog_1",
+   "gensokyolegacy/marisa/hakkero/option/complete/reject",
+   "gensokyolegacy/marisa/hakkero/option/complete/reject/end",
+   "gensokyolegacy/marisa/shared/option/daily_accept",
+   "gensokyolegacy/marisa/shared/option/daily_follow",
+   "gensokyolegacy/marisa/shared/option/daily_follow_end",
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/ender_materials/option/complete/reject",
+   "gensokyolegacy/reimu/ender_materials/option/complete/reject/end",
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/hostile_loot/option/complete/reject",
+   "gensokyolegacy/reimu/hostile_loot/option/complete/reject/end",
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/local_food/option/complete/reject",
+   "gensokyolegacy/reimu/local_food/option/complete/reject/end",
+   "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/ominous_banner/option/complete/reject",
+   "gensokyolegacy/reimu/ominous_banner/option/complete/reject/end",
+   "gensokyolegacy/reimu/shared/dialog/daily_gotem",
+   "gensokyolegacy/reimu/shared/option/daily_complete",
+   "gensokyolegacy/reimu/shared/option/daily_reject",
+   "gensokyolegacy/reimu/talisman_materials/dialog/reimu/talisman_materials/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/talisman_materials/option/complete/reject",
+   "gensokyolegacy/reimu/talisman_materials/option/complete/reject/end",
+   "item.gensokyolegacy.dowser_left",
+   "item.gensokyolegacy.dowser_right",
+   "item.gensokyolegacy.ufo"
+  ],
+  "changed": {
+   "gensokyolegacy.doll.broken": [
+    "This doll is broken — repair it in an anvil with wool",
+    "This doll is broken — repair it in an anvil with mystical thread"
+   ],
+   "gensokyolegacy.jizo.no_xp": [
+    "Jizo needs a full level of experience to draw on",
+    "Jizo needs a full level of experience in exchange"
+   ],
+   "gensokyolegacy.lore.fancy_fan_lore": [
+    "Pretty enough to give away, and it blows when you wave it.",
+    "A fine gift, and a fan that stirs the air."
+   ],
+   "gensokyolegacy.lore.iron_dagger_lore": [
+    "Thrown, not dropped — it knows the way back.",
+    "A loyal throwing knife."
+   ],
+   "gensokyolegacy.lore.mini_shield_lore": [
+    "Too small for a hand, but a doll can still get behind it.",
+    "A shield built specially for a doll."
+   ],
+   "gensokyolegacy.lore.nue_trident_lore": [
+    "The one you throw is never the one you keep.",
+    "Holds power enough to twist what you perceive."
+   ],
+   "gensokyolegacy.lore.ufo_lore": [
+    "Something in there is waiting to be let out.",
+    "Until it is opened, there is no telling what it holds."
+   ],
+   "gensokyolegacy.lore.yuyuko_fan_lore": [
+    "A fan full of ghosts, and not one of them will stay still.",
+    "A delicate folding fan holding an ocean's worth of presence."
+   ],
+   "gensokyolegacy/alice/chat/dialog/alice/chat/hi": [
+    "All by myself? Not quite. I have the forest and my dolls for company, and my magic research besides - was there something you needed?",
+    "All by myself? Not quite — I have my dolls for company, so the mansion is hardly lonely."
+   ],
+   "gensokyolegacy/alice/chat/option/hi/end": [
+    "Not right now.",
+    "I see."
+   ],
+   "gensokyolegacy/alice/chat/starter/start": [
+    "Do you live out here all by yourself?",
+    "Is this mansion just for you?"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/dialog/alice/chat_star_wand/where_ans": [
+    "Another resident of the Magical Forest - the owner of the Kirisame Magic Shop makes the things. She does not advertise, but she always has stock.",
+    "Another resident of the Magical Forest, the owner of the Kirisame Magic Shop, has things like that — but you'll have to get on good terms with her first."
+   ],
+   "gensokyolegacy/alice/chat_star_wand/option/where": [
+    "How does one get hold of that wand?",
+    "A wand?"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/option/where/end": [
+    "Then I'll go and see her.",
+    "(Leave)"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/starter/start": [
+    "What are a doll's methods of attack?",
+    "How do dolls attack?"
+   ],
+   "gensokyolegacy/alice/daily_doll/option/complete/handover": [
+    "Here.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/follow_up/dialog_1": [
+    "Let me show you the list again. One of the items is fairly common under the canopy.",
+    "Let me show you the list again. These materials are actually quite common in the Magical Forest."
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/accept/dialog_1": [
+    "These are the materials I need. With these I can make a doll.",
+    "These are the materials I need. Once they're gathered, I can start."
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/dialog_1": [
+    "Every one of them. The materials are simple, but the technique behind them is not. My stores are empty - bring me what I need and I will show you what a doll can do.",
+    "Curious about my dolls? Doll-making is my specialty. You've helped me a great deal — I could make one for you, but I'm short on materials right now. Bring me what I need, and I'll show you what a doll can do."
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/reject/dialog_1": [
+    "If nobody helped me, I would go and get them myself.",
+    "Is that so? I must have misunderstood, then."
+   ],
+   "gensokyolegacy/alice/first_doll/option/start": [
+    "Are these dolls really handmade?",
+    "(Curiously examine the dolls)"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/accept": [
+    "I'll gather the materials.",
+    "Really? Then let me prepare the materials."
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/accept/end": [
+    "I'll be right back.",
+    "All right."
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/reject": [
+    "Do you not gather your own materials?",
+    "Just a quick look, maybe later."
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/reject/end": [
+    "I have things to do.",
+    "(Leave)"
+   ],
+   "gensokyolegacy/alice/gift/dialog/like": [
+    "What a curious thing. I'll keep it — care for some freshly brewed red tea?",
+    "What a curious thing. I'll keep it — you must come try my red tea sometime."
+   ],
+   "gensokyolegacy/alice/seven_colors/dialog/alice/seven_colors/complete/dialog_1": [
+    "I have brought the dyes.",
+    "Good, this is the last step. Hand me the materials — it will be done soon."
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete": [
+    "All seven colors, four of each.",
+    "The dyes are gathered."
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete/handover": [
+    "These are the dyes you asked for.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete/handover/end": [
+    "Then I'll put them to good use.",
+    "All right."
+   ],
+   "gensokyolegacy/alice/seven_colors/option/follow_up": [
+    "I seem to have forgotten which colors they were.",
+    "I forgot which colors they were."
+   ],
+   "gensokyolegacy/alice/seven_colors/option/start/reject": [
+    "I have more important things to do first.",
+    "(Shake head)"
+   ],
+   "gensokyolegacy/alice/shared/option/daily_thanks": [
+    "The pleasure was mine.",
+    "(Accept the reward)"
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/dialog/alice/visit_marisa_house/greet": [
+    "It is. I am not often away - but materials still have to be restocked, and getting out for a while is not unpleasant.",
+    "It is. I rarely go out, but materials still need restocking now and then; a change of scenery is nice for a while."
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/option/greet/end": [
+    "Do as you like. I have business of my own with her.",
+    "Let's talk again some other time."
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/starter/greet": [
+    "This is all rather far from your mansion.",
+    "This is awfully far from where you live."
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/follow_up/end/dialog_1": [
+    "Okay, I admit I'm rushing — go on, get going.",
+    "Be careful on the way."
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/dialog_1": [
+    "Different schools, y'know — but what you describe interests me too. Fetch me some of both — price is negotiable!",
+    "Different understandings, then — but what you describe interests me too. Fetch me some of both — price is negotiable!"
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/reject/dialog_1": [
+    "Fine, I'm real patient — tell me when you're free?",
+    "Fine, tell me when you're free?"
+   ],
+   "gensokyolegacy/marisa/brewing/option/follow_up/end": [
+    "I haven't actually gone yet — don't rush me.",
+    "I haven't gone yet."
+   ],
+   "gensokyolegacy/marisa/brewing/option/follow_up/end/end": [
+    "Okay, going now.",
+    "Got it."
+   ],
+   "gensokyolegacy/marisa/chat/trade": [
+    "What are you offering today?",
+    "I want to buy something."
+   ],
+   "gensokyolegacy/marisa/chat/visit_greeting": [
+    "Yo, hey~ hey, you too!",
+    "Hey! You made it too."
+   ],
+   "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/talk": [
+    "There's a mansion out in the forest, home to Alice. She studies magic like I do, except she wears a scowl all day - the two of us spar a lot. But when you actually want help she's very warm-hearted, so get to know her.",
+    "There's a mansion in the forest, home to Alice. She studies magic like me, but wears a scowl all day; the two of us are always butting heads. But when you actually need help, she's warm-hearted — you should get to know her."
+   ],
+   "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/where_ans": [
+    "No - every magic user has their own speciality. She handles all manner of things by working dolls, so if dolls interest you, she's the one to see.",
+    "Not exactly — magic users have their own specialties. She's better with dolls; if that interests you, she's the one to see."
+   ],
+   "gensokyolegacy/marisa/chat_morichika/dialog/marisa/chat_morichika/talk": [
+    "Funny you mention tools — not all of my trinkets are handmade. There's another shop in this Magical Forest, Kourindou, run by an old acquaintance of mine. He deals all kinds of curios and tools, kinda a secondhand shop — if you need gear for exploring, he may sell you something useful.",
+    "Funny you mention tools — not all my trinkets are handmade. There's another shop in the Magical Forest, Kourindou, run by an old acquaintance of mine."
+   ],
+   "gensokyolegacy/marisa/chat_morichika/dialog/marisa/chat_morichika/where_ans": [
+    "Sells everything from charms to junk — and he'll buy your spare curios too.",
+    "He buys and sells all sorts of trinkets and tools — call it a secondhand shop. If you need gear for exploring, he may have something. Everything from charms to junk, and he buys everyday supplies too."
+   ],
+   "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/talk": [
+    "You'll find the Hakurei Shrine out in the cherry grove — an old friend of mine's there, a real incident-resolving expert. If you're heading into danger, she may provide something to aid you in a fight.",
+    "You'll find the Hakurei Shrine in the cherry grove — an old friend of mine is there, good with spells for all sorts of trouble. If you're heading somewhere dangerous, she may give you something useful in a fight."
+   ],
+   "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/where_ans": [
+    "She's easygoing, though a little aloof. She does help the village drive off calamities - on the condition that you don't forget the donation.",
+    "She's easygoing; I think as long as you don't go too far, there won't be a problem."
+   ],
+   "gensokyolegacy/marisa/chat_reimu/option/where/end": [
+    "I'll drop by when I get the chance.",
+    "I'll pay a visit when I get the chance."
+   ],
+   "gensokyolegacy/marisa/chat_reimu/starter/start": [
+    "Do you know anyone who is strong in a fight?",
+    "Do you know anyone skilled in a fight?"
+   ],
+   "gensokyolegacy/marisa/daily_brewing/dialog/marisa/daily_brewing/start/reject/dialog_1": [
+    "Aw, don't leave me hangin'! The brew won't brew itself!",
+    "Fine, I'll wait a bit longer."
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/complete/handover/dialog_1": [
+    "Oh, these are perfect! Thanks, buddy!",
+    "These mushrooms look great! Thanks!"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/follow_up/dialog_1": [
+    "Stock's runnin' low again — the glowing ones, the dreamy ones, whatever ya can find. Remember?",
+    "Take a look at the list."
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/accept/dialog_1": [
+    "That's the spirit! Bring me the good stuff!",
+    "That's the spirit — these are what I need this time."
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/dialog_1": [
+    "Morning! My stock's runnin' low again. Bring me a fresh bundle of forest mushrooms — the glowing ones, the dreamy ones, whatever ya can find. Fresh research material, stat!",
+    "My stock's runnin' low again — bring me a batch of forest mushrooms."
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/reject/dialog_1": [
+    "Aw, c'mon! The specialty mushrooms are the best part of this world's flora!",
+    "Ugh, fine."
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/complete/dialog_1": [
+    "Oh, you got 'em? Let me see.",
+    "Oh? Did you get the materials?"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/complete/handover/dialog_1": [
+    "That's the one — thanks!",
+    "That's the one — here, your hard-earned pay~"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/follow_up/dialog_1": [
+    "Nether fungus and shroomlights — remember, okay?",
+    "Nether fungus and shroomlight — don't forget."
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/start/reject/dialog_1": [
+    "What? The Nether's not that bad! Just watch out for the lava!",
+    "Fine, then."
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/option/complete": [
+    "I got them!",
+    "I'm back from the Nether."
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/follow_up/dialog_1": [
+    "Healing papers — I burn through 'em fast with all my experimenting. Gotta keep 'em stocked!",
+    "Here, take a look."
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/start/accept/dialog_1": [
+    "Thanks! Still the usual four, got it?",
+    "Thanks! This is what the request needs~"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/start/dialog_1": [
+    "Yo! I've already used up the papers — help me make another trip to Reimu's and buy a few more healing papers, would ya?",
+    "The talisman papers are all used up — help me make another trip to Reimu's and buy a few talismans, would ya?"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/complete": [
+    "I bought them back.",
+    "Bought them."
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/complete/handover": [
+    "Here.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/follow_up/end": [
+    "Okay, I'll go buy them.",
+    "I'll go make the trip."
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/complete/dialog_1": [
+    "Oh, you got 'em? Let me see!",
+    "Thanks for the work — you're not hurt, are you?"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/follow_up/dialog_1": [
+    "Rotten flesh, spider eyes, miasma mushrooms — don't forget.",
+    "These are the materials I need."
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/follow_up/end/dialog_1": [
+    "Good, I'll have the brew ready!",
+    "I'll get ready — waiting for you to get back."
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/accept/dialog_1": [
+    "Thanks — waiting for you to get back!",
+    "Thanks — here are the requirements, take a look."
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/dialog_1": [
+    "Yo! I'm mid-brew and runnin' short on necro-materials. Think ya can scrounge up some rotten flesh, spider eyes, and a few miasma mushrooms? For, uh... research. Yeah. Research.",
+    "I'm mid-brew and running short on materials — can you get me some monster materials?"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/reject/dialog_1": [
+    "What, too gross? Magic research can't be picky! Please!",
+    "That's a problem — guess I'll take my time on my own."
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/option/complete": [
+    "I got them.",
+    "I got them"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/option/complete/handover": [
+    "Here.",
+    "Safe and sound (Hand over the items)"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/dialog_1": [
+    "Ohoho, these are perfect! Just the right moisture and bite. This'll jump-start my research something fierce!",
+    "Really? Then I can start my research."
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/handover/dialog_1": [
+    "Wahoo! Thanks a ton!",
+    "These are just right — thanks a ton!"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/follow_up/end/dialog_1": [
+    "Take your time — just don't skimp on me, now!",
+    "Take your time, no rush."
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/start/dialog_1": [
+    "A new face! Marisa Kirisame, the ordinary magician, reportin' for duty, ze! I'm Marisa Kirisame the magician — just an ordinary human, ze! Say, you live around here, right? This area's still real strange to me — even the forest plants look different. I'm just getting my magic research started and I'm short on honest-to-goodness samples. How about fetching me some red and brown mushrooms?",
+    "This area's still real strange to me — even the forest plants look different. I'm just getting my magic research started and I'm short on honest-to-goodness samples. How about fetching me some local mushrooms?"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/complete": [
+    "Here — what you asked for.",
+    "I brought what you asked for."
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/complete/handover": [
+    "Here you go.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/follow_up/end": [
+    "Not yet, still looking.",
+    "Not yet."
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/start/reject": [
+    "Ehh, sounds like a hassle.",
+    "But I refuse."
+   ],
+   "gensokyolegacy/marisa/gift/option/return/take": [
+    "Oh, this is great! Thanks!",
+    "What a surprise!"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/complete/dialog_1": [
+    "Look at that glow — that's genuine lost technology. I'm gonna take it apart, learn every secret inside, and build my own!",
+    "Look at that glow — that's genuine lost technology. I'm gonna learn every secret inside, and build my own!"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/complete/handover/dialog_1": [
+    "Hey — ever heard of appreciating the moment?!",
+    "Wait for my good news — I'll be able to make these for you later!"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/follow_up/dialog_1": [
+    "Any news on the apple?",
+    "You mean the enchanted golden apple — found one?"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/accept/dialog_1": [
+    "No pressure — this request has no deadline.",
+    "No pressure — the request has no deadline."
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/dialog_1": [
+    "Ever seen those fancy golden apples — the glowy kind? Nobody in this world knows how to make 'em anymore, but I reckon I can figure it out! Find me one as a sample and I'll reverse-engineer the whole thing, then share the knowledge. Whaddaya say?",
+    "Ever seen those fancy golden apples — the enchanted kind? Nobody in this world knows how to make 'em anymore, but I can figure it out! Find me one as a sample, and once I've researched it I can reproduce it — whaddaya say?"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/reject/dialog_1": [
+    "Rare stuff is exactly the fun stuff! No hurry — look around when ya can.",
+    "If you happen to find one, you can reconsider — let's leave it for now."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/complete/handover": [
+    "No need to take it apart — you can just bite right in.",
+    "Good luck."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/complete/handover/end": [
+    "That was on purpose.",
+    "That'd be great."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/follow_up": [
+    "Let me double-check the request.",
+    "It's really not that easy to find."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/follow_up/end": [
+    "Haven't found one yet.",
+    "Not yet."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/accept/end": [
+    "Taking it or not, same thing really — wish me luck.",
+    "Whether you take it or not is the same, really — don't get your hopes up too high."
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/reject": [
+    "Too hard to find — I don't want it.",
+    "Too hard to find — maybe later."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/dialog_1": [
+    "Right, let's see... redstone for the circuit, gold to carry it, iron to hold it all together, and there we go - netherite, the part that actually matters. Hold still. ...There! Feel the difference? It runs cooler now, and it doesn't take nearly so long to finish a job. Morichika can have his little curiosity back.",
+    "Let's see... redstone, gold, and iron — right, the netherite is the truly crucial part... There! Feel the difference? It runs cooler now, and smelting doesn't take as long."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/handover/dialog_1": [
+    "A deal's a deal - it's yours.",
+    "There, it's yours."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/follow_up/dialog_1": [
+    "Eight redstone, four gold, sixteen iron, one netherite scrap - and don't forget the prototype itself, I can't work on a copy!",
+    "Eight redstone, four gold, sixteen iron, one netherite scrap — and don't forget to bring the prototype itself."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/follow_up/end/dialog_1": [
+    "Take your time. The prototype isn't going anywhere without you.",
+    "Take your time, no rush."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/accept/dialog_1": [
+    "A little of everything: eight redstone to run the circuit, four gold for the contacts, sixteen iron to shore up the casing, and one netherite scrap to anchor the whole thing. Don't think that leaves your prototype in a bad way - I'll hand you back something better than what you gave me.",
+    "Eight redstone for conduction, four gold for contacts, sixteen iron to shore up the casing, plus one netherite scrap to anchor the whole structure. Don't worry — it'll be much stronger than the prototype."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/dialog_1": [
+    "There it is! Say, I've had a look at that little prototype of yours - the old man sells them as curiosities, but the shape of that thing is interesting. It's a furnace that runs off nothing but itself, and it shouldn't be possible - the casing alone is a problem. There's real magic potential in there if somebody sat down and finished it properly. I could do that, if I had the parts.",
+    "I feel nostalgic about this thing — the old man sells it as a curiosity, but the shape is interesting. If I gather the materials, I can improve it for you, at least make it less hot to the touch."
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/reject/dialog_1": [
+    "It's one scrap, not a nugget. And you'll get a proper hakkero out of it - that's worth more than the scrap in your pocket, trust me.",
+    "Then just find me when you want to upgrade it; I have experience."
+   ],
+   "gensokyolegacy/marisa/hakkero/option/complete/handover": [
+    "Now that's a proper hakkero.",
+    "The furnace really doesn't leak heat now."
+   ],
+   "gensokyolegacy/marisa/hakkero/option/complete/handover/end": [
+    "Huh, you know, that thing's practically a whole workshop in one hand.",
+    "Huh, you know, that thing's practically a workshop in one hand."
+   ],
+   "gensokyolegacy/marisa/hakkero/option/follow_up/end": [
+    "Still getting them together.",
+    "All right."
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start": [
+    "Say, is that prototype of yours working out for you?",
+    "(Show the prototype hakkero)"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start/accept/end": [
+    "Off you go, then! One netherite scrap - don't get clever and try to fake it, I can tell.",
+    "All right, I'll go get the stuff."
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start/reject": [
+    "I'm not going to part with any netherite.",
+    "I think it works fine as is, maybe later."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/dialog_1": [
+    "THESE! Feel that? They're packed full of magic!",
+    "This is it — thanks a lot."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/handover/dialog_1": [
+    "You're a lifesaver! Now I've got dinner and research!",
+    "Now I've got dinner and research sorted!"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/follow_up/end/dialog_1": [
+    "Okay, okay — just don't bring me crumbs. I want whole blocks!",
+    "Waiting for your good news."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/accept/dialog_1": [
+    "Now that's a good assistant! Bring 'em back intact — caps and stems, either kind is fine. I'll be sitting tight!",
+    "Thanks!"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/dialog_1": [
+    "Speaking of which — have ya seen the mushrooms around here? They're practically trees! I've never seen anything this huge — real whoppers. I tried pluckin' one, but it just shattered into little bits in my hands. There's gotta be a proper way to harvest the solid blocks. Think ya can bring me some whole giant mushroom blocks?",
+    "Speaking of which — have ya seen the mushrooms around here? They're practically trees! Never seen anything this huge, real whoppers. I tried pluckin' one and it just shattered into little bits. There's gotta be a proper way to harvest the whole thing. Think ya can bring me some whole giant mushroom blocks?"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/reject/dialog_1": [
+    "Tried it! They shatter into tiny bits — useless to me. I need 'em in whole blocks — that's your specialty, right?",
+    "That's your specialty, right? Give me a hand."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/complete": [
+    "Took some doing, but I got it — here you go.",
+    "This is what you asked for."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/complete/handover/end": [
+    "Wait — you're gonna eat your research results?",
+    "What dinner?"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/follow_up/end/end": [
+    "Okay, okay.",
+    "No problem."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/accept": [
+    "I'll bring you fresh blocks.",
+    "Can't be helped — I'll get them for you."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/reject": [
+    "Uh... why don't you try yourself? It's close by.",
+    "This stuff is hard to get without enchantments."
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/reject/end": [
+    "I see.",
+    "I don't have the enchantment yet, wait a bit longer."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/dialog_1": [
+    "Not a scratch? Knew you had it in you — travelers stopped ravin' about bein' followed, too.",
+    "As expected of you — I never thought this commission would be completed; I was using it as a notice board."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/handover/dialog_1": [
+    "Haha! Another mystery laid to rest — this is for you.",
+    "Haha! So that's how it was. You keep this hat — I know what's going on now."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/dialog_1": [
+    "Best if nothing's wrong — but while you were gone, travelers started going missing.",
+    "Best if nothing's wrong — but if you hear a bell, be careful."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/end/dialog_1": [
+    "That's fine too — best stay out of the Nether till this blows over.",
+    "If nobody had really been hurt, I doubt anyone would've actually commissioned an investigation. Better safe than sorry."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/start/dialog_1": [
+    "Heard the news coming outta the Nether lately? Travelers comin' back white as sheets, swearin' somethin' followed 'em home — but none of 'em can say what. Gives me the creeps just thinkin' about it, ze. You're braver than me, though. Poke around down there for me, would ya? And... watch yourself.",
+    "Heard the news coming outta the Nether lately? Travelers comin' back white as sheets, swearin' somethin' followed 'em home — but none can say what. Bring a shield before you go; witnesses claim they heard a strange bell, then took a sharp blow to the back without ever seeing the attacker. You're a real fighter — how about poking around the Nether for me?"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/complete": [
+    "I ran into what you mentioned — and I dealt with it.",
+    "I ran into it and got out unscathed. No idea who it was in the end, but judging by the hat they dropped, it seems solved."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/complete/handover": [
+    "Here — look at the loot.",
+    "Here, look at the hat left at the scene."
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/follow_up/end": [
+    "That dangerous? Boss, I've suddenly lost my nerve.",
+    "Is this really not just a popular urban legend?"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/start/end": [
+    "Really? I'll go take a look.",
+    "Sounds dangerous — I'll keep an eye out."
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/dialog_1": [
+    "The big-nosed natives around here say the mushrooms down there are something else entirely. No way I'm going there myself — all that fire and lava, and it ain't anything like the Former Hell. But you've been there, right? Bring me back some Nether mushrooms!",
+    "The big-nosed residents here say the mushrooms down there are something else entirely. No way I'm going there myself — all that fire and lava, nothing like the Former Hell. But you've been there, right? Bring me some Nether mushrooms!"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/reject/dialog_1": [
+    "Heh, fair enough. But that's where the really good research material is! Come back when you're feelin' brave.",
+    "Then come back when you're free."
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover": [
+    "Well — all for research.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover/end": [
+    "You're too kind — I got paid for it, after all.",
+    "You're too kind — I got paid for it."
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up/end": [
+    "Haven't got any yet.",
+    "Not yet."
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject": [
+    "Uh, I don't dare go there yet.",
+    "Not really free right now."
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject/end": [
+    "Okay.",
+    "Fine."
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/dialog_1": [
+    "Ohhh, so pretty! And look at the structure inside this stem! The magic must flow right through here.",
+    "Ohhh, so pretty! Look at the veins inside! The magic must flow right through here."
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/handover/dialog_1": [
+    "Like 'em? I love 'em!",
+    "Can you eat this?"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/follow_up/dialog_1": [
+    "You gettin' any of that glowing stuff? I wanna see how it lights up!",
+    "Got the shroomlight yet?"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/accept/dialog_1": [
+    "Now we're talkin'! Glowing cores — as many as ya can carry!",
+    "Now we're talkin'! It's called shroomlight, right? Bring back eight."
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/dialog_1": [
+    "I hear the Nether has giant mushrooms too — with flesh like wood! And a glowing core inside, right? I need that thing — bring me back a few.",
+    "I hear the Nether has giant mushrooms too, with a glowing core inside, right? I want that thing — bring me back a few."
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete": [
+    "Hand over the shroomlights.",
+    "I brought the stuff back."
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete/handover": [
+    "Glad you like them.",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete/handover/end": [
+    "Just saying — the glowy ones are usually poisonous.",
+    "The glowy ones are usually poisonous, right?"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/complete/dialog_1": [
+    "That's it! One ofuda and every ache is gone — I never could've asked her myself without you.",
+    "Haha, I really couldn't have asked her myself without you — sorry for the trouble."
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/complete/handover/dialog_1": [
+    "Aw, never mind that — I've got good stuff for you too: a broom I whittled down this morning, and a star wand of my own making. The wand's the real prize — point one of Alice's dolls with it and she won't need a hand anymore. Keep it secret for me!",
+    "I've got good stuff for you — a broom I whittled this morning, and a star wand I made. With the broom you won't have to worry about running errands at all~"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/follow_up/end/dialog_1": [
+    "Her prices are brutal, huh? But worth every coin, trust me!",
+    "Her prices are brutal, huh? I'll pay you back once you've bought them!"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/start/dialog_1": [
+    "Say — you've seen Reimu's ofuda, right? Those little papers pack a real punch! Lately my experiments keep leaving me singed, and healing's such a hassle. I wanna keep four for myself. Reimu sells 'em, so bring your coins. And... don't tell her they're for me. Whaddaya say?",
+    "Say — you've seen Reimu's talisman papers, right? Lately my experiments keep leaving me a mess; my safety measures still aren't good enough, so I thought of these. Buy me a few. And... don't tell her they're for me, okay?"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete": [
+    "Here, the papers.",
+    "Bought the talisman papers."
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete/handover": [
+    "You didn't ask at all, though.",
+    "Running errands really is a hassle."
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete/handover/end": [
+    "At this point I kinda have to.",
+    "This really is much more convenient — I'll take it."
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/follow_up/end/end": [
+    "Ugh, so I'm paying out of pocket after all.",
+    "Ugh, so I'm fronting the money after all."
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start": [
+    "A talisman request?",
+    "Why commission talisman papers?"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/accept": [
+    "I'll get them from Reimu.",
+    "Fine, I'll take the job."
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/reject": [
+    "Aren't you two close? Why not ask her yourself?",
+    "Aren't you two close? Why not just ask her?"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/reject/end": [
+    "Let me think about it.",
+    "Let me get ready first."
+   ],
+   "gensokyolegacy/marisa/visit_kourindou/dialog/marisa/visit_kourindou/wander": [
+    "Not bad, not bad! Kinda cramped, but honestly? I like it. There's more room to think in here than in my own shop, somehow.",
+    "Kinda cramped, but I like it. Somehow this place gets my brain going better than my own shop."
+   ],
+   "gensokyolegacy/marisa/visit_shrine/dialog/marisa/visit_shrine/donate": [
+    "Oh, it's always empty — that's the whole problem. I come by sometimes to see if anyone's dropped anything in, and to check the money isn't leaking out, but plainly nobody comes at all.",
+    "The offering box is basically always empty — the coins visitors donate probably don't even match what the youkai toss in when they gather to drink."
+   ],
+   "gensokyolegacy/marisa/visit_shrine/dialog/marisa/visit_shrine/leave_ans": [
+    "Really? She'd never say thank you — she'd just float a little higher. She's that blunt.",
+    "Youkai are part of the balance too — it's not like I exterminate every youkai I see. In other words, even humans who try to upset the balance become targets."
+   ],
+   "gensokyolegacy/marisa/visit_shrine/option/leave": [
+    "Should I put something in it?",
+    "Isn't this a place for exterminating youkai? Why do youkai come here to party?"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/option/leave/end": [
+    "Well, making a friend happy is not a bad thing.",
+    "Seems my understanding was too one-sided."
+   ],
+   "gensokyolegacy/marisa/visit_shrine/starter/donate": [
+    "Is the offering box really as empty as it looks?",
+    "Does anyone actually put money in the offering box?"
+   ],
+   "gensokyolegacy/minamitsu/chat/greeting": [
+    "You're on my deck now. State your business.",
+    "Welcome to Myouren Temple. What brings you here?"
+   ],
+   "gensokyolegacy/minamitsu/chat/party_greeting": [
+    "A feast? Fine — I'll leave the ship for one night.",
+    "It's lively here. Thank you for inviting me to eat."
+   ],
+   "gensokyolegacy/minamitsu/chat/trade": [
+    "What do you need from me?",
+    "Do you have anything for sale?"
+   ],
+   "gensokyolegacy/minamitsu/chat/visit_greeting": [
+    "A guest far from the sea. What do you want?",
+    "What a coincidence. I'm out running errands — what do you need?"
+   ],
+   "gensokyolegacy/minamitsu/gift/dialog/dislike": [
+    "I've no use for this aboard a ship. Keep it.",
+    "I've no use for this. You'd better keep it."
+   ],
+   "gensokyolegacy/minamitsu/gift/dialog/return": [
+    "Here — I hauled this up a while back. It's yours.",
+    "Here — I hauled this up a while back, it's yours."
+   ],
+   "gensokyolegacy/minamitsu/gift/option/return/take": [
+    "Thanks. I'll take it.",
+    "You're too kind."
+   ],
+   "gensokyolegacy/morichika/gift/dialog/return": [
+    "Here, with the establishment's thanks. Do come again.",
+    "Thanks for your patronage lately. I picked this out for you — do come again."
+   ],
+   "gensokyolegacy/reimu/chat/visit_greeting": [
+    "Oh? Passing through, are we.",
+    "What a coincidence - you can be found here too."
+   ],
+   "gensokyolegacy/reimu/chat_duty/dialog/reimu/chat_duty/talk": [
+    "Back in Gensokyo, my job was simple, really — keeping Gensokyo in order. Put bluntly: wherever trouble broke out, I'd rush over and beat up whoever started it... Sounds exhausting, right? And it's year-round with no pay.",
+    "To put it simply, I maintain the balance of Gensokyo. Big trouble may need me to step in, but most days are actually quite leisurely and peaceful."
+   ],
+   "gensokyolegacy/reimu/chat_duty/starter/start": [
+    "What are your duties, exactly?",
+    "What are the Hakurei shrine maiden's duties?"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/bad": [
+    "Ugh, worst fortune. Dark clouds ahead — trouble finds people with luck like this. Keep your head down for a while.",
+    "Ah, a bad slip... try to visit fewer people today and keep a low profile."
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/good": [
+    "Great blessing! Even I'm jealous. Take this luck and put it to work — rare drops will find you for a while.",
+    "Great blessing! Even I'm jealous. Take this luck — why not try opening a treasure chest?"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/mid": [
+    "Middle blessing. Not bad, not great. Your hands will just move faster for a while — don't waste it.",
+    "Small blessing — nothing special. They say heaven rewards the diligent, so don't waste your time."
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/talk": [
+    "The shrine finally has its own fortune sticks. I blessed them myself, so they actually work. Good luck sticks around, bad luck... also sticks around. One draw per day — the gods get tired too.",
+    "You can draw a fortune slip here once a day. It will show your fortune — want to take a look?"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/bad_bye": [
+    "You've got to be kidding...",
+    "No way..."
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/good_bye": [
+    "Lucky!",
+    "(Take the fortune slip)"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/mid_bye": [
+    "I'll take it.",
+    "(Take the fortune slip)"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/starter/start": [
+    "Draw a fortune stick?",
+    "[Fortune Slip]"
+   ],
+   "gensokyolegacy/reimu/chat_frog/dialog/reimu/chat_frog/idea": [
+    "Have you heard the legend of the frog god? They say frogs wearing a hat like that guard the village the way they catch pests, and gather faith by swallowing raiders... though maybe it's only a story. Who knows.",
+    "Have you heard the legend of the native god? It is said to appear in the form of a frog, guarding the village the way a frog catches prey, swallowing only those who do evil... But there's no way to verify it; it may just be a folk tale."
+   ],
+   "gensokyolegacy/reimu/chat_frog/dialog/reimu/chat_frog/talk": [
+    "That straw hat... it doesn't seem ordinary.",
+    "There's the aura of a native god on this hat."
+   ],
+   "gensokyolegacy/reimu/chat_frog/option/ask": [
+    "This straw hat? Now that I have it, it does feel strange.",
+    "I bought it back then because it looked unusual — is there something special about it?"
+   ],
+   "gensokyolegacy/reimu/chat_frog/option/bye": [
+    "Heh, maybe.",
+    "That's awfully detailed for a story."
+   ],
+   "gensokyolegacy/reimu/chat_guests/dialog/reimu/chat_guests/talk": [
+    "Visitors? Back then it was mostly youkai — I barely saw any humans. A place meant for human worship, yet every day a crowd of youkai gathered to mooch food and drink. Over time the youkai grew more numerous and the humans fewer... Whatever. Donations barely amounted to anything anyway. Whoever comes, at least it's lively.",
+    "Actually, not many guests come to the shrine — just the occasional acquaintance dropping by. It's very quiet... Whatever. Donations barely amount to anything anyway; it's good enough that anyone comes at all. At least it's lively."
+   ],
+   "gensokyolegacy/reimu/chat_marisa/dialog/reimu/chat_marisa/talk": [
+    "Ofuda borrow power from the gods, so they usually come with strings attached. Speaking of potions — you haven't met Marisa yet, have you? She runs a shop deep in the Magical Forest. Her potions work differently from the usual brewing — go take a look if you're curious.",
+    "Ofuda borrow power from the gods, so they usually come with strings attached. Speaking of potions — have you met Marisa? She runs a shop deep in the Magical Forest. Her potions work differently from the usual brewing — go take a look if you're curious."
+   ],
+   "gensokyolegacy/reimu/chat_money/dialog/reimu/chat_money/talk": [
+    "Isn't that obvious? Running a shrine nobody visits, I can't even cover basic living expenses. Of course I need money...",
+    "I don't have anything I like that much. If I had to say, I like anything that can cover my living needs."
+   ],
+   "gensokyolegacy/reimu/chat_money/starter/start": [
+    "Do you care a lot about money?",
+    "What do you like most?"
+   ],
+   "gensokyolegacy/reimu/chat_power/dialog/reimu/chat_power/talk": [
+    "My abilities? Why ask all of a sudden... It's the ability to fly through the sky, of course... Besides that, my intuition is scary accurate. How exactly it works, I couldn't tell you myself.",
+    "My abilities? Differences in strength mean nothing to me — gravity, force, that sort of thing — so I can fly freely and fight anyone on equal footing."
+   ],
+   "gensokyolegacy/reimu/chat_power/option/bye": [
+    "I see.",
+    "That's impressive."
+   ],
+   "gensokyolegacy/reimu/chat_shrine/option/bye": [
+    "Got it, bye!",
+    "I see."
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/dialog/reimu/chat_shrine_close/talk": [
+    "This shrine sits in the middle of nowhere, but back in Gensokyo its fusui was one of a kind. After all, this place is the border between Gensokyo and the outside world — at least, that's what Yukari says... But being this remote has a downside: hardly anyone comes to worship, and lately not even the youkai show up... What am I supposed to do? Moving isn't an option.",
+    "This place is a bit out of the way, but its feng shui is one of a kind — after all, this is the border between Gensokyo and the outside world, or at least that's what Yukari says... But being so remote has a downside: hardly anyone comes to worship."
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/option/bye": [
+    "I'll keep visiting.",
+    "(I'll visit the shrine more often from now on)"
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/starter/start": [
+    "Tell me more about the shrine.",
+    "Tell me about this shrine?"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/complete/handover/dialog_1": [
+    "Another peaceful night's sleep. Thanks.",
+    "Finally, I can get a peaceful night's sleep."
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/follow_up/end/dialog_1": [
+    "Stay careful out there. I need you in one piece.",
+    "Be careful out there."
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/start/accept/dialog_1": [
+    "That's the spirit. Go clear them out.",
+    "Good, go clear them out."
+   ],
+   "gensokyolegacy/reimu/daily_hunt/option/start/reject": [
+    "Later.",
+    "I have other things to do."
+   ],
+   "gensokyolegacy/reimu/daily_raid/dialog/reimu/daily_raid/start/dialog_1": [
+    "Another village needs protecting. I've got the bait ready — up for another cleanup?",
+    "Another village has caught the eye of a raider band. I've got the bait ready — up for another cleanup?"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/start/reject": [
+    "Later.",
+    "Not ready yet."
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/dialog_1": [
+    "Let's see what you've brought.",
+    "Did you get them?"
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/handover/dialog_1": [
+    "With these I can anchor a gap and shorten the road greatly. I'll teach you how to use it too.",
+    "Once placed, this gate will produce a linked gate in your hand. Place it elsewhere and it's done."
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/start/dialog_1": [
+    "You mean those black creatures that fear water and being stared at? I travel through gaps — borrowed power from Yukari. It resonates with this world's ender pearls to anchor places. Bring me one of each — I can teach you how to use it.",
+    "I travel through gaps, anchoring two places to each other. Bring me the medium it needs — I can teach you how to use it too."
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/complete/handover": [
+    "The pearl and eye you asked for.",
+    "The pearl and eye you asked for"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/start": [
+    "The village says you reach them almost instantly when exterminating — are you some kind of enderman?",
+    "The village says you arrive almost instantly when exterminating — how do you do it?"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/follow_up/dialog_1": [
+    "How's the zombie and skeleton hunting going?",
+    "How's the monster hunting going?"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/start/dialog_1": [
+    "Now that you mention it, something's been bothering me lately. It's no incident, but it's annoying — what are those green-skinned things and walking bones? They don't look like youkai, and sweeping them up is boring work. Drive some off for me and I can share a little... reward with you. So, in or out? You look pretty free anyway.",
+    "Speaking of which, those monsters wandering outside don't look like youkai, and sweeping them up is boring work. If you help drive some off, I can give you a reward — how about it, will you help?"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/start/reject/dialog_1": [
+    "Ah — really? Fine, forget it. It's not like I was counting on you — I'm just too lazy to move myself.",
+    "Ah — is that so? Never mind if you don't want to."
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/start/reject": [
+    "Maybe next time.",
+    "No."
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/dialog_1": [
+    "Oh, you're back. So, how did it go?",
+    "You're back. How did it go?"
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/handover/dialog_1": [
+    "Not bad, that was quick. Here, your reward. Don't complain it's small — you know how things are at the shrine these days. There used to be youkai visiting; now there's not even a shadow of one...",
+    "Not bad, that was quick. Here, your reward."
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/start/dialog_1": [
+    "Let's not talk about whether I like it — I don't even know what's edible around here. The shrine's stockpiled rations are almost gone. Could you bring me some edible food? If you help out, I can share a little with you — er, as a reward.",
+    "Let's not talk about whether I like it — I don't even know what's edible around here. The shrine's stockpiled rations are almost gone. Could you bring me some food?"
+   ],
+   "gensokyolegacy/reimu/local_food/option/complete/handover": [
+    "Here, I brought it.",
+    "Brought it."
+   ],
+   "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/start/accept/dialog_1": [
+    "Good. Bring the banner back — but be careful, they'll mark you with an ominous brand.",
+    "Good. Bring the banner back, and be careful."
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/complete/handover": [
+    "Here, the banner.",
+    "Here's the banner."
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/start/reject": [
+    "Maybe next time.",
+    "Maybe when I have time."
+   ],
+   "gensokyolegacy/reimu/shared/option/daily_handover": [
+    "Here you go!",
+    "(Hand over the items)"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/dialog/reimu/talisman_materials/start/accept/dialog_1": [
+    "Alright, I'll leave it to you. Once the materials are gathered, I'll draw some ofuda for you as a reward.",
+    "Alright, I'll leave it to you. Once the materials are gathered, I'll draw some ofuda as a reward."
+   ],
+   "gensokyolegacy/reimu/visit_kourindou/dialog/reimu/visit_kourindou/stock": [
+    "Huh. Not what I expected - I mostly came for the look, and because there is nothing at the shrine today.",
+    "It's a fairly large secondhand shop, after all — but the goods he sells are pretty unusual."
+   ],
+   "gensokyolegacy/sakuya/chat/trade": [
+    "Nice stuff. Care to make an offer?",
+    "Does the Scarlet Devil Mansion sell anything to outsiders?"
+   ],
+   "gensokyolegacy/sakuya/gift/option/return/take": [
+    "You're very kind. Thank you.",
+    "You're too kind."
+   ],
+   "gensokyolegacy/sakuya/visit_morichika_shop/dialog/sakuya/visit_morichika_shop/greet": [
+    "It is. I have been here before - Rinnosuke's stock is the only thing in Gensokyo I have no objection to.",
+    "The young lady's requests are sometimes more than an ordinary shop can satisfy. One always finds something worthwhile here, if the goods are unusual."
+   ],
+   "gensokyolegacy/sakuya/visit_morichika_shop/starter/greet": [
+    "Is it open? I heard this is the only shop in the forest.",
+    "Does the mansion do its shopping here as well?"
+   ],
+   "gensokyolegacy/suika/chat/greeting": [
+    "Oh? You came too. I'm enjoying a nice little buzz right now.",
+    "Welcome to my turf! Fancy a drinking contest?"
+   ],
+   "gensokyolegacy/yuyuko/chat/party_greeting": [
+    "I never thought I would get an invitation from the outside world. I can't wait to see how you entertain me.",
+    "I never thought I'd receive an invitation from the outside world. Thank you for your hospitality."
+   ],
+   "gensokyolegacy/yuyuko/gift/option/return/take": [
+    "(Accept the thank-you gift)",
+    "Thank you, I like it."
+   ]
+  }
+ },
+ "assets/gensokyolegacy/lang/zh_cn.json": {
+  "added": {
+   "advancements.gensokyolegacy.main.enter_myouren_temple.description": "进入命莲寺",
+   "advancements.gensokyolegacy.main.enter_myouren_temple.title": "命莲寺",
+   "advancements.gensokyolegacy.main.koishi_hat.description": "获得帽子先生",
+   "advancements.gensokyolegacy.main.koishi_hat.title": "帽子先生",
+   "advancements.gensokyolegacy.main.obtain_anchor.description": "获得村纱水蜜的锚",
+   "advancements.gensokyolegacy.main.obtain_anchor.title": "村纱水蜜的锚",
+   "advancements.gensokyolegacy.main.obtain_nue_trident.description": "获得鵺的三叉戟",
+   "advancements.gensokyolegacy.main.obtain_nue_trident.title": "鵺的三叉戟",
+   "advancements.gensokyolegacy.main.obtain_treasure_basket.description": "获得百宝篮",
+   "advancements.gensokyolegacy.main.obtain_treasure_basket.title": "百宝篮",
+   "advancements.gensokyolegacy.main.obtain_treasure_tower.description": "获得宝塔",
+   "advancements.gensokyolegacy.main.obtain_treasure_tower.title": "宝塔",
+   "advancements.gensokyolegacy.main.suwako_hat.description": "给青蛙戴上草帽",
+   "advancements.gensokyolegacy.main.suwako_hat.title": "诹访子的帽子",
+   "block.gensokyolegacy.byakuren_bed": "圣白莲的床",
+   "block.gensokyolegacy.censer": "香炉",
+   "block.gensokyolegacy.flagpole": "旗杆",
+   "block.gensokyolegacy.green_frame_lantern": "绿框灯笼",
+   "block.gensokyolegacy.green_scroll_pile": "绿卷轴堆",
+   "block.gensokyolegacy.ichirin_bed": "云居一轮的床",
+   "block.gensokyolegacy.kyouko_bed": "幽谷响子的床",
+   "block.gensokyolegacy.locust_plaque": "槐木牌匾",
+   "block.gensokyolegacy.locust_wall": "槐木墙",
+   "block.gensokyolegacy.myouren_donation_box": "命莲寺赛钱箱",
+   "block.gensokyolegacy.myouren_flag": "命莲寺旗帜",
+   "block.gensokyolegacy.nazrin_bed": "娜兹玲的床",
+   "block.gensokyolegacy.nue_bed": "封兽鵺的床",
+   "block.gensokyolegacy.paper_lantern": "纸灯笼",
+   "block.gensokyolegacy.red_spider_lily": "彼岸花",
+   "block.gensokyolegacy.scroll_bishamonten": "毘沙門天画卷",
+   "block.gensokyolegacy.scroll_cloud": "云纹画卷",
+   "block.gensokyolegacy.scroll_empty": "空白画卷",
+   "block.gensokyolegacy.scroll_pile": "卷轴堆",
+   "block.gensokyolegacy.scroll_sun": "日轮画卷",
+   "block.gensokyolegacy.scroll_temple": "寺影画卷",
+   "block.gensokyolegacy.scroll_text": "文印画卷",
+   "block.gensokyolegacy.shou_bed": "寅丸星的床",
+   "block.gensokyolegacy.treasure_basket": "百宝篮",
+   "effect.gensokyolegacy.hakurei_bless": "博丽祝福",
+   "effect.gensokyolegacy.hakurei_bless.desc": "受到亡灵与妖怪造成的伤害降低20%/30%/40%",
+   "effect.gensokyolegacy.hakurei_bless.description": "受到亡灵与妖怪造成的伤害降低20%/30%/40%",
+   "entity.gensokyolegacy.hijiri_byakuren": "圣白莲",
+   "entity.gensokyolegacy.houjuu_nue": "封兽鵺",
+   "entity.gensokyolegacy.kawashiro_nitori": "河城荷取",
+   "entity.gensokyolegacy.missing_treasure_tower": "失落的寻宝塔",
+   "entity.gensokyolegacy.nazrin": "纳兹琳",
+   "gensokyolegacy.configuration.donationEffectDuration": "赛钱箱给予的效果持续时间（刻）",
+   "gensokyolegacy.configuration.donationEffectDuration.tooltip": " 默认：3600\n 范围：1 ~ 1000000",
+   "gensokyolegacy.configuration.donationRegenDuration": "赛钱箱给予的生命恢复 III 的持续时间（刻）",
+   "gensokyolegacy.configuration.donationRegenDuration.tooltip": " 默认：200\n 范围：1 ~ 1000000",
+   "gensokyolegacy.configuration.treasureBasketRadius": "百宝篮截留超时物品的半径（区块）",
+   "gensokyolegacy.configuration.treasureBasketRadius.tooltip": " 默认：7\n 范围：1 ~ 15",
+   "gensokyolegacy.debug.door_debug_bound": "已绑定至%s",
+   "gensokyolegacy.debug.door_debug_click": "右键方块：命令绑定的角色前往此处",
+   "gensokyolegacy.debug.door_debug_missing": "绑定的角色未加载",
+   "gensokyolegacy.debug.door_debug_moving": "角色正在前往（%s，%s，%s）",
+   "gensokyolegacy.debug.door_debug_no_youkai": "附近没有角色",
+   "gensokyolegacy.debug.door_debug_overlay": "手持时显示绑定角色的方块",
+   "gensokyolegacy.debug.door_debug_unbound": "未绑定角色，右键进行绑定",
+   "gensokyolegacy.debug.door_debug_use": "右键：绑定最近的角色",
+   "gensokyolegacy.debug.ghost_tamed": "已收服%s：%s / %s 力量",
+   "gensokyolegacy.debug.ghost_wild": "野生%s：%s / %s 力量",
+   "gensokyolegacy.debug.glass_bed": "显示角色床的状态",
+   "gensokyolegacy.debug.glass_character": "显示角色的状态 ",
+   "gensokyolegacy.debug.glass_ghost": "显示幽灵力量",
+   "gensokyolegacy.debug.glass_path": "显示角色寻路",
+   "gensokyolegacy.debug.interior_air_hint": "右键空气预览 JSON；潜行右键空气清除",
+   "gensokyolegacy.debug.interior_bound_added": "已添加边界 #%s",
+   "gensokyolegacy.debug.interior_bound_deleted": "已删除边界 #%s",
+   "gensokyolegacy.debug.interior_bound_expanded": "已向 %s 扩展边界 #%s",
+   "gensokyolegacy.debug.interior_bound_hint": "边界：右键两个角；左键边界以删除",
+   "gensokyolegacy.debug.interior_bound_selected": "已选中边界 #%s",
+   "gensokyolegacy.debug.interior_bound_shrunk": "已向 %s 收缩边界 #%s",
+   "gensokyolegacy.debug.interior_bound_start": "边界起点 %s；右键点击对角以完成",
+   "gensokyolegacy.debug.interior_bound_too_small": "边界 #%s 无法继续收缩",
+   "gensokyolegacy.debug.interior_cleared": "已清除室内数据",
+   "gensokyolegacy.debug.interior_counts": "已记录 %s 个房间、%s 个节点",
+   "gensokyolegacy.debug.interior_deselected": "已取消选中边界",
+   "gensokyolegacy.debug.interior_dual_exit": "双向路径点需要两个边界；出口请使用路径点模式",
+   "gensokyolegacy.debug.interior_dual_hint": "双向路径点：两个边界，再右键点击两个面上的方块",
+   "gensokyolegacy.debug.interior_edit_hint": "边界编辑：右键选择/扩展，左键收缩",
+   "gensokyolegacy.debug.interior_export_failed": "无法写入室内 JSON：%s",
+   "gensokyolegacy.debug.interior_export_header": "结构 %s 的室内数据：%s 个房间，%s 个节点（模板坐标）",
+   "gensokyolegacy.debug.interior_export_hint": "导出：右键写入 out/interior/<名称>.json",
+   "gensokyolegacy.debug.interior_export_no_block": "结构方块缺失或未加载；按无旋转处理",
+   "gensokyolegacy.debug.interior_export_ok": "已写入室内 JSON 至 %s",
+   "gensokyolegacy.debug.interior_first_bound": "请先右键点击边界内的方块",
+   "gensokyolegacy.debug.interior_mode": "模式：%s",
+   "gensokyolegacy.debug.interior_mode_bound": "边界",
+   "gensokyolegacy.debug.interior_mode_bound_edit": "边界编辑",
+   "gensokyolegacy.debug.interior_mode_dual_waypoint": "双向路径点",
+   "gensokyolegacy.debug.interior_mode_export": "导出",
+   "gensokyolegacy.debug.interior_mode_waypoint": "路径点",
+   "gensokyolegacy.debug.interior_no_data": "未记录任何室内数据",
+   "gensokyolegacy.debug.interior_no_node": "此位置没有路径点",
+   "gensokyolegacy.debug.interior_no_structure": "没有任何结构方块的边界包含此方块",
+   "gensokyolegacy.debug.interior_node_added": "已添加节点 #%s，连接房间 %s 与 %s",
+   "gensokyolegacy.debug.interior_node_deleted": "已删除节点 #%s",
+   "gensokyolegacy.debug.interior_not_in_bound": "该方块不在任何边界内",
+   "gensokyolegacy.debug.interior_origin": "已记录结构原点 %s",
+   "gensokyolegacy.debug.interior_room_a": "已选择房间 A：边界 #%s",
+   "gensokyolegacy.debug.interior_room_b": "已选择房间 B：边界 #%s",
+   "gensokyolegacy.debug.interior_room_exit": "已选择房间 B：出口（所有边界之外）",
+   "gensokyolegacy.debug.interior_same_bound": "请选择两个不同的边界",
+   "gensokyolegacy.debug.interior_use_hint": "右键结构边界内的方块以记录其原点",
+   "gensokyolegacy.debug.interior_waypoint_a": "第一个路径点 %s；右键点击第二个",
+   "gensokyolegacy.debug.interior_waypoint_hint": "路径点：右键两个边界，再右键点击其面上的方块",
+   "gensokyolegacy.debug.mirror_air_hint": "右键空气打印结构树；潜行右键空气修复拼图块",
+   "gensokyolegacy.debug.mirror_already": "两个部件均已记录；每个部件只能有一个父部件",
+   "gensokyolegacy.debug.mirror_ambiguous": "多个已记录连接共用此拼图块",
+   "gensokyolegacy.debug.mirror_corner": "此方块位于棱或角上（%s 个越界相邻方块）",
+   "gensokyolegacy.debug.mirror_delete_hint": "左键拼图块以删除该连接与叶部件",
+   "gensokyolegacy.debug.mirror_deleted": "已删除连接与第 %s 号部件",
+   "gensokyolegacy.debug.mirror_duplicate": "结构名称重复：%s",
+   "gensokyolegacy.debug.mirror_jigsaw": "%s 处已存在拼图块",
+   "gensokyolegacy.debug.mirror_link_hint": "点击面上的方块以连接相邻部件",
+   "gensokyolegacy.debug.mirror_linked": "已连接 %s -> %s",
+   "gensokyolegacy.debug.mirror_no_child": "没有结构方块的边界包含位于 %s 的配对位置",
+   "gensokyolegacy.debug.mirror_no_data": "未记录任何结构数据",
+   "gensokyolegacy.debug.mirror_no_parent_name": "位于 %s 的结构方块缺失、未加载或未命名",
+   "gensokyolegacy.debug.mirror_no_structure": "没有任何结构方块的边界包含此方块",
+   "gensokyolegacy.debug.mirror_not_air": "%s 处不是空气；拼图块只能替换空气",
+   "gensokyolegacy.debug.mirror_not_face": "此方块不在边界的面上",
+   "gensokyolegacy.debug.mirror_not_leaf": "第 %s 号部件不是叶部件（有 %s 个子部件）；请先删除其子部件",
+   "gensokyolegacy.debug.mirror_not_pair": "此拼图块不属于任何已记录的连接",
+   "gensokyolegacy.debug.mirror_not_recorded": "此方块不在任何已记录部件内",
+   "gensokyolegacy.debug.mirror_pieces": "已记录 %s 个部件",
+   "gensokyolegacy.debug.mirror_place_failed": "无法放置拼图块对",
+   "gensokyolegacy.debug.mirror_renamed": "结构部件 #%s 已由 %s 更名为 %s",
+   "gensokyolegacy.debug.mirror_repair_ok": "全部 %s 对拼图块均有效",
+   "gensokyolegacy.debug.mirror_repair_summary": "拼图块对：共 %s 对，%s 对有效，%s 对已修复，%s 对失败",
+   "gensokyolegacy.debug.mirror_root": "已记录根部件 %s",
+   "gensokyolegacy.debug.mirror_save_failed": "无法保存 %s",
+   "gensokyolegacy.debug.mirror_save_hint": "右键边界外的基岩以保存全部部件",
+   "gensokyolegacy.debug.mirror_save_ok": "已保存全部 %s 个部件",
+   "gensokyolegacy.debug.mirror_save_summary": "已保存 %s / %s 个部件",
+   "gensokyolegacy.debug.mirror_structure_block": "%s 处被结构方块占据",
+   "gensokyolegacy.debug.mirror_tree": "结构镜像树：%s 个部件，%s 条连接",
+   "gensokyolegacy.debug.mirror_tree_empty": "结构镜像树为空",
+   "gensokyolegacy.debug.mirror_use_hint": "点击结构边界内的方块以记录根部件",
+   "gensokyolegacy.debug.party_wand_attraction": "吸引力：%s",
+   "gensokyolegacy.debug.party_wand_counts": "桌子：%s　座位：%s　食物：%s",
+   "gensokyolegacy.debug.party_wand_eat": "点击食物方块，取走一份食物",
+   "gensokyolegacy.debug.party_wand_food": "%s",
+   "gensokyolegacy.debug.party_wand_food_values": "每份饱食值：%s　饱和度：%s",
+   "gensokyolegacy.debug.party_wand_guest": "  %s",
+   "gensokyolegacy.debug.party_wand_hover": "注视食物方块以查看它的价值",
+   "gensokyolegacy.debug.party_wand_invalid": "已标记为食物，但没有什么可吃的",
+   "gensokyolegacy.debug.party_wand_nobody": "没有人会来",
+   "gensokyolegacy.debug.party_wand_party": "在 (%s, %s, %s) 处模拟的宴会",
+   "gensokyolegacy.debug.party_wand_serves": "总份数：%s",
+   "gensokyolegacy.debug.party_wand_serving": "每份份量：%s",
+   "gensokyolegacy.debug.party_wand_simulate": "点击宴会桌以模拟一场宴会",
+   "gensokyolegacy.debug.party_wand_stale": "（已离开那张桌子，数据可能过时）",
+   "gensokyolegacy.debug.party_wand_total_hunger": "饱食值合计：%s",
+   "gensokyolegacy.debug.party_wand_totals": "饱食值：%s　吸引力：%s",
+   "gensokyolegacy.debug.wand_bed": "右键床以重置角色",
+   "gensokyolegacy.debug.wand_block": "右键方块显示所属结构信息",
+   "gensokyolegacy.debug.wand_character": "右键角色以重置角色对玩家的全局数据",
+   "gensokyolegacy.debug.wand_ghost": "右键幽灵以显示其力量",
+   "gensokyolegacy.debug.wand_structure": "潜行右键方块打开结构调试面板",
+   "gensokyolegacy.devils_scroll.desc_devil": "任意手：每次造成伤害都会召来四道橙色激光。",
+   "gensokyolegacy.devils_scroll.desc_passive": "只生效对应手持的属性加成。",
+   "gensokyolegacy.devils_scroll.desc_superhuman": "主手：攻击无视无敌帧，获得永久跳跃提升，并可冲刺撞击。",
+   "gensokyolegacy.devils_scroll.mode": "模式：%s",
+   "gensokyolegacy.devils_scroll.mode_devil": "魔神",
+   "gensokyolegacy.devils_scroll.mode_passive": "被动",
+   "gensokyolegacy.devils_scroll.mode_superhuman": "超人",
+   "gensokyolegacy.gift_box.open": "长按右键半秒以打开",
+   "gensokyolegacy.info.donation_credit": "赛钱进度：%s / %s",
+   "gensokyolegacy.info.donation_wrong_structure": "这个赛钱箱不在它所属的结构内",
+   "gensokyolegacy.item.repair_doll": "可用于修复人偶",
+   "gensokyolegacy.item.water_tank": "水量：%s / %s mB",
+   "gensokyolegacy.item.wrench_anvil": "右键损坏的铁砧，恢复一级",
+   "gensokyolegacy.item.wrench_repair": "右键地上的工具或盔甲，修复 25% 耐久",
+   "gensokyolegacy.jei.reward_all": "以下全部奖励",
+   "gensokyolegacy.jei.reward_choice": "以下任意奖励（由你选择）",
+   "gensokyolegacy.jei.reward_mixed": "复杂掉落（混合规则）",
+   "gensokyolegacy.jei.reward_random": "以下任意奖励（战利品表随机）",
+   "gensokyolegacy.jei.treasure_tower_note": "宝石会被消耗，宝塔飞出发射后回到手中",
+   "gensokyolegacy.jei.treasure_tower_tag": "石头标签：#%s",
+   "gensokyolegacy.lore.devils_scroll_lore": "蕴含有魔神之力的经书卷轴",
+   "gensokyolegacy.lore.gift_box_lore": "里面是什么呢？",
+   "gensokyolegacy.lore.mystical_thread_lore": "缝制流浪人偶所用的丝线，曾浸染着自黑暗中浮现的世界的恶意。",
+   "gensokyolegacy.lore.nitori_wrench_lore": "河童工程师对一切不肯安分的东西的最终答案",
+   "gensokyolegacy.missing_tower.carried": "你已经带着一座宝塔了",
+   "gensokyolegacy.missing_tower.not_started": "你没有理由拿走这座宝塔",
+   "gensokyolegacy.missing_tower.pickup": "你托起了失落的宝塔",
+   "gensokyolegacy.trade.filter_buying": "出售",
+   "gensokyolegacy.trade.filter_processing": "加工",
+   "gensokyolegacy.trade.filter_trade": "购买",
+   "gensokyolegacy.treasure_tower.need_power": "宝塔至少需要 %s 点灵力",
+   "gensokyolegacy.treasure_tower.tooltip": "宝塔会飞出发射光束，消耗宝石将石头及与其相连的同类石头变为该宝石的矿石",
+   "gensokyolegacy.ufo.open": "长按右键两秒以打开",
+   "gensokyolegacy/alice/chat/party_greeting": "感谢招待，这些都是你做的吗？真了不得。",
+   "gensokyolegacy/alice/gift/dialog/neutral": "谢谢你的礼物，那我就收下了。",
+   "gensokyolegacy/alice/gift/option/dislike/leave": "好吧",
+   "gensokyolegacy/alice/gift/option/like/leave": "有空一定来",
+   "gensokyolegacy/cirno/chat/dialog/cirno/chat/hi": "这些青蛙都是我的修行成果啦，放心啦，咱会给它们解冻的，这些也就冻了...几天来着？",
+   "gensokyolegacy/cirno/chat/option/hi/end": "有些担心这些小家伙的未来了",
+   "gensokyolegacy/cirno/chat/starter/start": "你的收藏...蛮独特的",
+   "gensokyolegacy/marisa/chat/party_greeting": "谢谢你请客，我要开动了~",
+   "gensokyolegacy/marisa/daily_brewing/option/follow_up": "能再说一遍要做什么吗？",
+   "gensokyolegacy/marisa/daily_brewing/option/follow_up/end": "好，我去弄",
+   "gensokyolegacy/marisa/daily_brewing/option/start/accept": "我来办吧",
+   "gensokyolegacy/marisa/daily_mycelium/option/follow_up": "能再说下要什么蘑菇吗？",
+   "gensokyolegacy/marisa/daily_mycelium/option/follow_up/end": "麻烦了",
+   "gensokyolegacy/marisa/daily_mycelium/option/start/accept": "我去办",
+   "gensokyolegacy/marisa/daily_shroomlight/option/follow_up": "之前提到要去下界收集什么？",
+   "gensokyolegacy/marisa/daily_shroomlight/option/follow_up/end": "好，我去弄",
+   "gensokyolegacy/marisa/daily_shroomlight/option/start/accept": "我去采一些",
+   "gensokyolegacy/marisa/daily_talisman/option/follow_up": "能再说一遍要什么符纸吗？",
+   "gensokyolegacy/marisa/daily_talisman/option/start/accept": "我去办！",
+   "gensokyolegacy/marisa/daily_witchcraft/option/follow_up": "能再说一遍要做什么吗？",
+   "gensokyolegacy/marisa/daily_witchcraft/option/follow_up/end": "好，我记住了",
+   "gensokyolegacy/marisa/daily_witchcraft/option/start/accept": "我帮你吧",
+   "gensokyolegacy/marisa/first_mushroom/option/follow_up/end/end": "再会",
+   "gensokyolegacy/marisa/gift/dialog/neutral": "嘻嘻，谢谢你，那我收下咯。",
+   "gensokyolegacy/marisa/hakkero/option/follow_up/end/end": "（离开）",
+   "gensokyolegacy/morichika/chat/party_greeting": "感谢招待，这些菜都挺好吃的，你也快坐吧。",
+   "gensokyolegacy/morichika/gift/dialog/neutral": "您太客气了，来店还带礼物的，真是受宠若惊。",
+   "gensokyolegacy/nazrin/chat/greeting": "站住别动——我的探宝棒在抖，而它从不会无缘无故地抖。",
+   "gensokyolegacy/nazrin/chat/party_greeting": "宴会？行吧，不过得看饭菜值不值得我跑一趟。",
+   "gensokyolegacy/nazrin/chat/trade": "你需要我做什么？",
+   "gensokyolegacy/nazrin/chat/visit_greeting": "又来了？这附近总有些值得挖的东西。",
+   "gensokyolegacy/nazrin/gift/dialog/dislike": "我不收集这种东西，你还是自己留着用吧。",
+   "gensokyolegacy/nazrin/gift/dialog/like": "这宝贝你从哪找到的，真的要送给我吗？你真好！",
+   "gensokyolegacy/nazrin/gift/dialog/neutral": "能感受到你的心意，礼物我收下了。",
+   "gensokyolegacy/nazrin/gift/dialog/return": "给——这是我路上挖到的。归你了。",
+   "gensokyolegacy/nazrin/gift/option/return/take": "谢了，我收下。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/dialog_1": "哈！那是寅丸星的塔——那点光泽我一眼就认得。这下她可有得得意了。交出来吧。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/coins/dialog_1": "四串，数好的。想怎么花就怎么花——换我我也会这么干。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/dialog_1": "多谢了。那么——挑你的报酬吧。一座我自己拼的小塔、我的一支寻宝钗，还是几串铜钱？选一样。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/dowser/dialog_1": "我备用的寻宝钗。它只会为宝物而抖，别的什么都不抖。好好待它，不然我会知道的。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/complete/reward/tower/dialog_1": "一座普通的木塔，我往里注入了一丝寅丸星的力量。它只有真塔的一小部分力量——可宝塔的一小部分，也仍然是宝藏。别弄丢了。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/follow_up/far": "什么都没感应到。一点动静都没有。它不在这附近——寅丸星把它带得比她以为的远。顺着她走过的路找。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/follow_up/near": "我的寻宝钗说它就在附近——就在这一带、地面上找找。宝塔可不是随便就能错过的。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/accept/dialog_1": "很好。它还在外头，而且就在地面上——寅丸星从不把东西埋起来。跟着钗子的抖动走，你就能找到它。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/dialog_1": "寅丸星又把她的宝塔弄丢了——随手一放就走开了。她快把寺院翻了个底朝天，我的寻宝钗从早上抖到现在。来搭把手吧：把它找回来，我不会亏待你的。",
+   "gensokyolegacy/nazrin/lost_tower/dialog/nazrin/lost_tower/start/reject/dialog_1": "啧。行吧。我和寅丸星接着找……等我睡醒再说。",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/coins": "四串铜钱。",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/dowser": "要你的一支寻宝钗。",
+   "gensokyolegacy/nazrin/lost_tower/option/complete/reward/tower": "那座仿制塔。",
+   "gensokyolegacy/nazrin/lost_tower/option/follow_up/far/end": "我再往远处找。",
+   "gensokyolegacy/nazrin/lost_tower/option/follow_up/near/end": "我去周围找找。",
+   "gensokyolegacy/nazrin/lost_tower/quest/desc": "帮纳兹琳找到寅丸星丢失的宝塔，并把它带回去。",
+   "gensokyolegacy/nazrin/lost_tower/quest/title": "遗失的宝塔",
+   "gensokyolegacy/nazrin/lost_tower/requirement/tower": "找到并拾起寅丸星的宝塔",
+   "gensokyolegacy/nazrin/shared/option/daily_accept": "我去找。",
+   "gensokyolegacy/nazrin/shared/option/daily_complete": "【日常】我找到那座塔了。",
+   "gensokyolegacy/nazrin/shared/option/daily_follow": "【日常】该往哪儿找？",
+   "gensokyolegacy/nazrin/shared/option/daily_handover": "给你。",
+   "gensokyolegacy/nazrin/shared/option/daily_reject": "现在不行。",
+   "gensokyolegacy/nazrin/shared/option/daily_start": "【日常】有什么要找我吗？",
+   "gensokyolegacy/nazrin/shared/option/leave": "（离开）",
+   "gensokyolegacy/nitori/chat/greeting": "人类？吓我一跳。我是河城荷取——河童工程师，幻想乡最厉害的。",
+   "gensokyolegacy/nitori/chat/party_greeting": "我带了黄瓜来！怎么，河童就喜欢这个。尝尝看。",
+   "gensokyolegacy/nitori/chat/trade": "河童制造的机关，保证能用。大概。",
+   "gensokyolegacy/nitori/chat/visit_greeting": "哦，是你啊。我正给霖之助看我的新发明呢——别碰，很精密的。",
+   "gensokyolegacy/nitori/gift/dialog/dislike": "这东西我能拿来干嘛？你自己留着吧。",
+   "gensokyolegacy/nitori/gift/dialog/like": "哦！你眼光真不错。我收下了——谢啦！",
+   "gensokyolegacy/nitori/gift/dialog/neutral": "给我的？唔……那我就不客气了。",
+   "gensokyolegacy/nitori/gift/dialog/return": "给——这是我自己做的。别告诉别人我送人了。",
+   "gensokyolegacy/nitori/gift/option/return/take": "真的？谢啦！",
+   "gensokyolegacy/nitori/visit_morichika_shop/dialog/nitori/visit_morichika_shop/greet": "看见这个了吗？水力灯。不用火，不用燃料——只要一条溪流和一个小巧的轮子。……你想要一个？非卖品。暂时是。",
+   "gensokyolegacy/nitori/visit_morichika_shop/dialog/nitori/visit_morichika_shop/greet/why_ans": "因为它老是炸。给我一周时间，再找个大点的水桶。",
+   "gensokyolegacy/nitori/visit_morichika_shop/option/greet/end": "那我到时候再来。",
+   "gensokyolegacy/nitori/visit_morichika_shop/option/greet/why": "为什么？",
+   "gensokyolegacy/nitori/visit_morichika_shop/starter/greet": "霖之助，这个可是杰作，我跟你说！",
+   "gensokyolegacy/nue/gift/dialog/dislike": "这个还是太意味不明了，你还是自己留着吧。",
+   "gensokyolegacy/nue/gift/dialog/like": "谢谢，我很喜欢这个。",
+   "gensokyolegacy/nue/gift/dialog/neutral": "给我的吗，谢谢。",
+   "gensokyolegacy/nue/gift/dialog/return": "拿着这个。别问我是从哪儿来的。",
+   "gensokyolegacy/nue/gift/option/return/take": "嗯，我收下了。",
+   "gensokyolegacy/reimu/chat/party_greeting": "难得能吃顿好的，对了，等会能打包吗？",
+   "gensokyolegacy/reimu/daily_food/dialog/reimu/daily_food/complete/dialog_1": "哦，你拿来了？让我看看！",
+   "gensokyolegacy/reimu/daily_food/option/complete": "东西都拿来了。",
+   "gensokyolegacy/reimu/daily_food/option/start/reject": "我还有其他事",
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/complete/dialog_1": "哦，你拿来了？让我看看！",
+   "gensokyolegacy/reimu/daily_hunt/option/complete": "东西都拿来了。",
+   "gensokyolegacy/reimu/daily_talisman/dialog/reimu/daily_talisman/complete/dialog_1": "让我看看。",
+   "gensokyolegacy/reimu/daily_talisman/option/complete": "东西都拿来了",
+   "gensokyolegacy/reimu/daily_talisman/option/start/reject": "算了",
+   "gensokyolegacy/reimu/gift/dialog/neutral": "没想到会收到礼物，谢咯。",
+   "gensokyolegacy/sakuya/chat/party_greeting": "这次倒是我被招待呢，缺人手的话日后可以教你如何培养优秀的女仆。",
+   "gensokyolegacy/sakuya/gift/dialog/neutral": "虽然可能用不上，不过我还是接受你的好意吧。",
+   "gensokyolegacy/suika/chat/visit_greeting": "哦？你也来了，我现在正享受微醺的感觉呢。",
+   "item.gensokyolegacy.blue_ufo": "蓝色UFO",
+   "item.gensokyolegacy.devils_scroll": "魔神卷轴",
+   "item.gensokyolegacy.gift_box": "礼物盒",
+   "item.gensokyolegacy.green_ufo": "绿色UFO",
+   "item.gensokyolegacy.mystical_thread": "魔法丝线",
+   "item.gensokyolegacy.nitori_wrench": "河童扳手",
+   "item.gensokyolegacy.red_ufo": "红色UFO",
+   "item.gensokyolegacy.structure_mirror_stick": "结构镜像杖",
+   "item.gensokyolegacy.treasure_tower": "宝塔",
+   "item.gensokyolegacy.water_pistol": "水枪",
+   "jei.gensokyolegacy.treasure_tower": "宝塔"
+  },
+  "removed": [
+   "gensokyolegacy.item.door_debug_bound",
+   "gensokyolegacy.item.door_debug_click",
+   "gensokyolegacy.item.door_debug_missing",
+   "gensokyolegacy.item.door_debug_moving",
+   "gensokyolegacy.item.door_debug_no_youkai",
+   "gensokyolegacy.item.door_debug_overlay",
+   "gensokyolegacy.item.door_debug_unbound",
+   "gensokyolegacy.item.door_debug_use",
+   "gensokyolegacy.item.ghost_tamed",
+   "gensokyolegacy.item.ghost_wild",
+   "gensokyolegacy.item.glass_bed",
+   "gensokyolegacy.item.glass_character",
+   "gensokyolegacy.item.glass_ghost",
+   "gensokyolegacy.item.glass_path",
+   "gensokyolegacy.item.wand_bed",
+   "gensokyolegacy.item.wand_block",
+   "gensokyolegacy.item.wand_character",
+   "gensokyolegacy.item.wand_ghost",
+   "gensokyolegacy.item.wand_structure",
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/complete/reject/dialog_1",
+   "gensokyolegacy/alice/first_doll/option/complete/reject",
+   "gensokyolegacy/alice/first_doll/option/complete/reject/end",
+   "gensokyolegacy/alice/seven_colors/dialog/alice/seven_colors/complete/reject/dialog_1",
+   "gensokyolegacy/alice/seven_colors/option/complete/reject",
+   "gensokyolegacy/alice/seven_colors/option/complete/reject/end",
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/reject/dialog_1",
+   "gensokyolegacy/marisa/first_mushroom/option/complete/reject",
+   "gensokyolegacy/marisa/first_mushroom/option/complete/reject/end",
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/reject/dialog_1",
+   "gensokyolegacy/marisa/hakkero/option/complete/reject",
+   "gensokyolegacy/marisa/hakkero/option/complete/reject/end",
+   "gensokyolegacy/marisa/shared/option/daily_accept",
+   "gensokyolegacy/marisa/shared/option/daily_follow",
+   "gensokyolegacy/marisa/shared/option/daily_follow_end",
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/ender_materials/option/complete/reject",
+   "gensokyolegacy/reimu/ender_materials/option/complete/reject/end",
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/hostile_loot/option/complete/reject",
+   "gensokyolegacy/reimu/hostile_loot/option/complete/reject/end",
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/local_food/option/complete/reject",
+   "gensokyolegacy/reimu/local_food/option/complete/reject/end",
+   "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/ominous_banner/option/complete/reject",
+   "gensokyolegacy/reimu/ominous_banner/option/complete/reject/end",
+   "gensokyolegacy/reimu/shared/dialog/daily_gotem",
+   "gensokyolegacy/reimu/shared/option/daily_complete",
+   "gensokyolegacy/reimu/shared/option/daily_reject",
+   "gensokyolegacy/reimu/talisman_materials/dialog/reimu/talisman_materials/complete/reject/dialog_1",
+   "gensokyolegacy/reimu/talisman_materials/option/complete/reject",
+   "gensokyolegacy/reimu/talisman_materials/option/complete/reject/end",
+   "item.gensokyolegacy.dowser_left",
+   "item.gensokyolegacy.dowser_right",
+   "item.gensokyolegacy.party_wand_attraction",
+   "item.gensokyolegacy.party_wand_counts",
+   "item.gensokyolegacy.party_wand_eat",
+   "item.gensokyolegacy.party_wand_food",
+   "item.gensokyolegacy.party_wand_food_values",
+   "item.gensokyolegacy.party_wand_guest",
+   "item.gensokyolegacy.party_wand_hover",
+   "item.gensokyolegacy.party_wand_invalid",
+   "item.gensokyolegacy.party_wand_nobody",
+   "item.gensokyolegacy.party_wand_party",
+   "item.gensokyolegacy.party_wand_serves",
+   "item.gensokyolegacy.party_wand_serving",
+   "item.gensokyolegacy.party_wand_simulate",
+   "item.gensokyolegacy.party_wand_stale",
+   "item.gensokyolegacy.party_wand_total_hunger",
+   "item.gensokyolegacy.party_wand_totals",
+   "item.gensokyolegacy.ufo"
+  ],
+  "changed": {
+   "gensokyolegacy.doll.broken": [
+    "这只人偶已损坏——在铁砧中用羊毛修复它",
+    "这只人偶已损坏——在铁砧中用魔法丝线修复它"
+   ],
+   "gensokyolegacy.jizo.no_xp": [
+    "地藏需要一整级经验才肯收取",
+    "地藏需要一整级经验来交换"
+   ],
+   "gensokyolegacy.lore.fancy_fan_lore": [
+    "漂亮到足以送人，而挥动时还会吹起一阵风",
+    "精致的礼物，也能当扇子扇风"
+   ],
+   "gensokyolegacy.lore.iron_dagger_lore": [
+    "永远掷出未扔过的那把",
+    "十分忠诚的飞刀"
+   ],
+   "gensokyolegacy.lore.mini_shield_lore": [
+    "人类的臂膀举不动，但人偶仍能躲在它后面",
+    "专为人偶打造的重型盾牌"
+   ],
+   "gensokyolegacy.lore.nue_trident_lore": [
+    "掷出去的那把，永远不是你留下的那把",
+    "蕴含着足以扭曲认知的力量"
+   ],
+   "gensokyolegacy.lore.ufo_lore": [
+    "里面有什么东西，正等着被放出来",
+    "在解开前，无从得知原有的样貌"
+   ],
+   "gensokyolegacy.lore.yuyuko_fan_lore": [
+    "扇中盛满了幽灵，却没有一个肯安分下来",
+    "容载海量气质的精致折扇"
+   ],
+   "gensokyolegacy/alice/chat/dialog/alice/chat/hi": [
+    "一个人？也不尽然。有森林和人偶相伴，还有魔法研究——有什么事吗？",
+    "一个人？也不尽然——有人偶相伴，宅邸里并不孤单。"
+   ],
+   "gensokyolegacy/alice/chat/option/hi/end": [
+    "暂时没有。",
+    "这样啊"
+   ],
+   "gensokyolegacy/alice/chat/starter/start": [
+    "你独自住在这儿吗？",
+    "这间宅邸只有你一个人吗？"
+   ],
+   "gensokyolegacy/alice/chat/trade": [
+    "我想交易些东西。",
+    "我想交易些东西"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/dialog/alice/chat_star_wand/where_ans": [
+    "同样是魔法森林的住户，雾雨魔法店的店主有在做这种东西，她不怎么招揽客人，可存货一向充足。",
+    "同样住在魔法森林，雾雨魔法店的店主有这种东西，不过得打好关系才行。"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/option/where": [
+    "那魔杖怎么获得呢？",
+    "魔杖？"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/option/where/end": [
+    "那我去见见她。",
+    "（离开）"
+   ],
+   "gensokyolegacy/alice/chat_star_wand/starter/start": [
+    "人偶的攻击手段是什么？",
+    "人偶是怎样进攻的呢？"
+   ],
+   "gensokyolegacy/alice/daily_doll/dialog/alice/daily_doll/start/accept/dialog_1": [
+    "那很好，我要的东西在这份清单里。",
+    "那好，我要的东西在这份清单里。"
+   ],
+   "gensokyolegacy/alice/daily_doll/option/complete": [
+    "你要的东西我带来了。",
+    "你要的东西我带来了"
+   ],
+   "gensokyolegacy/alice/daily_doll/option/complete/handover": [
+    "给你。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/follow_up/dialog_1": [
+    "再给你看看清单，其中一样在森林的树冠比较常见。",
+    "再给你看看清单，这些素材在魔法森林里其实是比较常见的。"
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/accept/dialog_1": [
+    "这是需要的材料，有这些我就能制作人偶了。",
+    "这是需要的材料，收集完就可以做了。"
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/dialog_1": [
+    "每一具都是，制作材料简单，但是需要复杂的技术。我的存货已经见底了，帮我带些要用的材料，我来让你见识下人偶的魅力。",
+    "对人偶感到好奇么？这是我的拿手好戏，平日你帮我许多我可以帮你做一个，不过现在手头缺乏制作材料，帮我带些要用的材料，我来让你见识下人偶的魅力。"
+   ],
+   "gensokyolegacy/alice/first_doll/dialog/alice/first_doll/start/reject/dialog_1": [
+    "如果真没人帮忙我会自己去的。",
+    "是这样吗，看来是我会错意了。"
+   ],
+   "gensokyolegacy/alice/first_doll/option/complete": [
+    "你要的东西我都带来了。",
+    "你要的东西我都带来了"
+   ],
+   "gensokyolegacy/alice/first_doll/option/complete/handover": [
+    "给你。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/alice/first_doll/option/complete/handover/end": [
+    "那我就收下了。",
+    "那我就收下了"
+   ],
+   "gensokyolegacy/alice/first_doll/option/follow_up": [
+    "我想要再看看清单要求。",
+    "我想要再看看清单要求"
+   ],
+   "gensokyolegacy/alice/first_doll/option/follow_up/end": [
+    "这样啊。",
+    "这样啊"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start": [
+    "这些人偶是手工做的么？",
+    "（好奇地打量人偶）"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/accept": [
+    "我去收集材料。",
+    "真的吗，那我准备一下材料"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/accept/end": [
+    "我马上回来。",
+    "好的"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/reject": [
+    "你自己不收集材料么？",
+    "只是简单看一下，之后再说吧"
+   ],
+   "gensokyolegacy/alice/first_doll/option/start/reject/end": [
+    "我还有事。",
+    "（离开）"
+   ],
+   "gensokyolegacy/alice/gift/dialog/like": [
+    "很有趣的东西，我收下了，要喝杯刚泡好的红茶吗？",
+    "很有趣的东西，我收下了，有时间一定要来尝尝我泡的红茶。"
+   ],
+   "gensokyolegacy/alice/gift/option/return/take": [
+    "那我不客气了。",
+    "那我不客气了"
+   ],
+   "gensokyolegacy/alice/seven_colors/dialog/alice/seven_colors/complete/dialog_1": [
+    "染料我拿来了。",
+    "好，正好到了收尾，材料交给我吧，很快就能完成了。"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete": [
+    "七种颜色，每种四份，都在这儿了。",
+    "染料收集到了"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete/handover": [
+    "这是你要的染料。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/complete/handover/end": [
+    "那我可就不客气了。",
+    "好的"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/follow_up": [
+    "我好像忘了是哪几种颜色了。",
+    "我忘了是哪几种颜色了"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/follow_up/end": [
+    "记住了。",
+    "记住了"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/follow_up/end/end": [
+    "我继续去收集了。",
+    "我继续去收集了"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/start/accept/end": [
+    "我很快回来。",
+    "我很快回来"
+   ],
+   "gensokyolegacy/alice/seven_colors/option/start/reject": [
+    "这之前我有更重要的事情去做。",
+    "（摇头）"
+   ],
+   "gensokyolegacy/alice/shared/option/daily_accept": [
+    "交给我吧。",
+    "交给我吧"
+   ],
+   "gensokyolegacy/alice/shared/option/daily_follow": [
+    "【日常】不好意思，我忘了清单内容。",
+    "【日常】不好意思，我忘了清单内容"
+   ],
+   "gensokyolegacy/alice/shared/option/daily_follow_end": [
+    "了解了。",
+    "了解了"
+   ],
+   "gensokyolegacy/alice/shared/option/daily_reject": [
+    "这个可能有些困难。",
+    "这个可能有些困难..."
+   ],
+   "gensokyolegacy/alice/shared/option/daily_thanks": [
+    "荣幸之至。",
+    "（收下酬谢）"
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/dialog/alice/visit_marisa_house/greet": [
+    "是啊。我很少出门——但是素材还是要补充的，换个地方走走，感觉也不错。",
+    "是啊，虽然很少出门，但是素材还是要定期补充，偶尔出来走走感觉也不错。"
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/option/greet/end": [
+    "您请便，我还有事情找她。",
+    "那回头再聊"
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/option/terms/end": [
+    "谢谢你的提醒。",
+    "谢谢你的提醒"
+   ],
+   "gensokyolegacy/alice/visit_marisa_house/starter/greet": [
+    "这里离你的府邸可真是远。",
+    "这里离你的住处可真是远。"
+   ],
+   "gensokyolegacy/cirno/gift/option/return/take": [
+    "那就约好了，有空一起玩。",
+    "那就约好了，有空一起玩"
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/follow_up/end/dialog_1": [
+    "我承认我着急了，你快去吧。",
+    "路上小心一些。"
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/dialog_1": [
+    "流派不同咯，不过你说的我也比较感兴趣，这两样东西帮我弄一些回来，价钱好说！",
+    "理解不同咯，不过你说的我也比较感兴趣，这两样东西帮我弄一些回来，价钱好说！"
+   ],
+   "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/reject/dialog_1": [
+    "那好吧，我很有耐心，等你有空再说咯？",
+    "那好吧，等你有空再说咯？"
+   ],
+   "gensokyolegacy/marisa/brewing/option/complete": [
+    "东西我弄到了。",
+    "东西我弄到了"
+   ],
+   "gensokyolegacy/marisa/brewing/option/complete/handover/end": [
+    "谢了。",
+    "谢了"
+   ],
+   "gensokyolegacy/marisa/brewing/option/follow_up": [
+    "我确认下委托内容。",
+    "我确认下委托内容"
+   ],
+   "gensokyolegacy/marisa/brewing/option/follow_up/end": [
+    "其实我还没去呢，别急。",
+    "我还没去呢"
+   ],
+   "gensokyolegacy/marisa/brewing/option/follow_up/end/end": [
+    "好，这就去。",
+    "好，我记着"
+   ],
+   "gensokyolegacy/marisa/brewing/option/start/accept": [
+    "好吧，我帮你。",
+    "好吧，我帮你"
+   ],
+   "gensokyolegacy/marisa/brewing/option/start/accept/end": [
+    "好。",
+    "好"
+   ],
+   "gensokyolegacy/marisa/brewing/option/start/reject": [
+    "我有别的事情忙啦。",
+    "我有别的事情忙"
+   ],
+   "gensokyolegacy/marisa/brewing/option/start/reject/end": [
+    "你真坚持啊。",
+    "你真坚持啊"
+   ],
+   "gensokyolegacy/marisa/chat/option/hi/end": [
+    "这样啊。",
+    "这样啊"
+   ],
+   "gensokyolegacy/marisa/chat/trade": [
+    "今天有什么好货？",
+    "我想买东西"
+   ],
+   "gensokyolegacy/marisa/chat/visit_greeting": [
+    "哟——嗨！你好呀！",
+    "嗨！你也来了啊。"
+   ],
+   "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/talk": [
+    "在森林里还有座府邸，住着爱丽丝那家伙。跟我一样喜欢钻研魔法，不过她整天板着脸，我们两个经常较量。但是想要帮助，她实际上还是很热心肠的，你可以认识认识。",
+    "在森林里还有座府邸，住着爱丽丝那家伙。跟我一样喜欢钻研魔法，整天板着脸，我们两个经常较劲。但是想要帮助，她实际上还是很热心肠的，你可以认识认识。"
+   ],
+   "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/where_ans": [
+    "不是的，魔法使也各有专长，她擅长操纵人偶来应对大小事宜，如果你对人偶感兴趣，找她就对啦。",
+    "并不是，魔法使也各有专长，她更擅长摆弄人偶，如果你对这些感兴趣，找她就对啦。"
+   ],
+   "gensokyolegacy/marisa/chat_alice/option/where/end": [
+    "我还真有些好奇了。",
+    "有些好奇了"
+   ],
+   "gensokyolegacy/marisa/chat_morichika/dialog/marisa/chat_morichika/talk": [
+    "说到工具巧了——我这些小玩意儿可不全是亲手做的。这片魔法森林里还有一家店，香霖堂，是我一位老相识开的。他买卖各种小玩意和工具，算个中古店吧——要是探险缺装备，他那儿或许有卖。",
+    "说到工具巧了——我这些小玩意儿可不全是亲手做的。这片魔法森林里还有一家店，香霖堂，是我一位老熟人开的。"
+   ],
+   "gensokyolegacy/marisa/chat_morichika/dialog/marisa/chat_morichika/where_ans": [
+    "从护符到旧货什么都卖，多余的小玩意儿也能卖给他。",
+    "他买卖各种小玩意和工具，算个中古店吧——要是探险缺道具，他那儿或许有卖。从护符到旧货什么都卖，也收购一些日常的物资。"
+   ],
+   "gensokyolegacy/marisa/chat_morichika/option/where": [
+    "他卖些什么？",
+    "都卖些什么？"
+   ],
+   "gensokyolegacy/marisa/chat_morichika/option/where/end": [
+    "那改天一定要光顾下。",
+    "那改天一定要光顾下"
+   ],
+   "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/talk": [
+    "在樱花林能找到博丽神社，那里有我的老朋友，异变解决的专家。要是你要去危险的地方，她或许能给你些战斗中帮得上忙的东西。",
+    "在樱花林能找到博丽神社，那里有我的老朋友，擅长用术法解决各种麻烦。如果你要去危险的地方，她或许能给你些战斗中帮得上忙的东西。"
+   ],
+   "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/where_ans": [
+    "她比较随和，不过也比较冷淡，她会帮助村庄退治灾厄——不过前提是别忘了赛钱。",
+    "她比较随和，我觉得只要不太出格就没什么问题。"
+   ],
+   "gensokyolegacy/marisa/chat_reimu/option/where/end": [
+    "有机会我就去看看。",
+    "有机会我就去拜访下"
+   ],
+   "gensokyolegacy/marisa/chat_reimu/starter/start": [
+    "你有认识武力高强的朋友么？",
+    "你有认识擅长战斗的朋友吗？"
+   ],
+   "gensokyolegacy/marisa/daily_brewing/dialog/marisa/daily_brewing/start/reject/dialog_1": [
+    "哎，别丢下我不管啊！酿造可不会自己酿！",
+    "好吧，我再等等咯。"
+   ],
+   "gensokyolegacy/marisa/daily_brewing/option/complete/handover": [
+    "给。",
+    "给"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/complete/handover/dialog_1": [
+    "哦，这些太完美了！谢啦！",
+    "这些蘑菇品相不错！谢啦！"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/follow_up/dialog_1": [
+    "库存又见底了——发光的、梦幻的，能带什么就带什么。记得吗？",
+    "给你看一下清单。"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/accept/dialog_1": [
+    "这才是我需要的搭档！把好东西给我带回来！",
+    "这才对嘛，这次需要的是这些。"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/dialog_1": [
+    "早啊！我的库存又见底了。给我带一批森林的蘑菇回来吧——会发光的、梦幻的，反正你能找到什么就带什么。新鲜研究材料，快点送来！",
+    "说起来我的库存又见底了，帮我带一批森林的蘑菇回来吧。"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/dialog/marisa/daily_mycelium/start/reject/dialog_1": [
+    "哎，别这样嘛！这个世界的特色蘑菇可是最棒的！",
+    "唉，好吧。"
+   ],
+   "gensokyolegacy/marisa/daily_mycelium/option/complete/handover": [
+    "给你！",
+    "给你"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/complete/dialog_1": [
+    "哦，弄到了？我看看。",
+    "哦？材料弄到了吗？"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/complete/handover/dialog_1": [
+    "就是这个，谢啦！",
+    "就是这个，给，这是你的辛苦费~"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/follow_up/dialog_1": [
+    "下界的真菌和菌光体，记住哦。",
+    "下界真菌和菌光体，不要忘了。"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/dialog/marisa/daily_shroomlight/start/reject/dialog_1": [
+    "什么？下界又没那么可怕！小心点熔岩就行了！",
+    "那好吧。"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/option/complete": [
+    "我拿到了！",
+    "我从下界回来了"
+   ],
+   "gensokyolegacy/marisa/daily_shroomlight/option/complete/handover": [
+    "给。",
+    "给"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/follow_up/dialog_1": [
+    "治愈符纸，我做实验消耗可快了，符纸得先到位！",
+    "喏，你看一下吧。"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/start/accept/dialog_1": [
+    "感谢！还是老样子，四张哦。",
+    "感谢！这是委托的要求~"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/dialog/marisa/daily_talisman/start/dialog_1": [
+    "哟！符纸已经被我用光了，帮忙再跑一趟灵梦那儿，再帮我买几张治愈符纸回来，好不好？",
+    "符纸已经被我用光了，帮忙再跑一趟灵梦那儿，帮我买几张符纸回来好不好？"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/complete": [
+    "我买回来了。",
+    "买回来了"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/complete/handover": [
+    "给。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/marisa/daily_talisman/option/follow_up/end": [
+    "好，我去买。",
+    "我去一趟"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/complete/dialog_1": [
+    "哦，弄到了？让我看看！",
+    "辛苦了，没受伤吧？"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/follow_up/dialog_1": [
+    "腐肉、蜘蛛眼、瘴气蘑菇，别忘了。",
+    "这是需要的素材。"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/follow_up/end/dialog_1": [
+    "行，我先把酿造台热起来！",
+    "我准备一下，等你回来。"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/accept/dialog_1": [
+    "谢啦，等你回来！",
+    "谢啦，要求是这些东西，你过目一下。"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/dialog_1": [
+    "哟！我正做到一半，手头那些亡灵素材不够了。能不能帮我弄点腐肉、蜘蛛眼，再来几朵瘴气蘑菇？呃……为了研究。对，研究。",
+    "我正做到一半，手头素材不够了，能不能帮我弄点怪物素材？"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/dialog/marisa/daily_witchcraft/start/reject/dialog_1": [
+    "什么，嫌恶心？魔法研究可不能挑三拣四！拜托了！",
+    "这下难办了哇，只好自己慢慢来了。"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/option/complete": [
+    "我拿到了。",
+    "我拿到了"
+   ],
+   "gensokyolegacy/marisa/daily_witchcraft/option/complete/handover": [
+    "给。",
+    "安然无恙（交付物品）"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/dialog_1": [
+    "哦哦，这些正合适！水分、质感，全都刚刚好。这下我的研究可算开张了！",
+    "真的么？这下我可以开始研究了。"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/complete/handover/dialog_1": [
+    "哇哦！太感谢了！",
+    "这些刚刚好，太感谢了！"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/follow_up/end/dialog_1": [
+    "慢慢来——不过可别偷工减料啊！",
+    "慢慢来，不着急的。"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/dialog/marisa/first_mushroom/start/dialog_1": [
+    "是新面孔！普通的魔法使——雾雨魔理沙，前来报到DAZE！我是魔法使雾雨魔理沙，普通的人类DAZE！话说，你就住这附近吧？这一带对我来说还很陌生——连森林的植被都变得不一样了。我正要开始魔法研究，缺点货真价实的样本。去帮我弄些红蘑菇和棕色蘑菇回来，怎么样？",
+    "这一带对我来说还很陌生——连森林的植被都变得不一样了，我正要开始魔法研究，缺点货真价实的样本，去帮我弄些本地蘑菇回来，怎么样？"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/complete": [
+    "这个，你要的。",
+    "你要的我带来了"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/complete/handover": [
+    "给你。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/complete/handover/end": [
+    "客气。",
+    "客气"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/follow_up/end": [
+    "还没呢，还在找。",
+    "还没呢"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/start/accept": [
+    "好，我去采一些。",
+    "好，我去采一些"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/start/reject": [
+    "呃，听起来好麻烦。",
+    "但是我拒绝"
+   ],
+   "gensokyolegacy/marisa/first_mushroom/option/start/reject/end": [
+    "等有时间再说吧。",
+    "等有时间再说吧"
+   ],
+   "gensokyolegacy/marisa/gift/option/return/take": [
+    "这可真是惊喜，我很开心。",
+    "这可真是惊喜"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/complete/dialog_1": [
+    "看看这光——这是真正的失落技术，我要把它拆开，把里面秘密都搞清楚，然后自己造出来！",
+    "看看这光——这是真正的失落技术，我要把里面秘密都搞清楚，然后自己造出来！"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/complete/handover/dialog_1": [
+    "喂，保留仪式感懂不懂！",
+    "等我好消息吧，以后能帮你做这个！"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/follow_up/dialog_1": [
+    "苹果有消息了吗？",
+    "是说附魔金苹果么，找到了？"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/accept/dialog_1": [
+    "不要有太大压力，这个委托没有期限呢。",
+    "不要有太大压力，委托没有期限呢。"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/dialog_1": [
+    "你见过那种华丽的金苹果吗——会发光的那种，这个世界已经没人知道怎么做了，不过我觉得我能研究出来！你要是能给我找一个当作样本，我能把整套原理逆向研究出来，然后把知识分享给你，怎么样？",
+    "你见过那种华丽的金苹果吗——附魔的那种，这个世界已经没人知道怎么做了，不过我能研究出来！你要是能给我找一个当作样本，我研究出来就能复现，怎么样？"
+   ],
+   "gensokyolegacy/marisa/golden_apple/dialog/marisa/golden_apple/start/reject/dialog_1": [
+    "稀有的东西才好玩！找找也不迟嘛。",
+    "等你凑巧找到也可以考虑考虑嘛，那先算了。"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/complete": [
+    "终于啊，这个别管怎么来的，反正找到了。",
+    "终于啊，这个别管怎么来的，反正找到了"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/complete/handover": [
+    "不用专门拆开，可以直接咬开的。",
+    "祝你好运"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/complete/handover/end": [
+    "我故意的。",
+    "那太好了"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/follow_up": [
+    "再确认下委托的内容。",
+    "真没那么容易找"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/follow_up/end": [
+    "还没找到。",
+    "还没"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/follow_up/end/end": [
+    "好，我再找找。",
+    "好，我再找找"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/accept": [
+    "我试着找找看。",
+    "我试着找找看"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/accept/end": [
+    "接不接其实都一样的吧，祝我运气好咯。",
+    "接不接其实都一样的吧，不要抱太大期望哦"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/reject": [
+    "太难找了，我不想接。",
+    "太难找了，之后再说吧"
+   ],
+   "gensokyolegacy/marisa/golden_apple/option/start/reject/end": [
+    "看运气吧。",
+    "看运气吧"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/dialog_1": [
+    "让我看看……红石走电路，金子负责传导，铁把它撑住——好了，下界碎片，这才是真正关键的部分。别动。……成了！感觉出区别了吗？运转时没那么烫，完成一件活计也不用花那么久了。老爷子拿回他那小古董吧。",
+    "让我看看……红石、金还有铁——好了，下界碎片，这才是真正关键的部分……成了！感觉出区别了吗？运转时没那么烫，烧制也不用花那么久了。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/complete/handover/dialog_1": [
+    "约定达成，它是你的了。",
+    "好了，它是你的了。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/follow_up/dialog_1": [
+    "八红石、四金、十六铁、一片下界碎片——还有原型本身，别忘了，我没法对着复制品动手。",
+    "八红石、四金、十六铁、一片下界碎片——还有原型本身，别忘了带了。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/follow_up/end/dialog_1": [
+    "慢慢来。没有你，原型也不会自己跑掉的。",
+    "慢慢来，不着急。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/accept/dialog_1": [
+    "八红石负责电路，四金做触点，十六铁加固外壳，再加一片下界碎片把整个结构锚定住。别担心，你的原型不会吃亏——我交给你的东西可比原来那个好。",
+    "八红石负责传导，四金做触点，十六铁加固外壳，再加一片下界碎片把整个结构锚定住。别担心，改完比原型强劲多了。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/dialog_1": [
+    "就是这个！呐，我仔细看过你手上那个小原型了——老爷子是当古董在卖，但那个形制很有意思。一座什么都不用烧就能自己工作的熔炉，本来就不该做得出来，光是外壳就是个难题。要是有人肯坐下来把它真正做完，里面的确有魔力可挖。只要材料凑齐，我就能动手。",
+    "这东西可真怀念——老爷子是当古董在卖，但那个形制很有意思，只要材料凑齐，我还能帮你改进一下，至少没那么烫手了。"
+   ],
+   "gensokyolegacy/marisa/hakkero/dialog/marisa/hakkero/start/reject/dialog_1": [
+    "只是一片，又不是一整块。何况你还能白得一台正经八卦炉——这可比揣在兜里的碎片值钱多了，信我。",
+    "那你想升级的时候找我就行，我有经验。"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/complete": [
+    "材料和原型，都带来了。",
+    "材料和原型，都带来了"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/complete/handover": [
+    "这下才是像样的八卦炉。",
+    "炉灶确实不外泄热量了"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/complete/handover/end": [
+    "说到底，这东西一只手就相当于一整间工坊。",
+    "有这东西我应该不需要熔炉了"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/follow_up": [
+    "再确认下修理需要的材料。",
+    "再确认下修理需要的材料"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/follow_up/end": [
+    "还在凑。",
+    "好的"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start": [
+    "话说，你那个原型机用得还顺手吗？",
+    "（展示原型八卦炉）"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start/accept/end": [
+    "快去吧——就一个下界碎片，可别想糊弄我，我看得出来。",
+    "好吧，我去拿一下东西"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start/reject": [
+    "我可不想把下界碎片交出去。",
+    "我觉得现在就挺好用的，之后再说吧"
+   ],
+   "gensokyolegacy/marisa/hakkero/option/start/reject/end": [
+    "我再想想。",
+    "我再想想"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/dialog_1": [
+    "就是这个！感觉到了吗？里面可是塞满了魔力啊。",
+    "就是这个，真是谢谢你了。"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/handover/dialog_1": [
+    "你可帮大忙了！这下我晚饭和研究都有着落了！",
+    "这下我晚饭和研究都有着落了！"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/follow_up/end/dialog_1": [
+    "好好好——不过别给我带碎渣回来。我要的是完整的方块！",
+    "等你好消息"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/accept/dialog_1": [
+    "这才是好助手！给我带完整的回来——菌盖、菌柄都行，哪种都可以，我坐好了！",
+    "谢谢你！"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/dialog_1": [
+    "提到这个，你见过这附近的蘑菇没有？都长得跟树一样了！这么大的蘑菇，我还是头一回见——真是不得了。我刚才想直接摘一块，结果它……啪地一下，全碎成小块了。肯定有办法完整采下来。你能给我弄些完整的巨型蘑菇方块吗？",
+    "提到这个，你见过这附近的蘑菇没有？都长得跟树一样了！这么大的蘑菇，我还是头一回见，真是不得了。我刚才想直接摘一块，结果全碎成小块了，肯定有办法完整采下来，你能给我弄些完整的巨型蘑菇方块吗？"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/reject/dialog_1": [
+    "试过了！它们碎成一小块一小块的——对我来说一点用都没有，我要的是成块的，这是你的专长吧？",
+    "这是你的专长吧？帮我下呗。"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/complete": [
+    "用了点方法总算搞定，这是你要的。",
+    "这是你要的"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/complete/handover": [
+    "能帮上忙就好。",
+    "能帮上忙就好"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/complete/handover/end": [
+    "等下，你还要吃你的研究成果么？",
+    "什么晚饭？"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/follow_up/end": [
+    "还在弄。",
+    "还在弄"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/follow_up/end/end": [
+    "好好。",
+    "没问题"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/accept": [
+    "真没办法，坐好咯。",
+    "真没办法，我帮你弄吧"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/accept/end": [
+    "等我回来。",
+    "等我回来"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/reject": [
+    "额...你自己试试？很近的。",
+    "这东西没附魔很难弄啊"
+   ],
+   "gensokyolegacy/marisa/huge_mushroom/option/start/reject/end": [
+    "原来如此。",
+    "还没弄附魔，你再等等吧"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/dialog_1": [
+    "毫发无损？不愧是你，旅者们也不再念叨被跟踪的事了。",
+    "不愧是你，我原本没想过这个委托能完成，只是当成告示在用的。"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/handover/dialog_1": [
+    "哈哈！又一个谜团尘埃落定，这是给你的。",
+    "哈哈！原来是这样，这个帽子你就留着吧，我知道怎么回事了。"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/dialog_1": [
+    "如果没事情就最好了，不过在你去的期间，已经有旅者失踪了。",
+    "如果没事情就最好了，如果听到铃声就要当心了。"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/end/dialog_1": [
+    "也好，在危机解决前避免在下界游荡为好。",
+    "如果不是真的有人受伤，恐怕也不会真的去委托这边调查这件事了，小心为上。"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/start/dialog_1": [
+    "最近下界那边传出来的消息，你听说了吗？回来的旅者一个个脸色煞白，都说有东西一路跟着他们回家——可谁也说不清那是什么。光是想想就让我发毛，ZE。不过你可比我勇多了。替我去下界探探情况，行不？还有……多加小心。",
+    "最近下界那边传出来的消息，你听说了吗？回来的旅者一个个脸色煞白，都说有东西一路跟着他们——可谁也说不清那是什么。在去之前一定要带一块盾牌，目击者声称听到了奇怪的铃声，随后背部遭受了锐器打击，但仍没有见到凶手。你这么骁勇善战，替我去下界探探情况怎么样？"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/complete": [
+    "我遇到你说的了，不过我解决咯。",
+    "我遇到了，并且全身而退，虽然最后也不知道是谁，但是从对方扔下的帽子来看似乎解决了"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/complete/handover": [
+    "喏，给你看看战利品。",
+    "喏，给你看看现场遗落的帽子"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/complete/handover/end": [
+    "那我就心安理得的收下咯。",
+    "那我就心安理得的收下咯"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/follow_up/end": [
+    "这么凶险么，店长我不想去了突然。",
+    "这真的不是流行的都市传说么"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/follow_up/end/end": [
+    "我会谨记的。",
+    "我会谨记的"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/start": [
+    "什么委托怎么神秘兮兮的，到底什么事情了。",
+    "什么委托怎么神秘兮兮的，到底什么事情了"
+   ],
+   "gensokyolegacy/marisa/koishi_hat/option/start/end": [
+    "真的假的，我去看看。",
+    "听起来好危险啊，我会留意的"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/accept/dialog_1": [
+    "我就知道你靠得住，把那些蘑菇安全带回来吧！",
+    "我就知道你靠得住，把蘑菇安全带回来吧！"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/dialog_1": [
+    "听这里的大鼻子原住民说，那里的蘑菇完全是另一回事。那种地方我可没勇气亲自去——又是火又是熔岩，和旧地狱可不一样。不过你去过了吧？给我带点下界蘑菇回来！",
+    "听这里的大鼻子居民说，那里的蘑菇完全是另一回事。那种地方我可没勇气亲自去——又是火又是熔岩，和旧地狱可不一样。不过你去过了吧？给我带点下界蘑菇回来！"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/reject/dialog_1": [
+    "哈哈，说得也是。不过那才是真正好的研究素材啊！等你有胆量了再回来吧。",
+    "那等你有空再说吧。"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/complete": [
+    "我带回来了。",
+    "我带回来了"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover": [
+    "毕竟，为了研究嘛。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover/end": [
+    "您太客气了，我也是收了报酬的嘛。",
+    "您太客气了，我也是收了报酬的"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up": [
+    "确认一下委托内容。",
+    "确认一下委托内容"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up/end": [
+    "还没弄到",
+    "还没有"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up/end/end": [
+    "回见。",
+    "回见"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/accept": [
+    "我熟悉那儿，这事我能办。",
+    "我熟悉那儿，这事我能办"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/accept/end": [
+    "等我好消息。",
+    "等我好消息"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject": [
+    "额，我现在还不敢去。",
+    "现在不是很有空"
+   ],
+   "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject/end": [
+    "好的。",
+    "好"
+   ],
+   "gensokyolegacy/marisa/shared/option/daily_reject": [
+    "晚点再说吧。",
+    "晚点再说吧"
+   ],
+   "gensokyolegacy/marisa/shared/option/daily_thanks": [
+    "不用谢。",
+    "不用谢"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/dialog_1": [
+    "哦哦哦，真漂亮！再看看这个菌柄里面的结构！魔力肯定就是沿着这里流动的。",
+    "哦哦哦，真漂亮！看看这里面的脉络！魔力肯定就是沿着这里流动的。"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/handover/dialog_1": [
+    "喜欢？我爱死了！",
+    "这东西能不能吃啊？"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/follow_up/dialog_1": [
+    "发光的那些东西弄到了吗？我想看看它们到底是怎么亮起来的！",
+    "菌光体弄到了吗？"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/accept/dialog_1": [
+    "这才对嘛！发光的核心，能拿多少拿多少！",
+    "这才对嘛，是叫菌光体对吧，带八个回来吧。"
+   ],
+   "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/dialog_1": [
+    "据说，下界也有巨大的蘑菇——而且几丁质如同木头一样！里面有个发光的核心，对吧？我要那个东西，麻烦带回来几个。",
+    "据说，下界也有巨大的蘑菇，里面有个发光的核心对吧？我要那个东西，麻烦带回来几个。"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete": [
+    "把菌光体交给她。",
+    "东西我带回来了"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete/handover": [
+    "你喜欢就好。",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/complete/handover/end": [
+    "姑且说一下，发光的一般都是有毒的。",
+    "发光的一般都是有毒的吧"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/follow_up/end": [
+    "还没有呢。",
+    "还没有呢"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/follow_up/end/end": [
+    "没有那种传说啦。",
+    "没有那种传说啦"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/start/accept": [
+    "委托我接了。",
+    "委托我接了"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/start/accept/end": [
+    "好。",
+    "好"
+   ],
+   "gensokyolegacy/marisa/shroomlight/option/start/reject/end": [
+    "我准备准备再说吧。",
+    "我准备准备再说吧"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/complete/dialog_1": [
+    "对咯！御札一贴百痛消，没有你我还真不好开口呢。",
+    "哈哈，没有你我还真不好开口呢，麻烦你了。"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/complete/handover/dialog_1": [
+    "哎呀，别管这个了，我也有好东西给你——今天早上削的一把扫帚，还有我亲手做的星星魔杖。魔杖才是真宝贝——用它指着爱丽丝的人偶，那家伙就不用你动手了。帮我保守好秘密！",
+    "我有好东西给你——今天早上削的一把扫帚，还有我做的星星魔杖，有了扫帚你完全不用担心跑腿的问题了吧~"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/follow_up/end/dialog_1": [
+    "她定价可真狠，对吧？不过绝对值这个价，信我！",
+    "她定价可真狠，对吧？买到后我补给你！"
+   ],
+   "gensokyolegacy/marisa/talisman_request/dialog/marisa/talisman_request/start/dialog_1": [
+    "呐，你见过灵梦的御札吧？那些小纸片可厉害了！最近我做实验老把自己弄得灰头土脸，治疗还是太麻烦了。我想给自己备四张。灵梦有卖，记得带上金币。还有……别告诉她是给我用的。怎么样？",
+    "呐，你见过灵梦的符纸了对吧？最近我做实验老把自己弄得灰头土脸，安全措施还是不够好，所以我想到这个了，帮我买几张吧。还有……别告诉她是给我用的，成不成？"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete": [
+    "诺，符纸。",
+    "买到符纸了"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete/handover": [
+    "你也没开口啊。",
+    "跑腿确实麻烦"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/complete/handover/end": [
+    "都到这份上了，不得不帮了哇。",
+    "这个确实方便多了，那我收下了"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/follow_up/end": [
+    "我记得不便宜来着。",
+    "我记得不便宜来着"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/follow_up/end/end": [
+    "唉，搞半天，还要自己付。",
+    "唉，搞半天，还要自己垫着"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start": [
+    "委托符纸？",
+    "怎么委托符纸这东西了？"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/accept": [
+    "我去灵梦那儿拿。",
+    "行，这活我接了"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/accept/end": [
+    "怎么会呢。",
+    "怎么会呢"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/reject": [
+    "额，你们关系不是挺好的么，怎么不自己去找她？",
+    "你们关系不是挺好的么，开口要不就好了？"
+   ],
+   "gensokyolegacy/marisa/talisman_request/option/start/reject/end": [
+    "容我考虑下。",
+    "等我做好准备吧"
+   ],
+   "gensokyolegacy/marisa/visit_kourindou/dialog/marisa/visit_kourindou/wander": [
+    "不错不错！虽然有点挤，但说真的我还挺喜欢的。不知怎么的，这里比我自己店里更能让脑子转起来。",
+    "虽然有点挤，但我还挺喜欢的。不知怎么的，这里比我自己店里更能让脑子转起来。"
+   ],
+   "gensokyolegacy/marisa/visit_kourindou/option/stay/end": [
+    "这倒也是。",
+    "这倒也是"
+   ],
+   "gensokyolegacy/marisa/visit_kourindou/starter/wander": [
+    "这地方还不错。",
+    "这地方还不错"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/dialog/marisa/visit_shrine/donate": [
+    "啊，一直都是空的——问题就在这儿。我偶尔会过来看看有没有人投点钱，也顺便确认钱有没有漏出来，但是毫无疑问就是没什么人来呢。",
+    "赛钱箱基本上一直都是空的——客人参拜投的钱可能还没有妖怪们聚酒往里面投的多。"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/dialog/marisa/visit_shrine/leave_ans": [
+    "真的？她肯定不会说感谢的言辞——只会飘得高一点，就是那么不直率啦。",
+    "妖怪也是平衡的一部分呀，不是说见到妖怪就会退治，换句话说，即使是人类试图扰乱平衡也是被退治的对象。"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/option/bye": [
+    "确实呢。",
+    "确实"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/option/leave": [
+    "要不给它投点？",
+    "这里不是讨伐妖怪的地方吗？怎么还有妖怪来聚会的"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/option/leave/end": [
+    "嘛，能让朋友开心也算不错吧。",
+    "看来我的认识还是太片面了"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/starter/calm": [
+    "这里真安静啊。",
+    "这里真安静啊"
+   ],
+   "gensokyolegacy/marisa/visit_shrine/starter/donate": [
+    "赛钱箱真看着这么空吗？",
+    "平时真的有人来投香火钱么？"
+   ],
+   "gensokyolegacy/minamitsu/chat/greeting": [
+    "你现在站在我的甲板上。说吧，有什么事。",
+    "欢迎造访命莲寺，有什么事吗？"
+   ],
+   "gensokyolegacy/minamitsu/chat/party_greeting": [
+    "宴会？好吧——我就为这一晚离开船。",
+    "这里真热闹啊，谢谢你邀请我吃饭。"
+   ],
+   "gensokyolegacy/minamitsu/chat/trade": [
+    "你需要我做什么？",
+    "你这有什么卖的吗？"
+   ],
+   "gensokyolegacy/minamitsu/chat/visit_greeting": [
+    "远离大海的客人。你想要什么？",
+    "真巧啊，我出来办些事情，有何贵干？"
+   ],
+   "gensokyolegacy/minamitsu/gift/dialog/dislike": [
+    "这东西在船上没用。你自己留着吧。",
+    "这东西我拿着没用，你自己留着吧。"
+   ],
+   "gensokyolegacy/minamitsu/gift/dialog/like": [
+    "眼光不错。那我就收下了。",
+    "眼光不错，那我就收下了。"
+   ],
+   "gensokyolegacy/minamitsu/gift/dialog/return": [
+    "给——这是我以前捞上来的。归你了。",
+    "给——这是我以前捞上来的，送你了。"
+   ],
+   "gensokyolegacy/minamitsu/gift/option/return/take": [
+    "谢了，我收下。",
+    "你客气了"
+   ],
+   "gensokyolegacy/morichika/gift/dialog/return": [
+    "本店福利放送，这是我挑选的礼物，欢迎日后多来光顾。",
+    "平日承蒙关照了，这是我挑选的礼物，欢迎日后多来光顾。"
+   ],
+   "gensokyolegacy/reimu/chat/trade": [
+    "我是来求符的。",
+    "我是来求符的"
+   ],
+   "gensokyolegacy/reimu/chat/visit_greeting": [
+    "哦？打这儿路过啊。",
+    "真巧啊，这儿也能看到你。"
+   ],
+   "gensokyolegacy/reimu/chat_duty/dialog/reimu/chat_duty/talk": [
+    "在幻想乡那会，我职责说简单了点，就是维持幻想乡的秩序嘛。说白了就是哪里出事我就往哪跑，然后把闹事的家伙揍一顿......听起来很累对吧？但是全年无休且没工资。",
+    "说简单点，是维持幻想乡的平衡，有了大麻烦可能需要我出手来解决，当然，其实平日里还是比较悠闲平和的。"
+   ],
+   "gensokyolegacy/reimu/chat_duty/option/bye": [
+    "听起来是很重要的工作啊。",
+    "听起来是很重要的工作啊"
+   ],
+   "gensokyolegacy/reimu/chat_duty/starter/start": [
+    "你的职责主要是什么？",
+    "博丽巫女的职责主要是什么？"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/bad": [
+    "唔，大凶。乌云罩顶，麻烦会自己找上门……这段时间低调点吧。",
+    "啊，是凶签呢……今天尽量少拜访人，低调点吧。"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/good": [
+    "大吉！连我都嫉妒了。带着这份运气去吧——稀有掉落会自己找上你。",
+    "大吉！连我都嫉妒了。带着这份运势——要不要去开宝箱试试呢？"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/mid": [
+    "中吉。不算好也不算坏。接下来手脚会麻利一阵，别浪费了。",
+    "小吉——中规中矩咯，有言道是天道酬勤，别浪费了时光哇。"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/dialog/reimu/chat_fortune/talk": [
+    "神社终于有自己的御神签了。我亲自开过光，真的灵。好运会跟着你，坏运气……也会跟着你。一天只能抽一次——神明也会累的。",
+    "神社每日可求一次御神签，抽到的签会昭示吉凶，要看一下吗？"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/bad_bye": [
+    "你一定是在开玩笑吧……",
+    "不是吧……"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/draw": [
+    "抽签。",
+    "抽签"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/good_bye": [
+    "走运！",
+    "（收下御神签）"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/option/mid_bye": [
+    "那就收下了。",
+    "（收下御神签）"
+   ],
+   "gensokyolegacy/reimu/chat_fortune/starter/start": [
+    "要抽一支御神签吗？",
+    "【御神签】"
+   ],
+   "gensokyolegacy/reimu/chat_frog/dialog/reimu/chat_frog/idea": [
+    "你听说过青蛙之神的传说吗。据说戴着这样帽子的青蛙会像捕捉害虫一样保护村子，靠吞食掠夺者来收集信仰……不过也许是故事吧，谁知道啦。",
+    "你听说过土著神的传说吗，其现身的样貌与青蛙无异，据说会像青蛙捕食一般保护村子，专门吞食作恶之人……不过这个无从考证，也许只是民间故事。"
+   ],
+   "gensokyolegacy/reimu/chat_frog/dialog/reimu/chat_frog/talk": [
+    "那顶草帽……好像不一般呢。",
+    "这帽子上有土著神的气息呢。"
+   ],
+   "gensokyolegacy/reimu/chat_frog/option/ask": [
+    "这个草帽吗？确实拿到它就感觉很奇特。",
+    "当时看到比较奇特就买下来了，这个莫非有什么特别之处么"
+   ],
+   "gensokyolegacy/reimu/chat_frog/option/bye": [
+    "嘿嘿，也许吧。",
+    "说是故事，未免太详细了吧"
+   ],
+   "gensokyolegacy/reimu/chat_guests/dialog/reimu/chat_guests/talk": [
+    "来神社的客人啊，之前的话一般都是妖怪吧，基本上没见到过几个人类。本来是人类来参拜的地方，结果天天聚集起一堆妖怪蹭吃蹭喝，时间一久妖怪越来越多，人类却越来越少......算了，反正香火也没几个子儿，谁来都一样，反正能热闹些。",
+    "其实来神社的客人并不多，只是时不时来些熟人坐坐，冷清得很......算了，反正香火也没几个子儿，能来人就不错了，还能热闹些。"
+   ],
+   "gensokyolegacy/reimu/chat_guests/option/bye": [
+    "了解了。",
+    "这样啊"
+   ],
+   "gensokyolegacy/reimu/chat_marisa/dialog/reimu/chat_marisa/talk": [
+    "符札是向神明借助力量，所以一般有着条件限制。对了，说到药剂，你还没见过魔理沙吧？她在魔法森林深处开着一家店，那里的药剂有别于平常的体系，感兴趣可以去看看。",
+    "符札是向神明借助力量，所以一般有着条件限制。对了，说到药剂，你见过魔理沙吗？她在魔法森林深处开着一家店，那里的药剂有别于平常的体系，感兴趣可以去看看。"
+   ],
+   "gensokyolegacy/reimu/chat_marisa/option/bye": [
+    "感谢指路。",
+    "感谢指路"
+   ],
+   "gensokyolegacy/reimu/chat_money/dialog/reimu/chat_money/talk": [
+    "这不是废话嘛，运营一座没人参拜的神社，连最基本的生活费也没有啊，就是很需要钱的......",
+    "我没什么太喜欢的东西，硬要说的话，能满足生活所需的东西都喜欢。"
+   ],
+   "gensokyolegacy/reimu/chat_money/option/bye": [
+    "了解了。",
+    "这样啊"
+   ],
+   "gensokyolegacy/reimu/chat_money/starter/start": [
+    "你很在意钱吗？",
+    "你最喜欢的东西？"
+   ],
+   "gensokyolegacy/reimu/chat_power/dialog/reimu/chat_power/talk": [
+    "我的能力？怎么突然问这个，就是【飞翔于空中程度的能力】啦......除此之外还有直觉很准这点吧。具体怎么用的我自己也说不太清楚。",
+    "我的能力？力量的差异对我来说没有意义，例如重力、力量的差异，所以我能够自由飞行，并且面对任何人都能与之一战。"
+   ],
+   "gensokyolegacy/reimu/chat_power/option/bye": [
+    "了解了。",
+    "好厉害"
+   ],
+   "gensokyolegacy/reimu/chat_shrine/option/bye": [
+    "了解了，再见！",
+    "这样么"
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/dialog/reimu/chat_shrine_close/talk": [
+    "这个神社啊，位置是有点偏，但是在幻想乡时，风水可以说是独一无二的。毕竟这里是【幻想乡与外界的交界】嘛，至少紫那家伙是这么说的......可是太偏了也有个坏处，就是根本没什么人来参拜，现在更是妖怪都不见了影子。。。你说我怎么办呢，搬家也不现实。",
+    "这里位置是有点偏，但是风水可以说是独一无二的，毕竟这里是【幻想乡与外界的交界】嘛，至少紫那家伙是这么说的......可是太偏了也有个坏处，就是根本没什么人来参拜。"
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/option/bye": [
+    "我会常来的。",
+    "（以后多来神社看看吧）"
+   ],
+   "gensokyolegacy/reimu/chat_shrine_close/starter/start": [
+    "能否跟我说下更多关于神社的信息。",
+    "聊聊这间神社？"
+   ],
+   "gensokyolegacy/reimu/daily_food/option/follow_up/end": [
+    "好的。",
+    "好的"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/complete/handover/dialog_1": [
+    "又能安稳睡一晚，谢了。",
+    "总算能睡个安稳觉了。"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/follow_up/end/dialog_1": [
+    "在外面小心点。我可需要你完完整整地回来。",
+    "在外面小心点。"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/start/accept/dialog_1": [
+    "很好。去把它们清干净。",
+    "很好，去把它们清干净。"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/option/follow_up/end": [
+    "好的。",
+    "好的"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/option/start/accept": [
+    "我来搞定。",
+    "我来搞定"
+   ],
+   "gensokyolegacy/reimu/daily_hunt/option/start/reject": [
+    "晚点吧。",
+    "我还有其它事"
+   ],
+   "gensokyolegacy/reimu/daily_raid/dialog/reimu/daily_raid/start/dialog_1": [
+    "又有一个村子需要保护，我准备好了诱饵，要准备再来一次清扫吗？",
+    "又有一个村子被灾厄小队盯上了，我准备好了诱饵，要准备再来一次清扫吗？"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/complete": [
+    "清扫很顺利。",
+    "清扫很顺利"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/complete/handover": [
+    "没有你的助力也不会这么顺利地引出他们。",
+    "没有你的助力也不会这么顺利地引出他们"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/follow_up/end": [
+    "麻烦了。",
+    "麻烦了"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/start/accept": [
+    "我来帮你。",
+    "我来帮你"
+   ],
+   "gensokyolegacy/reimu/daily_raid/option/start/reject": [
+    "晚点吧。",
+    "还没准备好"
+   ],
+   "gensokyolegacy/reimu/daily_talisman/option/follow_up/end": [
+    "了解了。",
+    "了解了"
+   ],
+   "gensokyolegacy/reimu/daily_talisman/option/follow_up/end/leave": [
+    "我去去就回。",
+    "我去去就回"
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/dialog_1": [
+    "让我看看你带来了什么。",
+    "弄到了吗？"
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/complete/handover/dialog_1": [
+    "有了这些，我就能锚定一道隙间，让路程极大地缩短，我也教你怎么用吧。",
+    "这道门在放置后，会生出一道相连接的门在你手里，放到另一处就可以了。"
+   ],
+   "gensokyolegacy/reimu/ender_materials/dialog/reimu/ender_materials/start/dialog_1": [
+    "你是说那些怕水又怕注视的黑色生物？我是借助隙间传送的啦，这是借用紫那家伙的能力，和这里的末影珍珠能够产生联系，从而锚定一些地点。你帮我各带一个来——我可以教你怎么使用这个。",
+    "我是借助隙间传送的，从而锚定两处地点。你帮我带一些需要的媒介——我也可以教你怎么用这个。"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/complete": [
+    "我回来了。",
+    "我回来了"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/complete/handover": [
+    "你要的珍珠和末影之眼。",
+    "你要的珍珠和末影之眼"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/follow_up/end": [
+    "还在找呢。",
+    "还在找"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/start": [
+    "听村庄说，你去村子退治几乎是瞬间就到了，难不成你是什么末影人变的吗？",
+    "听村庄说，你去村子退治几乎是瞬间就到了，是怎么做到的？"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/start/accept": [
+    "我去找找看。",
+    "我去找找看"
+   ],
+   "gensokyolegacy/reimu/ender_materials/option/start/reject": [
+    "我有别的事情要做。",
+    "我有别的事情要做"
+   ],
+   "gensokyolegacy/reimu/gift/option/return/take": [
+    "谢谢，那我就收下了。",
+    "谢谢，那我就收下了"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/follow_up/dialog_1": [
+    "僵尸和骷髅处理的怎么样了？",
+    "怪物处理的怎么样了？"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/start/dialog_1": [
+    "说起来，最近确实有些很在意的事情，不是什么异变啦但是也是很烦人的，那些绿色皮肤和白骨头的是什么玩意？看着也不像是妖怪，打扫起来也很无聊，如果你帮我击退一些的话，可以给你一些......报酬。怎么样，接不接，反正看你挺闲的。",
+    "说起来，那些在外游荡的怪物，看着也不像是妖怪，打扫起来也很无聊，如果你帮我击退一些的话，可以给你一些报酬，怎么样，要不要帮忙？"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/dialog/reimu/hostile_loot/start/reject/dialog_1": [
+    "啊——是吗，不愿意的话就算了，其实也不是打算指望你啦，只是有点懒得动而已。",
+    "啊——是吗，不愿意的话就算了。"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/complete": [
+    "我回来了。",
+    "我回来了"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/follow_up/end": [
+    "还没处理好。",
+    "还没处理好"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/follow_up/end/leave": [
+    "好的。",
+    "好的"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/start/accept": [
+    "可以。",
+    "可以"
+   ],
+   "gensokyolegacy/reimu/hostile_loot/option/start/reject": [
+    "下次吧。",
+    "不要"
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/dialog_1": [
+    "哦回来了啊，事情办的怎么样了啊",
+    "回来了啊，事情办的怎么样了啊"
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/complete/handover/dialog_1": [
+    "不错，办的还挺利索嘛。给你，这是你的报酬。别嫌少，目前神社这条件你也懂得，以前还有妖怪来访呢，现在影子都不见一个了......",
+    "不错，办的还挺利索嘛，给你，这是你的报酬。"
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/follow_up/dialog_1": [
+    "魔理沙那家伙，经常在宴会上分享蘑菇类的食物，说起来还挺想念这口，这地界有能吃的蘑菇吗，蘑菇煲和面包怎么样？",
+    "魔理沙那家伙，经常在宴会上分享蘑菇类的食物，说起来还挺想念这味道，这里有能吃的蘑菇吗，蘑菇煲和面包怎么样？"
+   ],
+   "gensokyolegacy/reimu/local_food/dialog/reimu/local_food/start/dialog_1": [
+    "先别谈吃不吃得惯吧，我还不清楚你们这有什么能吃的呢，神社自带的储备粮都要吃光了，能不能麻烦你带点能吃的食物啊，你要是愿意帮忙的话，也可以分享给你一点——呃，报酬。",
+    "先别谈吃不吃得惯吧，我还不清楚你们这有什么能吃的呢，神社自带的储备粮都要吃光了，能不能麻烦你带些食物啊。"
+   ],
+   "gensokyolegacy/reimu/local_food/option/complete": [
+    "我回来了。",
+    "我回来了"
+   ],
+   "gensokyolegacy/reimu/local_food/option/complete/handover": [
+    "给你带来咯。",
+    "带来了"
+   ],
+   "gensokyolegacy/reimu/local_food/option/follow_up/end": [
+    "应该不难弄到。",
+    "应该不难弄到"
+   ],
+   "gensokyolegacy/reimu/local_food/option/start/accept": [
+    "那我弄些食物来吧。",
+    "那我弄些食物来吧"
+   ],
+   "gensokyolegacy/reimu/local_food/option/start/accept/end": [
+    "要撑住啊。",
+    "要撑住啊"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/start/accept/dialog_1": [
+    "好，麻烦把旗子带回来，不过要小心，他们会给你种下不祥的印记。",
+    "好，麻烦把旗子带回来，要小心。"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/complete": [
+    "我回来了。",
+    "我回来了"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/complete/handover": [
+    "给，旗帜。",
+    "给你旗帜"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/follow_up/end": [
+    "还没有。",
+    "还没有"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/follow_up/end/leave": [
+    "好的。",
+    "好的"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/start/accept": [
+    "那我去弄一个回来。",
+    "那我去弄一个回来"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/start/accept/end": [
+    "我会小心的。",
+    "我会小心的"
+   ],
+   "gensokyolegacy/reimu/ominous_banner/option/start/reject": [
+    "等我下次再说吧。",
+    "有空再说吧"
+   ],
+   "gensokyolegacy/reimu/shared/option/daily_handover": [
+    "给你",
+    "（交付物品）"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/dialog/reimu/talisman_materials/start/accept/dialog_1": [
+    "行，那就麻烦你了，材料收集好后我会给你画些符札来当作报酬。",
+    "行，那就麻烦你了，材料收集好后我会画些符札来当作报酬。"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/complete": [
+    "我回来了。",
+    "我回来了"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/complete/handover": [
+    "你要的东西在这里。",
+    "你要的东西在这里"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/follow_up/end": [
+    "还在收集中。",
+    "还在收集中"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/start": [
+    "你提到的符札是什么。",
+    "你提到的符札是什么"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/start/accept": [
+    "我来帮你收集材料吧。",
+    "我来帮你收集材料吧"
+   ],
+   "gensokyolegacy/reimu/talisman_materials/option/start/reject/end": [
+    "这不是挺有讲究么。",
+    "这不是挺有讲究么"
+   ],
+   "gensokyolegacy/reimu/visit_kourindou/dialog/reimu/visit_kourindou/stock": [
+    "唔，跟我想的不太一样——我主要是来看看的，再就是今天神社没事干。",
+    "毕竟算是比较大的中古店了，不过他卖的货都比较特别。"
+   ],
+   "gensokyolegacy/reimu/visit_kourindou/option/bye": [
+    "是这样啊。",
+    "原来如此"
+   ],
+   "gensokyolegacy/reimu/visit_kourindou/starter/stock": [
+    "这家店的货品比看上去的要多不少呢。",
+    "这家店的货品比看上去的要多不少呢"
+   ],
+   "gensokyolegacy/sakuya/chat/trade": [
+    "货色不错。要出价吗？",
+    "红魔馆有没有对外出售的货品？"
+   ],
+   "gensokyolegacy/sakuya/gift/option/return/take": [
+    "你客气啦。",
+    "你真客气"
+   ],
+   "gensokyolegacy/sakuya/visit_morichika_shop/dialog/sakuya/visit_morichika_shop/greet": [
+    "营业。我以前来过这里——整个幻想乡的货品里，我不反对的只有森近霖之助的。",
+    "大小姐的要求有时候不是寻常店铺可以满足的，有奇特物品来这里总会有收获。"
+   ],
+   "gensokyolegacy/sakuya/visit_morichika_shop/option/greet/end": [
+    "明白了。",
+    "明白了"
+   ],
+   "gensokyolegacy/sakuya/visit_morichika_shop/starter/greet": [
+    "营业吗？我听说这里是森林里唯一的店。",
+    "洋馆也来这里采购吗？"
+   ],
+   "gensokyolegacy/suika/chat/greeting": [
+    "哦？你也来了，我现在正享受微醺的感觉呢。",
+    "欢迎来到我的地盘！要比拼一下酒力么？"
+   ],
+   "gensokyolegacy/suika/gift/option/return/take": [
+    "我酒力不行，还望手下留情啊。",
+    "我酒力不行，还望手下留情"
+   ],
+   "gensokyolegacy/yuyuko/chat/party_greeting": [
+    "没想到还能收到来自外界的邀请，真期待你会怎样款待我呢",
+    "没想到还能收到来自外界的邀请，感谢招待"
+   ],
+   "gensokyolegacy/yuyuko/gift/option/return/take": [
+    "（收下谢礼）",
+    "谢谢，我很喜欢"
+   ]
+  }
+ }
+}

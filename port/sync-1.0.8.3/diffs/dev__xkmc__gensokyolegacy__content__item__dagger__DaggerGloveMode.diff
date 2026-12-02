@@ -1,0 +1,48 @@
+--- old
++++ new
+@@ -80,7 +80,7 @@
+       return this.desc.get(new Object[0]);
+    }
+ 
+-   public void fire(ServerLevel level, Player player, ItemStack dagger, @Nullable ResourceLocation rune, @Nullable Entity target) {
++   public void fire(ServerLevel level, Player player, ItemStack dagger, @Nullable ResourceLocation rune, @Nullable Entity target, int shots) {
+       Vec3 look = RayTraceUtil.getRayTerm(Vec3.f_82478_, player.m_146909_(), player.m_146908_(), 1.0);
+       switch (this) {
+          case SINGLE:
+@@ -88,21 +88,31 @@
+             break;
+          case FAN:
+             Orientation orientation = DanmakuHelper.getOrientation(look);
+-            int half = (this.count - 1) / 2;
++            int fired = 0;
++            this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees(0.0), null, 0);
++            fired++;
+ 
+-            for (int i = 0; i < this.count; i++) {
+-               this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees((double)(i - half) * 5.0), null, 0);
++            for (int step = 1; fired < shots; step++) {
++               this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees((double)(-step) * 5.0), null, 0);
++               if (++fired < shots) {
++                  this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees((double)step * 5.0), null, 0);
++                  fired++;
++               }
+             }
+             break;
+          case HOMING:
+             Orientation orientation = DanmakuHelper.getOrientation(look);
+             int perSide = this.count / 2;
++            int fired = 0;
+ 
+-            for (int pair = 0; pair < perSide; pair++) {
++            for (int pair = 0; pair < perSide && fired < shots; pair++) {
+                double angle = 20.0 + (double)pair * 5.0;
+                int turn = 8 + pair * 3;
+                this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees(-angle), target, turn);
+-               this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees(angle), target, turn);
++               if (++fired < shots) {
++                  this.throwDagger(level, player, dagger, rune, orientation.rotateDegrees(angle), target, turn);
++                  fired++;
++               }
+             }
+       }
+    }

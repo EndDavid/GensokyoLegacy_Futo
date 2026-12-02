@@ -1,0 +1,223 @@
+--- old
++++ new
+@@ -2,8 +2,11 @@
+ 
+ import dev.xkmc.gensokyolegacy.content.entity.behavior.module.TalkModule;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiAnim;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiFlags;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.ServerCharacterDialogManager;
++import dev.xkmc.gensokyolegacy.content.rpg.trade.OfferKind;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeAttachment;
+ import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeOffer;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+@@ -24,6 +27,10 @@
+ import org.jetbrains.annotations.Nullable;
+ 
+ public class TradeMenu extends AbstractContainerMenu implements TalkModule.ITalkMenu {
++   private static final int FILTER_ALL = 0;
++   public static final int PAGE_PREV = -1;
++   public static final int PAGE_NEXT = -2;
++   private static final int FILTER_BASE = -3;
+    private final SimpleContainer cont = new SimpleContainer(15);
+    public final Player player;
+    @Nullable
+@@ -31,6 +38,12 @@
+    private final TradeSlot[] slots = new TradeSlot[15];
+    private final DataSlot page;
+    private final DataSlot maxPage;
++   private final DataSlot filter;
++   private final DataSlot available;
++
++   public static int filterButtonId(OfferKind kind) {
++      return -3 - kind.ordinal();
++   }
+ 
+    public static TradeMenu fromNetwork(MenuType<?> menu, int wid, Inventory inv, @Nullable FriendlyByteBuf buf) {
+       YoukaiEntity ch = null;
+@@ -55,10 +68,13 @@
+       this.character = character;
+       this.page = this.m_38895_(DataSlot.m_39401_());
+       this.maxPage = this.m_38895_(DataSlot.m_39401_());
+-      this.bindPlayerInventory(player.m_150109_(), 47, 140);
++      this.filter = this.m_38895_(DataSlot.m_39401_());
++      this.available = this.m_38895_(DataSlot.m_39401_());
++      this.available.m_6422_((1 << OfferKind.values().length) - 1);
++      this.bindPlayerInventory(player.m_150109_(), 47, 157);
+ 
+       for (int i = 0; i < 15; i++) {
+-         this.m_38897_(this.slots[i] = new TradeSlot(this.cont, i, 55 + i % 5 * 32, 44 + i / 5 * 32));
++         this.m_38897_(this.slots[i] = new TradeSlot(this.cont, i, 56 + i % 5 * 32, 39 + i / 5 * 39));
+       }
+ 
+       if (player instanceof ServerPlayer) {
+@@ -67,7 +83,22 @@
+    }
+ 
+    private void refreshOffers() {
+-      List<Holder<TradeOffer>> list = this.getOffers();
++      List<Holder<TradeOffer>> all = this.getOffers();
++      int avail = 0;
++
++      for (Holder<TradeOffer> offer : all) {
++         avail |= bit(((TradeOffer)offer.m_203334_()).kind());
++      }
++
++      this.available.m_6422_(avail);
++      OfferKind selected = this.getFilter();
++      if (selected != null && (avail & bit(selected)) == 0) {
++         this.filter.m_6422_(0);
++         selected = null;
++      }
++
++      OfferKind kind = selected;
++      List<Holder<TradeOffer>> list = kind == null ? all : all.stream().filter(e -> ((TradeOffer)e.m_203334_()).kind() == kind).toList();
+       this.maxPage.m_6422_(Math.max(1, (list.size() + 14) / 15));
+       if (this.page.m_6501_() >= this.maxPage.m_6501_()) {
+          this.page.m_6422_(this.maxPage.m_6501_() - 1);
+@@ -78,8 +109,7 @@
+          if (index >= list.size()) {
+             this.slots[i].m_5852_(ItemStack.f_41583_);
+          } else {
+-            Holder<TradeOffer> offer = list.get(index);
+-            this.slots[i].m_5852_(TradeOffer.toIcon(offer));
++            this.slots[i].m_5852_(TradeOffer.toIcon(list.get(index)));
+          }
+       }
+    }
+@@ -98,7 +128,7 @@
+       }
+ 
+       for (int k = 0; k < 9; k++) {
+-         this.m_38897_(new Slot(inv, k, invX + k * 18, invY + 55));
++         this.m_38897_(new Slot(inv, k, invX + k * 18, invY + 58));
+       }
+    }
+ 
+@@ -110,8 +140,64 @@
+       return this.character != null && this.character.m_6084_();
+    }
+ 
++   public void m_6877_(Player player) {
++      super.m_6877_(player);
++      if (!player.m_9236_().m_5776_() && this.character != null) {
++         this.character.setFlag(YoukaiFlags.TRADING, false);
++         YoukaiAnim.SHOP_END.play(this.character);
++      }
++   }
++
+    public boolean m_6366_(Player pl, int id) {
+-      if (id == -1 || id == -2) {
++      if (id != -1 && id != -2) {
++         int index = -3 - id;
++         if (index >= 0 && index < OfferKind.values().length) {
++            OfferKind kind = OfferKind.values()[index];
++            if (!this.isAvailable(kind)) {
++               return false;
++            } else {
++               if (pl instanceof ServerPlayer) {
++                  this.filter.m_6422_(this.getFilter() == kind ? 0 : kind.ordinal() + 1);
++                  this.page.m_6422_(0);
++                  this.refreshOffers();
++               }
++
++               return true;
++            }
++         } else if (id >= 0 && id < 15) {
++            ItemStack stack = this.slots[id].m_7993_();
++            if (stack.m_41619_()) {
++               return false;
++            } else {
++               ResourceLocation offerId = GLItems.DC_OFFER.get(stack);
++               if (offerId == null) {
++                  return false;
++               } else {
++                  Holder<TradeOffer> offer = CodecRegistry.TRADE.get(pl.m_9236_().m_9598_(), offerId);
++                  if (offer == null) {
++                     return false;
++                  } else if (((TradeAttachment)GLMeta.TRADE.type().getOrCreate(pl)).getRemainingTrades(pl, offer) <= 0) {
++                     return false;
++                  } else if (!((TradeOffer)offer.m_203334_()).canTrade(pl)) {
++                     return false;
++                  } else if (pl.m_9236_().m_5776_()) {
++                     ((TradeAttachment)GLMeta.TRADE.type().getOrCreate(pl)).onTrade(pl, offer);
++                     return true;
++                  } else {
++                     if (pl instanceof ServerPlayer sp && this.character != null) {
++                        ((TradeOffer)offer.m_203334_()).doTrade(sp);
++                        sp.m_150109_().m_150079_(((TradeOffer)offer.m_203334_()).result().m_41777_());
++                        ((TradeAttachment)GLMeta.TRADE.type().getOrCreate(sp)).onTradeAndSync(sp, offer);
++                     }
++
++                     return true;
++                  }
++               }
++            }
++         } else {
++            return false;
++         }
++      } else {
+          int target = this.page.m_6501_() + (id == -1 ? -1 : 1);
+          if (target >= 0 && target < this.maxPage.m_6501_()) {
+             if (pl instanceof ServerPlayer) {
+@@ -123,37 +209,11 @@
+          } else {
+             return false;
+          }
+-      } else if (id >= 0 && id < 15) {
+-         ItemStack stack = this.slots[id].m_7993_();
+-         if (stack.m_41619_()) {
+-            return false;
+-         } else {
+-            ResourceLocation offerId = GLItems.DC_OFFER.get(stack);
+-            if (offerId == null) {
+-               return false;
+-            } else {
+-               Holder<TradeOffer> offer = CodecRegistry.TRADE.get(pl.m_9236_().m_9598_(), offerId);
+-               if (offer == null) {
+-                  return false;
+-               } else if (!((TradeOffer)offer.m_203334_()).canTrade(pl)) {
+-                  return false;
+-               } else if (pl.m_9236_().m_5776_()) {
+-                  ((TradeAttachment)GLMeta.TRADE.type().getOrCreate(pl)).onTrade(pl, offer);
+-                  return true;
+-               } else {
+-                  if (pl instanceof ServerPlayer sp && this.character != null) {
+-                     ((TradeOffer)offer.m_203334_()).doTrade(sp);
+-                     sp.m_150109_().m_150079_(((TradeOffer)offer.m_203334_()).result().m_41777_());
+-                     ((TradeAttachment)GLMeta.TRADE.type().getOrCreate(sp)).onTradeAndSync(sp, offer);
+-                  }
+-
+-                  return true;
+-               }
+-            }
+-         }
+-      } else {
+-         return false;
+-      }
++      }
++   }
++
++   private static int bit(OfferKind kind) {
++      return 1 << kind.ordinal();
+    }
+ 
+    public int getPage() {
+@@ -162,6 +222,16 @@
+ 
+    public int getMaxPage() {
+       return this.maxPage.m_6501_();
++   }
++
++   @Nullable
++   public OfferKind getFilter() {
++      int v = this.filter.m_6501_();
++      return v > 0 && v <= OfferKind.values().length ? OfferKind.values()[v - 1] : null;
++   }
++
++   public boolean isAvailable(OfferKind kind) {
++      return (this.available.m_6501_() & bit(kind)) != 0;
+    }
+ 
+    public TradeSlot[] getTradeSlots() {

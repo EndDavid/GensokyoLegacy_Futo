@@ -1,0 +1,313 @@
+--- old
++++ new
+@@ -1,17 +1,31 @@
+ package dev.xkmc.gensokyolegacy.compat.jei;
+ 
++import dev.xkmc.gensokyolegacy.content.rpg.action.DialogAction;
++import dev.xkmc.gensokyolegacy.content.rpg.action.GiveItemAction;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.ConditionalDialogOption;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.Dialog;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.DialogOption;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.GroupDialogOption;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.OptionResult;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.RandomDialogOption;
++import dev.xkmc.gensokyolegacy.content.rpg.dialog.SimpleDialogOption;
+ import dev.xkmc.gensokyolegacy.content.rpg.network.QuestLootToClient;
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.Quest;
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.QuestReward;
+ import dev.xkmc.gensokyolegacy.content.rpg.reward.LootDrop;
+ import dev.xkmc.gensokyolegacy.content.rpg.reward.LootTableReward;
++import dev.xkmc.gensokyolegacy.content.rpg.reward.QuestLoot;
++import dev.xkmc.gensokyolegacy.content.rpg.reward.RewardRule;
+ import dev.xkmc.gensokyolegacy.init.GensokyoLegacy;
+ import dev.xkmc.gensokyolegacy.init.data.GLLang;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+ import dev.xkmc.l2library.serial.recipe.BaseRecipeCategory;
+ import dev.xkmc.l2serial.util.Wrappers;
+ import java.util.ArrayList;
++import java.util.Collections;
++import java.util.IdentityHashMap;
+ import java.util.List;
++import java.util.Set;
+ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+ import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
+ import mezz.jei.api.gui.builder.ITooltipBuilder;
+@@ -24,24 +38,28 @@
+ import net.minecraft.core.Holder;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.resources.ResourceLocation;
++import net.minecraft.world.item.ItemStack;
+ import org.jetbrains.annotations.Nullable;
+ 
+ public class QuestRewardCategory extends BaseRecipeCategory<Holder<Quest>, QuestRewardCategory> {
+    private static final int COLS = 3;
+    private static final int ROWS = 2;
+    private static final int MAX_SLOTS = 6;
+-   private static final int TEXT_WIDTH = 120;
+-   private static final int SLOTS_Y = 2;
+-   private static final int TEXT_Y = 42;
+-   private static final int WIDTH = 124;
+-   private static final int HEIGHT = 74;
++   private static final int TEXT_WIDTH = 160;
++   private static final int CHARACTER_Y = 2;
++   private static final int TITLE_Y = 12;
++   private static final int RULE_Y = 32;
++   private static final int SLOTS_Y = 52;
++   private static final int SLOTS_DY = 50;
++   private static final int WIDTH = 164;
++   private static final int HEIGHT = 90;
+ 
+    public QuestRewardCategory() {
+       super(GensokyoLegacy.loc("quest"), (Class)Wrappers.cast(Holder.class));
+    }
+ 
+    public QuestRewardCategory init(IGuiHelper helper) {
+-      this.background = helper.createBlankDrawable(124, 74);
++      this.background = helper.createBlankDrawable(164, 90);
+       this.icon = helper.createDrawableItemStack(GLItems.MAGIC_BOOK.asStack());
+       return this;
+    }
+@@ -53,31 +71,49 @@
+    public void setRecipe(IRecipeLayoutBuilder builder, Holder<Quest> recipe, IFocusGroup focuses) {
+       int index = 0;
+ 
+-      for (LootDrop drop : rewardDrops((Quest)recipe.m_203334_())) {
++      for (QuestRewardCategory.Slot slot : reward(recipe).slots()) {
+          if (index == 6) {
+             break;
+          }
+ 
+-         ((IRecipeSlotBuilder)GLJeiUtil.plainSlot(builder, RecipeIngredientRole.OUTPUT, GLJeiUtil.gridX(index, 3), GLJeiUtil.gridY(index, 3))
+-               .addItemStack(drop.slotStack()))
+-            .addRichTooltipCallback((view, tooltip) -> tooltip.add(drop.countText()));
++         IRecipeSlotBuilder displayed = (IRecipeSlotBuilder)GLJeiUtil.plainSlot(
++               builder, RecipeIngredientRole.OUTPUT, GLJeiUtil.gridX(index, 3), GLJeiUtil.gridY(index, 3) + 50
++            )
++            .addItemStack(slot.stack());
++         if (slot.note() != null || slot.count() != null) {
++            displayed.addRichTooltipCallback((view, tooltip) -> {
++               if (slot.note() != null) {
++                  tooltip.add(slot.note());
++               }
++
++               if (slot.count() != null) {
++                  tooltip.add(slot.count());
++               }
++            });
++         }
++
+          index++;
+       }
+    }
+ 
+    public void createRecipeExtras(IRecipeExtrasBuilder builder, Holder<Quest> recipe, IFocusGroup focuses) {
+       Quest quest = (Quest)recipe.m_203334_();
+-      GLJeiUtil.text(builder, Component.m_237115_(quest.title()).m_130940_(ChatFormatting.UNDERLINE), 2, 42, 120, 20);
+-      GLJeiUtil.text(builder, quest.character().m_20676_(), 2, 62, 120, 10);
++      QuestRewardCategory.Reward reward = reward(recipe);
++      GLJeiUtil.text(builder, quest.character().m_20676_(), 2, 2, 160, 10);
++      GLJeiUtil.text(builder, Component.m_237115_(quest.title()).m_130940_(ChatFormatting.UNDERLINE), 2, 12, 160, 20);
++      if (!reward.slots().isEmpty()) {
++         GLJeiUtil.text(builder, ruleText(reward.rule()), 2, 32, 160, 20);
++      }
++
+       int index = 0;
+ 
+-      for (LootDrop drop : rewardDrops(quest)) {
++      for (QuestRewardCategory.Slot slot : reward.slots()) {
+          if (index == 6) {
+             break;
+          }
+ 
+-         if (!drop.certain()) {
+-            GLJeiUtil.countText(builder, drop.countText(), GLJeiUtil.gridX(index, 3), GLJeiUtil.gridY(index, 3));
++         if (slot.count() != null) {
++            GLJeiUtil.countText(builder, slot.count(), GLJeiUtil.gridX(index, 3), GLJeiUtil.gridY(index, 3) + 50);
+          }
+ 
+          index++;
+@@ -94,27 +130,15 @@
+          tooltip.add(reward.getDesc());
+       }
+ 
+-      List<LootDrop> drops = rewardDrops(quest);
+-      if (drops.size() > 6) {
+-         tooltip.add(GLLang.JeiExtra.MORE.get(new Object[]{drops.size() - 6}));
++      List<QuestRewardCategory.Slot> slots = reward(recipe).slots();
++      if (slots.size() > 6) {
++         tooltip.add(GLLang.JeiExtra.MORE.get(new Object[]{slots.size() - 6}));
+       }
+    }
+ 
+    @Nullable
+    public ResourceLocation getRegistryName(Holder<Quest> recipe) {
+       return recipe.m_203543_().map(e -> e.m_135782_()).orElse(null);
+-   }
+-
+-   private static List<LootDrop> rewardDrops(Quest quest) {
+-      List<LootDrop> list = new ArrayList<>();
+-
+-      for (QuestReward<?> reward : quest.rewards()) {
+-         if (reward instanceof LootTableReward loot) {
+-            list.addAll(QuestLootToClient.ClientHandler.get(loot.table()));
+-         }
+-      }
+-
+-      return list;
+    }
+ 
+    public static boolean hasItemReward(Holder<Quest> quest) {
+@@ -124,6 +148,152 @@
+          }
+       }
+ 
+-      return false;
++      return !dialogRewards((Quest)quest.m_203334_()).isEmpty();
++   }
++
++   private static QuestRewardCategory.Reward reward(Holder<Quest> holder) {
++      List<QuestRewardCategory.Group> groups = new ArrayList<>();
++      QuestLoot loot = holder.m_203543_()
++         .map(e -> QuestLootToClient.ClientHandler.get(e.m_135782_()))
++         .orElseGet(() -> new QuestLoot(RewardRule.MIXED, new ArrayList<>()));
++      if (!loot.drops().isEmpty()) {
++         groups.add(lootGroup(loot));
++      }
++
++      groups.addAll(dialogRewards((Quest)holder.m_203334_()));
++      List<QuestRewardCategory.Slot> slots = new ArrayList<>();
++
++      for (QuestRewardCategory.Group group : groups) {
++         slots.addAll(group.slots());
++      }
++
++      RewardRule rule = groups.isEmpty() ? RewardRule.MIXED : RewardRule.combine(groups.stream().map(QuestRewardCategory.Group::rule).toList());
++      return new QuestRewardCategory.Reward(rule, slots);
++   }
++
++   private static QuestRewardCategory.Group lootGroup(QuestLoot loot) {
++      List<QuestRewardCategory.Slot> slots = new ArrayList<>();
++
++      for (LootDrop drop : loot.drops()) {
++         slots.add(new QuestRewardCategory.Slot(drop.slotStack(), drop.certain() ? null : drop.countText(), null));
++      }
++
++      return new QuestRewardCategory.Group(loot.rule(), slots);
++   }
++
++   private static List<QuestRewardCategory.Group> dialogRewards(Quest quest) {
++      List<QuestRewardCategory.Group> groups = new ArrayList<>();
++      Set<Holder<Dialog>> seen = Collections.newSetFromMap(new IdentityHashMap<>());
++      collectRoot(quest.completionDialog(), groups, seen);
++      return groups;
++   }
++
++   private static void collectRoot(DialogOption<?> option, List<QuestRewardCategory.Group> groups, Set<Holder<Dialog>> seen) {
++      List<QuestRewardCategory.Slot> slots = new ArrayList<>();
++      int granting = 0;
++
++      for (OptionResult result : results(option)) {
++         int before = slots.size();
++         addActions(result.actions(), option.display(), slots);
++         if (slots.size() > before) {
++            granting++;
++         }
++      }
++
++      if (!slots.isEmpty()) {
++         groups.add(new QuestRewardCategory.Group(granting > 1 ? RewardRule.MIXED : RewardRule.ALL, slots));
++      }
++
++      for (OptionResult resultx : results(option)) {
++         resultx.next().ifPresent(next -> {
++            if (seen.add((Holder<Dialog>)next)) {
++               collectDialog((Dialog)next.m_203334_(), groups, seen);
++            }
++         });
++      }
++   }
++
++   private static void collectDialog(Dialog dialog, List<QuestRewardCategory.Group> groups, Set<Holder<Dialog>> seen) {
++      List<QuestRewardCategory.Slot> slots = new ArrayList<>();
++      int branches = 0;
++      boolean bundle = false;
++      boolean conditional = false;
++
++      for (DialogOption<?> option : dialog.options()) {
++         List<? extends OptionResult> results = results(option);
++         int granting = 0;
++
++         for (OptionResult result : results) {
++            int before = slots.size();
++            addActions(result.actions(), option.display(), slots);
++            if (slots.size() > before) {
++               granting++;
++               if (slots.size() - before > 1) {
++                  bundle = true;
++               }
++            }
++         }
++
++         if (granting > 0) {
++            branches++;
++         }
++
++         if (granting > 1) {
++            conditional = true;
++         }
++      }
++
++      if (!slots.isEmpty()) {
++         RewardRule rule = conditional ? RewardRule.MIXED : (branches <= 1 ? RewardRule.ALL : (bundle ? RewardRule.MIXED : RewardRule.CHOICE));
++         groups.add(new QuestRewardCategory.Group(rule, slots));
++      }
++
++      for (DialogOption<?> option : dialog.options()) {
++         for (OptionResult resultx : results(option)) {
++            resultx.next().ifPresent(next -> {
++               if (seen.add((Holder<Dialog>)next)) {
++                  collectDialog((Dialog)next.m_203334_(), groups, seen);
++               }
++            });
++         }
++      }
++   }
++
++   private static void addActions(List<DialogAction<?>> actions, Component label, List<QuestRewardCategory.Slot> out) {
++      for (DialogAction<?> action : actions) {
++         if (action instanceof GiveItemAction give) {
++            out.add(new QuestRewardCategory.Slot(new ItemStack(give.item(), give.count()), null, label));
++         }
++      }
++   }
++
++   private static List<? extends OptionResult> results(DialogOption<?> option) {
++      if (option instanceof SimpleDialogOption simple) {
++         return List.of(simple);
++      } else if (option instanceof GroupDialogOption group) {
++         return List.of(group);
++      } else if (option instanceof ConditionalDialogOption conditional) {
++         return conditional.entries();
++      } else {
++         return option instanceof RandomDialogOption random ? random.entries() : List.of();
++      }
++   }
++
++   private static Component ruleText(RewardRule rule) {
++      return switch (rule) {
++         case ALL -> GLLang.JeiExtra.REWARD_ALL.get(new Object[0]);
++         case RANDOM -> GLLang.JeiExtra.REWARD_RANDOM.get(new Object[0]);
++         case CHOICE -> GLLang.JeiExtra.REWARD_CHOICE.get(new Object[0]);
++         case MIXED -> GLLang.JeiExtra.REWARD_MIXED.get(new Object[0]);
++      };
++   }
++
++   private static record Group(RewardRule rule, List<QuestRewardCategory.Slot> slots) {
++   }
++
++   private static record Reward(RewardRule rule, List<QuestRewardCategory.Slot> slots) {
++   }
++
++   private static record Slot(ItemStack stack, @Nullable Component count, @Nullable Component note) {
+    }
+ }

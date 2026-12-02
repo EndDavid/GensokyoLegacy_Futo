@@ -1,0 +1,22 @@
+--- old
++++ new
+@@ -95,19 +95,6 @@
+       return ans;
+    }
+ 
+-   public static boolean attracts(RegistryAccess access, Level level, BlockPos pos, BlockState state) {
+-      PartyFood override = PartyFood.of(access, state);
+-
+-      for (FoodResult result : results(level, pos, state)) {
+-         if (result.valid()) {
+-            int per = override != null ? clamp(override.appeal()) : result.appeal();
+-            return per > 0;
+-         }
+-      }
+-
+-      return false;
+-   }
+-
+    public static int appealPerServe(RegistryAccess access, Level level, BlockPos pos, BlockState state) {
+       int[] totals = totals(access, level, pos, state);
+       return totals[0] <= 0 ? 0 : totals[1] / totals[0];

@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -11,5 +11,7 @@
+    VISITING,
+    FLEEING,
+    PARTYING,
+-   NAPPING;
++   NAPPING,
++   PLAYING,
++   TRADING;
+ }

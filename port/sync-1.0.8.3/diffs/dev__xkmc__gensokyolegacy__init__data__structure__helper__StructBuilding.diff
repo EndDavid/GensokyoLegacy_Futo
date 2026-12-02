@@ -1,0 +1,17 @@
+--- old
++++ new
+@@ -20,6 +20,14 @@
+ 
+    void registerStructure(BootstapContext<Structure> var1, ResourceLocation var2, Named<Biome> var3, SetContext var4);
+ 
++   default Role role() {
++      return Role.PRIMARY;
++   }
++
++   default int safetyRadius() {
++      return 0;
++   }
++
+    static Holder<StructureSet> setRef(SetContext set) {
+       return new DataGenHolder<>(ResourceKey.m_135785_(Registries.f_256998_, set.set()), null);
+    }

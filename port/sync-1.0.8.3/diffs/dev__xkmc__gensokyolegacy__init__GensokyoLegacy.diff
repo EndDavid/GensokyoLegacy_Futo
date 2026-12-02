@@ -1,0 +1,62 @@
+--- old
++++ new
+@@ -15,6 +15,8 @@
+ import dev.xkmc.gensokyolegacy.content.entity.misc.HexBrewBottleEntity;
+ import dev.xkmc.gensokyolegacy.content.item.anchor.AnchorSelectionListener;
+ import dev.xkmc.gensokyolegacy.content.item.dagger.DaggerGloveSelectionListener;
++import dev.xkmc.gensokyolegacy.content.item.debug.InteriorWandSelectionListener;
++import dev.xkmc.gensokyolegacy.content.item.devil.DevilScrollSelectionListener;
+ import dev.xkmc.gensokyolegacy.content.item.ghost.YuyukoFanSelectionListener;
+ import dev.xkmc.gensokyolegacy.content.item.glove.DollGloveSelectionListener;
+ import dev.xkmc.gensokyolegacy.content.item.hexbrew.HexBrew;
+@@ -35,6 +37,7 @@
+ import dev.xkmc.gensokyolegacy.init.data.biome.GLBiomeModifierGen;
+ import dev.xkmc.gensokyolegacy.init.data.biome.GLOverworldRegion;
+ import dev.xkmc.gensokyolegacy.init.data.loot.GLGLMProvider;
++import dev.xkmc.gensokyolegacy.init.data.loot.GiftBoxLootGen;
+ import dev.xkmc.gensokyolegacy.init.data.loot.GiftLootGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.AliceQDGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.CirnoQDGen;
+@@ -42,6 +45,8 @@
+ import dev.xkmc.gensokyolegacy.init.data.rpg.MarisaQDGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.MinamitsuQDGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.MorichikaQDGen;
++import dev.xkmc.gensokyolegacy.init.data.rpg.NazrinQDGen;
++import dev.xkmc.gensokyolegacy.init.data.rpg.NitoriQDGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.QuestDialogData;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.ReimuQDGen;
+ import dev.xkmc.gensokyolegacy.init.data.rpg.SakuyaQDGen;
+@@ -149,7 +154,9 @@
+          DollGloveSelectionListener.register();
+          DaggerGloveSelectionListener.register();
+          YuyukoFanSelectionListener.register();
++         InteriorWandSelectionListener.register();
+          AnchorSelectionListener.register();
++         DevilScrollSelectionListener.register();
+          CooldownRates.register(new LivelySource());
+          ProjectileDispenser.register((ItemLike)GLItems.FROZEN_FROG_COLD.get(), ProjectileDispenser.thrown(FrozenFrog::new));
+          ProjectileDispenser.register((ItemLike)GLItems.FROZEN_FROG_WARM.get(), ProjectileDispenser.thrown(FrozenFrog::new));
+@@ -177,6 +184,7 @@
+       REGISTRATE.addDataGenerator(ProviderType.RECIPE, GLRecipeGen::genRecipe);
+       REGISTRATE.addDataGenerator(ProviderType.LOOT, GLStructureLootGen::genLoot);
+       REGISTRATE.addDataGenerator(ProviderType.LOOT, GiftLootGen::genLoot);
++      REGISTRATE.addDataGenerator(ProviderType.LOOT, GiftBoxLootGen::genLoot);
+       REGISTRATE.addDataGenerator(ProviderType.ADVANCEMENT, GLAdvGen::genAdv);
+       REGISTRATE.addDataGenerator(ProviderType.LANG, GLLang::genLang);
+       DataGenerator gen = event.getGenerator();
+@@ -197,9 +205,13 @@
+       CirnoQDGen cirno = new CirnoQDGen();
+       YuyukoQDGen yuyuko = new YuyukoQDGen();
+       MinamitsuQDGen minamitsu = new MinamitsuQDGen();
++      NazrinQDGen nazrin = new NazrinQDGen();
++      NitoriQDGen nitori = new NitoriQDGen();
+       GiftQDGen gift = new GiftQDGen();
+-      QuestDialogData.build(init, reimu, marisa, morichika, alice, sakuya, suika, cirno, yuyuko, minamitsu, gift);
+-      gen.addProvider(event.includeServer(), new GLConfigGen(gen, reimu, marisa, morichika, alice, sakuya, suika, cirno, yuyuko, minamitsu, gift));
++      QuestDialogData.build(init, reimu, marisa, morichika, alice, sakuya, suika, cirno, yuyuko, minamitsu, nazrin, nitori, gift);
++      gen.addProvider(
++         event.includeServer(), new GLConfigGen(gen, reimu, marisa, morichika, alice, sakuya, suika, cirno, yuyuko, minamitsu, nazrin, nitori, gift)
++      );
+       gen.addProvider(event.includeServer(), new GLGLMProvider(out));
+       gen.addProvider(event.includeServer(), new GLSlotGen(out, helper, event.getLookupProvider()));
+       GLDatapackProvider dynamic = new GLDatapackProvider(

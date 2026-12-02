@@ -1,0 +1,61 @@
+--- old
++++ new
+@@ -67,9 +67,9 @@
+             return false;
+          }, range * range);
+          if (hit != null && !(from.m_82554_(hit.m_82450_()) > blockDist)) {
+-            UUID target = hit.m_82443_().m_20148_();
+-            ENTRIES.put(stack.m_41720_(), new GloveTargetCache.Entry(target, System.currentTimeMillis()));
+-            GensokyoLegacy.HANDLER.toServer(new GloveTargetPacket(stack.m_41720_(), target));
++            Entity target = hit.m_82443_();
++            ENTRIES.put(stack.m_41720_(), new GloveTargetCache.Entry(target.m_20148_(), target.m_19879_(), System.currentTimeMillis()));
++            GensokyoLegacy.HANDLER.toServer(new GloveTargetPacket(stack.m_41720_(), target.m_20148_()));
+          }
+       }
+    }
+@@ -111,6 +111,37 @@
+    }
+ 
+    @Nullable
++   public static LivingEntity clientTarget(ItemStack stack) {
++      if (stack.m_41720_() instanceof GloveTargeting glove) {
++         GloveTargetCache.Entry entry = ENTRIES.get(stack.m_41720_());
++         if (entry != null && entry.target != null) {
++            if (System.currentTimeMillis() - entry.time >= glove.targetTtl() * 50L) {
++               return null;
++            } else {
++               Minecraft mc = Minecraft.m_91087_();
++               if (mc.f_91074_ != null && mc.f_91073_ != null) {
++                  if (mc.f_91073_.m_6815_(entry.id) instanceof LivingEntity living) {
++                     if (living.m_6084_() && living.m_20148_().equals(entry.target)) {
++                        return (double)mc.f_91074_.m_20270_(living) > glove.targetRange() ? null : living;
++                     } else {
++                        return null;
++                     }
++                  } else {
++                     return null;
++                  }
++               } else {
++                  return null;
++               }
++            }
++         } else {
++            return null;
++         }
++      } else {
++         return null;
++      }
++   }
++
++   @Nullable
+    public static Integer hoverColor(@Nullable Entity entity) {
+       ItemStack stack = markedStack(entity);
+       return stack == null ? null : ((GloveTargeting)stack.m_41720_()).targetGlow(stack);
+@@ -120,6 +151,6 @@
+       return markedStack(entity) != null;
+    }
+ 
+-   private static record Entry(@Nullable UUID target, long time) {
++   private static record Entry(@Nullable UUID target, int id, long time) {
+    }
+ }

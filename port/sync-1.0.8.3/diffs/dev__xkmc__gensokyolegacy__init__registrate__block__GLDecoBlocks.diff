@@ -1,0 +1,121 @@
+--- old
++++ new
+@@ -3,6 +3,7 @@
+ import com.tterrag.registrate.builders.BlockBuilder;
+ import com.tterrag.registrate.providers.DataGenContext;
+ import com.tterrag.registrate.providers.RegistrateRecipeProvider;
++import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
+ import com.tterrag.registrate.util.DataIngredient;
+ import com.tterrag.registrate.util.entry.BlockEntry;
+ import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+@@ -13,6 +14,10 @@
+ import dev.xkmc.gensokyolegacy.content.block.deco.door.SlidingDoor;
+ import dev.xkmc.gensokyolegacy.content.block.deco.door.SlidingDoorJsons;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.MyourenFenceBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.PlaqueBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.PlaqueItem;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.ScrollBlock;
++import dev.xkmc.gensokyolegacy.content.block.deco.misc.ScrollPile;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.TatamiBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.WroughtIronBarsBlock;
+ import dev.xkmc.gensokyolegacy.content.block.deco.misc.WroughtIronPillarBlock;
+@@ -62,6 +67,7 @@
+ import net.minecraft.world.level.block.SlabBlock;
+ import net.minecraft.world.level.block.SoundType;
+ import net.minecraft.world.level.block.StairBlock;
++import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
+ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+ import net.minecraft.world.level.material.MapColor;
+@@ -82,6 +88,15 @@
+    public static final BlockEntry<DelegateBlock> STURDY_TEDDY_BEAR;
+    public static final BlockEntry<DelegateBlock> CUSHION;
+    public static final BlockEntry<DelegateBlock> SCARLET_CHAIR;
++   public static final BlockEntry<DelegateBlock> LOCUST_PLAQUE;
++   public static final BlockEntry<DelegateBlock> SCROLL_EMPTY;
++   public static final BlockEntry<DelegateBlock> SCROLL_CLOUD;
++   public static final BlockEntry<DelegateBlock> SCROLL_BISHAMONTEN;
++   public static final BlockEntry<DelegateBlock> SCROLL_SUN;
++   public static final BlockEntry<DelegateBlock> SCROLL_TEMPLE;
++   public static final BlockEntry<DelegateBlock> SCROLL_TEXT;
++   public static final BlockEntry<DelegateBlock> SCROLL_PILE;
++   public static final BlockEntry<DelegateBlock> GREEN_SCROLL_PILE;
+    public static final BlockEntry<DelegateBlock> MYOUREN_FENCE;
+    public static final BlockEntry<WroughtIronBarsBlock> WROUGHT_IRON_BARS;
+    public static final BlockEntry<WroughtIronPillarBlock> WROUGHT_IRON_PILLAR;
+@@ -93,6 +108,41 @@
+    public static final GLDecoBlocks.BrickSet MYOUREN_BRICK_SET;
+ 
+    public static void register() {
++   }
++
++   private static BlockEntry<DelegateBlock> registerScroll(L2Registrate reg, String id, String name) {
++      return ((BlockBuilder)reg.block(
++               id, p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new DoubleBlockImpl(), new ScrollBlock()})
++            )
++            .properties(p -> p.m_284180_(MapColor.f_283761_).m_60978_(0.5F).m_60918_(SoundType.f_56736_).m_60955_())
++            .lang(name)
++            .blockstate((ctx, pvd) -> ScrollBlock.buildStates((Block)ctx.get(), pvd, ctx.getName()))
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item()
++            .model((ctx, pvd) -> ScrollBlock.genItemModel(pvd, ctx.getName()))
++            .build())
++         .loot(ScrollBlock::genLoot)
++         .register();
++   }
++
++   private static BlockEntry<DelegateBlock> registerScrollPile(L2Registrate reg, String id, String name) {
++      return ((BlockBuilder)reg.block(id, ScrollPile::create)
++            .properties(
++               p -> p.m_284180_(MapColor.f_283761_)
++                     .m_60978_(0.0F)
++                     .m_60918_(SoundType.f_56736_)
++                     .m_60955_()
++                     .m_222979_(OffsetType.XZ)
++                     .m_278166_(PushReaction.DESTROY)
++                     .m_60988_()
++            )
++            .lang(name)
++            .blockstate(ScrollPile::buildStates)
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item()
++            .build())
++         .loot(RegistrateBlockLootTables::m_245724_)
++         .register();
+    }
+ 
+    static {
+@@ -116,6 +166,7 @@
+             .properties(p -> p.m_41497_(Rarity.RARE))
+             .model((ctx, pvd) -> pvd.generated(ctx, new ResourceLocation[]{pvd.modLoc("item/gift/" + ctx.getName())}))
+             .tag(new TagKey[]{GLTagGen.MORICHIKA_OFFERS})
++            .tag(new TagKey[]{GLTagGen.MORICHIKA_GIFTS})
+             .tab(ResourceKey.m_135785_(Registries.f_279569_, GensokyoLegacy.loc("ingredients")))
+             .build())
+          .register();
+@@ -323,6 +374,25 @@
+             .register();
+       }
+ 
++      LOCUST_PLAQUE = ((BlockBuilder)reg.block(
++               "locust_plaque", p -> DelegateBlock.newBaseBlock(p, new BlockMethod[]{BlockTemplates.HORIZONTAL, new DoubleBlockImpl(), new PlaqueBlock()})
++            )
++            .properties(p -> p.m_284180_(MapColor.f_283889_).m_60978_(1.0F).m_60918_(SoundType.f_56736_).m_60955_())
++            .blockstate((ctx, pvd) -> PlaqueBlock.buildStates((Block)ctx.get(), pvd, ctx.getName()))
++            .tag(new TagKey[]{BlockTags.f_144280_})
++            .item(PlaqueItem::new)
++            .model((ctx, pvd) -> PlaqueBlock.genItemModel(pvd, ctx.getName()))
++            .build())
++         .loot(PlaqueBlock::genLoot)
++         .register();
++      SCROLL_EMPTY = registerScroll(reg, "scroll_empty", "Empty Scroll");
++      SCROLL_CLOUD = registerScroll(reg, "scroll_cloud", "Cloud Scroll");
++      SCROLL_BISHAMONTEN = registerScroll(reg, "scroll_bishamonten", "Bishamonten Scroll");
++      SCROLL_SUN = registerScroll(reg, "scroll_sun", "Sun Scroll");
++      SCROLL_TEMPLE = registerScroll(reg, "scroll_temple", "Temple Scroll");
++      SCROLL_TEXT = registerScroll(reg, "scroll_text", "Text Scroll");
++      SCROLL_PILE = registerScrollPile(reg, "scroll_pile", "Scroll Pile");
++      GREEN_SCROLL_PILE = registerScrollPile(reg, "green_scroll_pile", "Green Scroll Pile");
+       SCARLET_CHAIR = ((BlockBuilder)reg.block(
+                "wooden_large_chair_scarlet_devil_mansion",
+                p -> ISeatableBlock.of(

@@ -1,0 +1,14 @@
+--- old
++++ new
+@@ -76,6 +76,11 @@
+    protected void m_8024_() {
+       super.m_8024_();
+       this.m_6274_().m_21865_((ServerLevel)this.m_9236_(), (LivingEntity)Wrappers.cast(this));
++      boolean playing = this.getActivity() == Activity.f_37981_;
++      if (this.getFlag(YoukaiFlags.PLAYING) != playing) {
++         this.setFlag(YoukaiFlags.PLAYING, playing);
++      }
++
+       if (this.m_5803_() && this.getActivity() != Activity.f_37982_) {
+          this.m_5796_();
+       }

@@ -1,0 +1,30 @@
+--- old
++++ new
+@@ -1,6 +1,10 @@
+ package dev.xkmc.gensokyolegacy.content.rpg.handle;
+ 
++import dev.xkmc.gensokyolegacy.content.entity.behavior.module.TalkModule;
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.YoukaiEntity;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.GeoYoukaiAnim;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiAnim;
++import dev.xkmc.gensokyolegacy.content.entity.youkai.impl.YoukaiFlags;
+ import dev.xkmc.gensokyolegacy.content.rpg.core.DialogConfig;
+ import dev.xkmc.gensokyolegacy.content.rpg.quest.Quest;
+ import dev.xkmc.gensokyolegacy.content.ui.trade.TradeProvider;
+@@ -20,7 +24,15 @@
+ 
+    @Override
+    public void open(ServerPlayer sp, YoukaiEntity character) {
+-      TradeProvider.open(sp, character);
++      character.setFlag(YoukaiFlags.TRADING, true);
++      YoukaiAnim.SHOP_START.play(character);
++      int delay = character instanceof GeoYoukaiAnim anim ? anim.tradeIntroTicks() : 0;
++      TalkModule talk = character.getModule(TalkModule.class).orElse(null);
++      if (delay > 0 && talk != null && talk.delayTrade(sp, delay)) {
++         talk.closeDialog();
++      } else {
++         TradeProvider.open(sp, character);
++      }
+    }
+ 
+    @Override

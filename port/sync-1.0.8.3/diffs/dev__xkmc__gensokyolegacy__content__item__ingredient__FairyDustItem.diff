@@ -1,0 +1,82 @@
+--- old
++++ new
+@@ -11,6 +11,7 @@
+ import net.minecraft.world.InteractionResult;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.item.Item;
++import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.Item.Properties;
+ import net.minecraft.world.item.context.UseOnContext;
+ import net.minecraft.world.level.block.Blocks;
+@@ -19,10 +20,9 @@
+ import net.minecraft.world.phys.Vec3;
+ 
+ public class FairyDustItem extends Item {
+-   public static final int SEARCH_RADIUS = 50;
+    public static final int COOLDOWN_TICKS = 40;
+    public static final int DUST_COLOR = 10013869;
+-   private static final DustParticleOptions DUST = new DustParticleOptions(Vec3.m_82501_(10013869).m_252839_(), 1.0F);
++   static final DustParticleOptions DUST = new DustParticleOptions(Vec3.m_82501_(10013869).m_252839_(), 1.0F);
+    private static final double RAY_STEP = 1.5;
+    private static final int RAY_PER_STEP = 5;
+    private static final double RAY_SPREAD = 0.5;
+@@ -50,20 +50,23 @@
+                player.m_36335_().m_41524_(this, 40);
+             }
+ 
+-            player.m_36246_(Stats.f_12982_.m_12902_(this));
+             if (ctx.m_43725_() instanceof ServerLevel sl) {
+-               Vec3 var8 = clicked.m_252807_();
+-               BlockPos found = sl.m_215011_(targetTag(state), clicked, 50, false);
+-               if (found == null) {
+-                  scatter(sl, var8, sl.f_46441_);
++               if (FairyDustSearch.isBusy(player)) {
++                  return InteractionResult.SUCCESS;
+                } else {
+-                  castRay(sl, var8, Vec3.m_82539_(found));
+-                  if (!player.m_150110_().f_35937_) {
++                  player.m_36246_(Stats.f_12982_.m_12902_(this));
++                  ItemStack refund = ctx.m_43722_().m_255036_(1);
++                  boolean consume = !player.m_150110_().f_35937_;
++                  if (consume) {
+                      ctx.m_43722_().m_41774_(1);
+                   }
++
++                  if (!FairyDustSearch.start(sl, clicked, targetTag(state), refund, consume, player.m_20148_()) && consume && !player.m_36356_(refund)) {
++                     player.m_36176_(refund, false);
++                  }
++
++                  return InteractionResult.SUCCESS;
+                }
+-
+-               return InteractionResult.SUCCESS;
+             } else {
+                return InteractionResult.SUCCESS;
+             }
+@@ -78,6 +81,8 @@
+          return GLStructureTagGen.MARISA_HOUSE_STRUCTURE;
+       } else if (state.m_60713_(Blocks.f_50121_)) {
+          return GLStructureTagGen.MORICHIKA_SHOP_STRUCTURE;
++      } else if (state.m_60713_(Blocks.f_50115_)) {
++         return GLStructureTagGen.MYOUREN_TEMPLE_STRUCTURE;
+       } else {
+          return !state.m_60713_(Blocks.f_50116_) && !state.m_60713_(Blocks.f_50117_) && !state.m_60713_(Blocks.f_50118_) && !state.m_60713_(Blocks.f_50119_)
+             ? GLStructureTagGen.CHARACTER_HOMES
+@@ -85,7 +90,7 @@
+       }
+    }
+ 
+-   private static void castRay(ServerLevel sl, Vec3 from, Vec3 to) {
++   static void castRay(ServerLevel sl, Vec3 from, Vec3 to) {
+       if (to.m_7098_() < from.m_7098_()) {
+          to = new Vec3(to.f_82479_, from.f_82480_, to.f_82481_);
+       }
+@@ -102,7 +107,7 @@
+       }
+    }
+ 
+-   private static void scatter(ServerLevel sl, Vec3 at, RandomSource rand) {
++   static void scatter(ServerLevel sl, Vec3 at, RandomSource rand) {
+       for (int i = 0; i < 24; i++) {
+          Vec3 dir = new Vec3(rand.m_188583_(), rand.m_188583_(), rand.m_188583_()).m_82541_();
+          Vec3 puff = at.m_82549_(dir.m_82490_(1.1));

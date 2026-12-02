@@ -1,0 +1,54 @@
+--- old
++++ new
+@@ -1,24 +1,27 @@
+ package dev.xkmc.gensokyolegacy.content.entity.dolls.impl;
+ 
+-import dev.xkmc.gensokyolegacy.content.entity.dolls.DollEntity;
+ import net.minecraft.Util;
+ import org.jetbrains.annotations.Nullable;
+ import org.joml.Matrix4f;
+ import org.joml.Quaternionf;
+ import org.joml.Vector3f;
++import software.bernie.geckolib.animatable.GeoEntity;
+ import software.bernie.geckolib.core.animation.AnimationController;
++import software.bernie.geckolib.core.animation.RawAnimation;
++import software.bernie.geckolib.core.animation.AnimationController.AnimationStateHandler;
+ import software.bernie.geckolib.core.animation.AnimationController.State;
+ 
+-public class DollOneShotController extends AnimationController<DollEntity> {
++public class DollOneShotController<T extends GeoEntity> extends AnimationController<T> {
+    private static final long SPEAR_DELAY_MILLIS = 100L;
+-   private boolean attackTriggered;
++   private final RawAnimation attackAnimation;
+    private boolean spearParticleReady;
+    private long spearParticleTime;
+    @Nullable
+    private Vector3f spearDirection;
+ 
+-   public DollOneShotController(DollEntity doll) {
+-      super(doll, "one_shot", 3, doll::dollOneShotAnimController);
++   public DollOneShotController(T animatable, RawAnimation attackAnimation, AnimationStateHandler<T> handler) {
++      super(animatable, "one_shot", 3, handler);
++      this.attackAnimation = attackAnimation;
+    }
+ 
+    public boolean tryTriggerAnimation(String animName) {
+@@ -26,8 +29,7 @@
+          return false;
+       } else {
+          this.spearDirection = null;
+-         this.attackTriggered = "attack".equals(animName);
+-         this.spearParticleReady = this.attackTriggered;
++         this.spearParticleReady = this.attackAnimation.equals(this.triggeredAnimation);
+          this.spearParticleTime = Util.m_137550_() + 100L;
+          return true;
+       }
+@@ -35,7 +37,7 @@
+ 
+    @Nullable
+    public Matrix4f stabilizeSpearPose(Matrix4f pose, Vector3f direction) {
+-      if (this.getAnimationState() == State.RUNNING && this.attackTriggered) {
++      if (this.getAnimationState() == State.RUNNING && this.attackAnimation.equals(this.triggeredAnimation)) {
+          if (direction.lengthSquared() < 1.0E-6F) {
+             return null;
+          } else if (this.spearDirection == null) {

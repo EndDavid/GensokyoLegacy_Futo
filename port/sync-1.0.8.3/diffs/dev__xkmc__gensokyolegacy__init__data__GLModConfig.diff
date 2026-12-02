@@ -1,0 +1,34 @@
+--- old
++++ new
+@@ -44,7 +44,11 @@
+       public final IntValue curiosSkillCost;
+       public final IntValue hauntingSkillCost;
+       public final IntValue sealingPotRadius;
++      public final IntValue treasureBasketRadius;
++      public final IntValue treasureBasketExpirySpeed;
+       public final DoubleValue jizoXpRatio;
++      public final IntValue donationEffectDuration;
++      public final IntValue donationRegenDuration;
+       public final IntValue partyScanDistance;
+       public final IntValue partyGuestRadius;
+       public final DoubleValue cooldownMaxRate;
+@@ -64,10 +68,19 @@
+          builder.push("blocks", "Blocks");
+          this.sealingPotRadius = builder.text("Radius in chunks of the area around sealing pot that prevents hostile natural mob spawning")
+             .defineInRange("sealingPotRadius", 4, 1, 8);
++         this.treasureBasketRadius = builder.text("Radius in chunks of the area around a treasure basket that catches expiring items")
++            .defineInRange("treasureBasketRadius", 7, 1, 15);
++         this.treasureBasketExpirySpeed = builder.text(
++               "Ticks an item ages per game tick for each treasure basket covering its chunk; 1 disables the acceleration"
++            )
++            .defineInRange("treasureBasketExpirySpeed", 10, 1, 100);
+          this.jizoXpRatio = builder.text(
+                "Spiritual power a Jizo restores per experience point when it takes one level and the current progress; 0.1 restores 10%"
+             )
+             .defineInRange("jizoXpRatio", 2.0, 0.0, 100.0);
++         this.donationEffectDuration = builder.text("Ticks the effect from a donation box lasts").defineInRange("donationEffectDuration", 3600, 1, 1000000);
++         this.donationRegenDuration = builder.text("Ticks the regeneration III from a donation box lasts")
++            .defineInRange("donationRegenDuration", 200, 1, 1000000);
+          builder.pop();
+          builder.push("party", "Party");
+          this.partyScanDistance = builder.text(

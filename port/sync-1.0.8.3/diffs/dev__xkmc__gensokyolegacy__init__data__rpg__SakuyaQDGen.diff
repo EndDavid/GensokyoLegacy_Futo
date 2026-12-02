@@ -1,0 +1,32 @@
+--- old
++++ new
+@@ -15,7 +15,13 @@
+ public class SakuyaQDGen extends QuestDialogData {
+    public SakuyaQDGen() {
+       this.prefix("sakuya/chat");
+-      this.defaultDialog((EntityType<?>)GLEntities.IZAYOI_SAKUYA.get(), "May I help you?", "Nice to see you here", "Nice stuff. Care to make an offer?");
++      this.defaultDialog(
++         (EntityType<?>)GLEntities.IZAYOI_SAKUYA.get(),
++         "May I help you?",
++         "Nice to see you here",
++         "This time I'm the one being entertained. If you're short-handed, I can teach you how to raise an excellent maid one day.",
++         "Does the Scarlet Devil Mansion sell anything to outsiders?"
++      );
+       this.chats();
+       this.trades();
+    }
+@@ -26,11 +32,11 @@
+          "sakuya/visit_morichika_shop_greet",
+          (EntityType<?>)GLEntities.IZAYOI_SAKUYA.get(),
+          List.of(this.visitingAt(GLStructureGen.MORICHIKA_SHOP)),
+-         this.starterText("greet", "Is it open? I heard this is the only shop in the forest."),
++         this.starterText("greet", "Does the mansion do its shopping here as well?"),
+          this.dialog(
+             "greet",
+-            "It is. I have been here before - Rinnosuke's stock is the only thing in Gensokyo I have no objection to.",
+-            List.of("dialog_talk_01"),
++            "The young lady's requests are sometimes more than an ordinary shop can satisfy. One always finds something worthwhile here, if the goods are unusual.",
++            TALK_ANIMS,
+             new DialogOption[]{this.option("greet/end", "Understood.")}
+          ),
+          1

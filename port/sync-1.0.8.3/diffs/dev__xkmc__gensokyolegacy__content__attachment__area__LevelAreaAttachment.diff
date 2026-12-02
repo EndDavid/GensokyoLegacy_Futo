@@ -1,0 +1,19 @@
+--- old
++++ new
+@@ -15,7 +15,6 @@
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.Level;
+-import net.minecraft.world.level.chunk.ChunkStatus;
+ import net.minecraftforge.common.capabilities.Capability;
+ import net.minecraftforge.common.capabilities.CapabilityManager;
+ import net.minecraftforge.common.capabilities.CapabilityToken;
+@@ -146,8 +145,6 @@
+                         }
+                      }
+                   }
+-               } else {
+-                  level.m_7726_().m_7587_(cpos.f_45578_, cpos.f_45579_, ChunkStatus.f_62326_, false);
+                }
+             }
+          }

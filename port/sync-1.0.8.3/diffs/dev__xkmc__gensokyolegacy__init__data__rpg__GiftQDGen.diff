@@ -1,0 +1,236 @@
+--- old
++++ new
+@@ -17,14 +17,18 @@
+ public class GiftQDGen extends QuestDialogData {
+    public GiftQDGen() {
+       SimpleDialogOption leave = this.giftLeave();
++      List<String> talk05 = List.of(YoukaiAnim.TALK_05.trigger());
++      List<String> talk03 = List.of(YoukaiAnim.TALK_03.trigger());
++      GiftQDGen.Variant talkNeutral = new GiftQDGen.Variant(null, null, TALK_ANIMS);
+       this.pair(
+          "reimu",
+          (EntityType<?>)GLEntities.REIMU.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         talkNeutral,
++         talk05,
+          10,
+          "Why are you giving me things all of a sudden... but I do like it, so I'll keep it.",
+-         null,
++         "Didn't expect a gift. Thanks.",
+          "Ugh, what's this? Take it away, take it away.",
+          "Here — this is a thank-you for the gifts. Don't read anything into it.",
+          "...Thanks. I'll take it, then."
+@@ -33,34 +37,37 @@
+          "marisa",
+          (EntityType<?>)GLEntities.MARISA.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         talkNeutral,
++         TALK_ANIMS,
+          12,
+          "Wow, you really get me. I love this!",
+-         null,
++         "Hehe, thanks! I'll take it, then.",
+          "Er, I just remembered something's on the stove. Hold on to this one, will you?",
+          "Ta-da! I picked this out myself. Hope it's useful!",
+-         "Oh, this is great! Thanks!"
++         "What a surprise!"
+       );
+       this.pair(
+          "morichika",
+          (EntityType<?>)GLEntities.MORICHIKA.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         talkNeutral,
++         TALK_ANIMS,
+          9,
+          "How did you know I liked this? I'll accept your kind offer, then.",
+-         null,
++         "You're too kind — bringing a gift to my shop. I'm quite flattered.",
+          "Er, the shop has no room for this. You take it back, customer.",
+-         "Here, with the establishment's thanks. Do come again.",
++         "Thanks for your patronage lately. I picked this out for you — do come again.",
+          "Thank you. I'll be sure to visit."
+       );
+       this.pair(
+          "alice",
+          (EntityType<?>)GLEntities.ALICE.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         new GiftQDGen.Variant("I'll be sure to come by.", "All right, then.", TALK_ANIMS),
++         talk05,
+          12,
+-         "What a curious thing. I'll keep it — care for some freshly brewed red tea?",
+-         null,
++         "What a curious thing. I'll keep it — you must come try my red tea sometime.",
++         "Thank you for the gift. I'll accept it, then.",
+          "Mm, thank you, but I'm afraid I can't accept this one.",
+          "I've prepared a little something in return. It's not much, but it's yours.",
+          "How thoughtful. Thank you."
+@@ -69,19 +76,20 @@
+          "sakuya",
+          (EntityType<?>)GLEntities.IZAYOI_SAKUYA.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         talkNeutral,
++         TALK_ANIMS,
+          8,
+          "This looks like something the young lady would like. I'll take it.",
+-         null,
++         "I may have no use for it, but I'll accept your kindness all the same.",
+          "I'm sorry, Scarlet Devil Mansion has no use for this. Please keep it.",
+          "Take this, with the young lady's compliments. It is only a small thing.",
+-         "You're very kind. Thank you."
++         "You're too kind."
+       );
+       this.pair(
+          "cirno",
+          (EntityType<?>)GLEntities.CIRNO.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         TALK_ANIMS,
+          10,
+          "You're so nice! I really like this!",
+          "A present? Then I'll take it~",
+@@ -93,7 +101,8 @@
+          "suika",
+          (EntityType<?>)GLEntities.IBUKI_SUIKA.get(),
+          leave,
+-         YoukaiAnim.TALK_01,
++         talkNeutral,
++         TALK_ANIMS,
+          15,
+          "Now you're talking — you know what we like, so I won't be shy about it~",
+          "Looks pretty ordinary, but it's the thought that counts. I'll take it.",
+@@ -105,25 +114,61 @@
+          "yuyuko",
+          (EntityType<?>)GLEntities.SAIGYOUJI_YUYUKO.get(),
+          leave,
+-         YoukaiAnim.TALK_01,
++         TALK_ANIMS,
+          10,
+          "Such a delicate gift. I'm delighted — thank you.",
+          "Another gift? You're too kind. I'll accept it, then.",
+          "I'm sorry, but I can't accept this one.",
+          "This is for you. I hope you'll like it too.",
+-         "(Accept the thank-you gift)"
++         "Thank you, I like it."
+       );
+       this.pair(
+          "minamitsu",
+          (EntityType<?>)GLEntities.MINAMITSU.get(),
+          leave,
+-         YoukaiAnim.TALK_05,
++         TALK_ANIMS,
+          10,
+          "You have a good eye. I'll take it, then.",
+          "A gift? Don't mind if I do.",
+-         "I've no use for this aboard a ship. Keep it.",
+-         "Here — I hauled this up a while back. It's yours.",
++         "I've no use for this. You'd better keep it.",
++         "Here — I hauled this up a while back, it's yours.",
++         "You're too kind."
++      );
++      this.pair(
++         "nue",
++         (EntityType<?>)GLEntities.HOUJUU_NUE.get(),
++         leave,
++         talk03,
++         10,
++         "Thank you. I like this one.",
++         "For me? Thank you.",
++         "This is still too much of a mystery to me. You'd better keep it.",
++         "Take this. Don't ask me where it came from.",
++         "Mm. I'll take it."
++      );
++      this.pair(
++         "nazrin",
++         (EntityType<?>)GLEntities.NAZRIN.get(),
++         leave,
++         talk03,
++         10,
++         "Where did you find this treasure? Are you really giving it to me? You're so kind!",
++         "I can feel the thought behind it. I'll take the gift.",
++         "I don't collect this sort of thing. You'd better keep it for yourself.",
++         "Here — I dug this up on the way. It's yours.",
+          "Thanks. I'll take it."
++      );
++      this.pair(
++         "nitori",
++         (EntityType<?>)GLEntities.KAWASHIRO_NITORI.get(),
++         leave,
++         talk03,
++         10,
++         "Oh! You actually have good taste. I'll take it — thanks!",
++         "For me? Huh. Well, I won't say no.",
++         "What am I supposed to do with this? You keep it.",
++         "Here — I made this myself. Don't tell anyone I gave it away.",
++         "Really? Thanks!"
+       );
+    }
+ 
+@@ -131,7 +176,23 @@
+       String name,
+       EntityType<?> type,
+       SimpleDialogOption leave,
+-      YoukaiAnim talkSlot,
++      List<String> returnAnims,
++      int threshold,
++      String like,
++      @Nullable String neutral,
++      String dislike,
++      String giveBack,
++      String takeIt
++   ) {
++      this.pair(name, type, leave, GiftQDGen.Variant.NONE, returnAnims, threshold, like, neutral, dislike, giveBack, takeIt);
++   }
++
++   private void pair(
++      String name,
++      EntityType<?> type,
++      SimpleDialogOption leave,
++      GiftQDGen.Variant variant,
++      List<String> returnAnims,
+       int threshold,
+       String like,
+       @Nullable String neutral,
+@@ -140,14 +201,17 @@
+       String takeIt
+    ) {
+       this.prefix(name + "/gift");
++      SimpleDialogOption likeLeave = variant.likeLeave() == null ? leave : this.option("like/leave", variant.likeLeave());
++      SimpleDialogOption dislikeLeave = variant.dislikeLeave() == null ? leave : this.option("dislike/leave", variant.dislikeLeave());
++      List<String> neutralAnims = variant.neutralAnims() == null ? List.of(YoukaiAnim.AGREE.trigger()) : variant.neutralAnims();
+       Holder<Dialog> liked = this.namedDialogKey(
+-         "like", this.rawText(name + "/gift/dialog/like", like), List.of(YoukaiAnim.LIKE.trigger()), new DialogOption[]{leave}
++         "like", this.rawText(name + "/gift/dialog/like", like), List.of(YoukaiAnim.LIKE.trigger()), new DialogOption[]{likeLeave}
+       );
+       Holder<Dialog> plain = neutral == null
+          ? liked
+-         : this.namedDialogKey("neutral", this.rawText(name + "/gift/dialog/neutral", neutral), List.of(YoukaiAnim.AGREE.trigger()), new DialogOption[]{leave});
++         : this.namedDialogKey("neutral", this.rawText(name + "/gift/dialog/neutral", neutral), neutralAnims, new DialogOption[]{leave});
+       Holder<Dialog> disliked = this.namedDialogKey(
+-         "dislike", this.rawText(name + "/gift/dialog/dislike", dislike), List.of(YoukaiAnim.DISLIKE.trigger()), new DialogOption[]{leave}
++         "dislike", this.rawText(name + "/gift/dialog/dislike", dislike), List.of(YoukaiAnim.DISLIKE.trigger()), new DialogOption[]{dislikeLeave}
+       );
+       this.overrideChat(
+          name + "/gift",
+@@ -156,7 +220,7 @@
+          this.dialogKey(
+             "return",
+             this.rawText(name + "/gift/dialog/return", giveBack),
+-            List.of(talkSlot.trigger()),
++            returnAnims,
+             new DialogOption[]{this.option("return/take", takeIt, new GiftReturnAction())}
+          )
+       );
+@@ -166,4 +230,8 @@
+    private String tablePath(EntityType<?> type) {
+       return BuiltInRegistries.f_256780_.m_7981_(type).m_135815_();
+    }
++
++   private static record Variant(@Nullable String likeLeave, @Nullable String dislikeLeave, @Nullable List<String> neutralAnims) {
++      private static final GiftQDGen.Variant NONE = new GiftQDGen.Variant(null, null, null);
++   }
+ }

@@ -1,0 +1,22 @@
+--- old
++++ new
+@@ -36,8 +36,11 @@
+    public static final TagKey<Item> HUGE_MUSHROOM = item("huge_mushroom");
+    public static final TagKey<Item> TOUHOU_HAT = item("touhou_hat");
+    public static final TagKey<Item> TALISMAN = item("talisman");
++   public static final TagKey<Item> UFO = item("ufo");
+    public static final TagKey<Item> TALISMAN_PAPERS = item("talisman_papers");
+    public static final TagKey<Item> MORICHIKA_OFFERS = item("morichika_offers");
++   public static final TagKey<Item> WRENCH_REPAIRABLE = item("wrench_repairable");
++   public static final TagKey<Item> MORICHIKA_GIFTS = item("morichika_gifts");
+    public static final TagKey<Item> SPIRITUAL_TOOLS = item("spiritual_tools");
+    public static final TagKey<Item> SPELL_CARD = item("spell_card");
+    public static final TagKey<Item> DEBUG_ITEMS = item("debug_items");
+@@ -126,6 +129,7 @@
+       pvd.addTag(COOKIE_FOOD).m_255245_(Items.f_42572_);
+       pvd.addTag(COOKED_MEAT)
+          .m_255179_(new Item[]{Items.f_42580_, Items.f_42486_, Items.f_42582_, Items.f_42659_, Items.f_42698_, Items.f_42530_, Items.f_42531_});
++      pvd.addTag(WRENCH_REPAIRABLE).m_255179_(new Item[]{Items.f_42713_, Items.f_42740_, Items.f_42523_});
+       addTiles(pvd, TILE_VARIANTS_ITEM);
+       pvd.addTag(WEBSITE_HIDDEN).m_206428_(DEBUG_ITEMS).m_206428_(SPELL_CARD);
+    }

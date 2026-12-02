@@ -1,0 +1,19 @@
+--- old
++++ new
+@@ -22,6 +22,7 @@
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyAttachment;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyFood;
+ import dev.xkmc.gensokyolegacy.content.attachment.party.core.PartyTaste;
++import dev.xkmc.gensokyolegacy.content.block.deco.donation.DonationBoxData;
+ import dev.xkmc.gensokyolegacy.content.block.deco.shelf.MorichikaOfferData;
+ import dev.xkmc.gensokyolegacy.content.item.gift.GiftItemData;
+ import dev.xkmc.gensokyolegacy.content.item.gift.GiftPreference;
+@@ -96,6 +97,8 @@
+       "chunk_misc", ChunkMiscDataAttachment.class, ChunkMiscDataAttachment::new, LevelChunk.class, e -> true
+    );
+    public static final DataMapReg<Block, BedData> BED_DATA = GensokyoLegacy.REG.dataMap("bed_data", Registries.f_256747_, DataMapConfigs.Beds.class);
++   public static final DataMapReg<Block, DonationBoxData> DONATION_DATA = GensokyoLegacy.REG
++      .dataMap("donation_box", Registries.f_256747_, DataMapConfigs.DonationBoxes.class);
+    public static final AttVal.CapVal<LevelChunk, PartyAttachment> PARTY = ATT.entity(
+       "party_data", PartyAttachment.class, PartyAttachment::new, LevelChunk.class, e -> true
+    );

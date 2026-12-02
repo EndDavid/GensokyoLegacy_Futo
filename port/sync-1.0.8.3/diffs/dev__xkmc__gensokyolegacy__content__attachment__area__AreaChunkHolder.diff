@@ -1,0 +1,11 @@
+--- old
++++ new
+@@ -12,7 +12,7 @@
+ public record AreaChunkHolder(ServerLevel level, ChunkPos pos, LevelChunk chunk, ChunkAreaAttachment attachment) {
+    @Nullable
+    public static AreaChunkHolder of(ServerLevel level, ChunkPos pos) {
+-      LevelChunk chunk = level.m_7726_().m_62227_(pos.f_45578_, pos.f_45579_, false);
++      LevelChunk chunk = level.m_7726_().m_7131_(pos.f_45578_, pos.f_45579_);
+       return chunk == null ? null : new AreaChunkHolder(level, pos, chunk, (ChunkAreaAttachment)GLMeta.CHUNK_EFFECT.type().getOrCreate(chunk));
+    }
+ 

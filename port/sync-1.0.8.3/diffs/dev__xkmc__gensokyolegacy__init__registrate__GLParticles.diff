@@ -1,0 +1,19 @@
+--- old
++++ new
+@@ -2,6 +2,7 @@
+ 
+ import dev.xkmc.gensokyolegacy.compat.l2lib.ParticleSupplier;
+ import dev.xkmc.gensokyolegacy.compat.l2lib.Val;
++import dev.xkmc.gensokyolegacy.content.particle.BlackSmokeParticle;
+ import dev.xkmc.gensokyolegacy.content.particle.ButterflyTrailParticle;
+ import dev.xkmc.gensokyolegacy.content.particle.FallingLeafParticle;
+ import dev.xkmc.gensokyolegacy.content.particle.KnifeParticle;
+@@ -14,6 +15,8 @@
+ public class GLParticles {
+    public static final Val<SimpleParticleType> SLEEP = GensokyoLegacy.REGISTRATE
+       .particle("sleep", () -> new SimpleParticleType(false), () -> ParticleSupplier.spriteSet(() -> SleepParticle.Provider::new));
++   public static final Val<SimpleParticleType> BLACK_SMOKE = GensokyoLegacy.REGISTRATE
++      .particle("black_smoke", () -> new SimpleParticleType(false), () -> ParticleSupplier.spriteSet(() -> BlackSmokeParticle.Provider::new));
+    public static final Val<SimpleParticleType> MIASMA = GensokyoLegacy.REGISTRATE
+       .particle("miasma", () -> new SimpleParticleType(false), () -> ParticleSupplier.spriteSet(() -> MiasmaParticle.Provider::new));
+    public static final Val<SimpleParticleType> MIASMA_SMALL = GensokyoLegacy.REGISTRATE

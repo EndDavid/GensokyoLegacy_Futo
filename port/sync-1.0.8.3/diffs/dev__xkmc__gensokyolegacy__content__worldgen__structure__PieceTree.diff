@@ -1,0 +1,94 @@
+--- old
++++ new
+@@ -6,9 +6,12 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
++import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.world.level.levelgen.structure.BoundingBox;
+ import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+ import net.minecraft.world.level.levelgen.structure.pools.JigsawJunction;
++import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
++import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection;
+ 
+ public class PieceTree {
+@@ -108,55 +111,39 @@
+       return this.rigidRoot.get(find(this.rigidId, i));
+    }
+ 
+-   public int rigidGroupCount() {
+-      return this.rigidRoot.size();
+-   }
+-
+-   public int flexGroupCount() {
+-      Set<Integer> seen = new HashSet<>();
+-
+-      for (int i = 0; i < this.pieces.size(); i++) {
+-         if (!this.isRigid(i)) {
+-            seen.add(find(this.flexId, i));
+-         }
+-      }
+-
+-      return seen.size();
+-   }
+-
+-   public String describe() {
+-      StringBuilder sb = new StringBuilder(
+-         "pieces=%d rigidGroups=%d flexGroups=%d".formatted(this.pieces.size(), this.rigidGroupCount(), this.flexGroupCount())
+-      );
+-
+-      for (int i = 0; i < this.pieces.size(); i++) {
+-         BoundingBox b = this.pieces.get(i).m_73547_();
+-         sb.append(
+-            " #%d:%s p=%d g=%d c=(%d,%d)"
+-               .formatted(
+-                  i, this.isRigid(i) ? "R" : "F", this.parent[i], this.groundOf(i), (b.m_162395_() + b.m_162399_()) / 2, (b.m_162398_() + b.m_162401_()) / 2
+-               )
+-         );
+-      }
+-
+-      return sb.toString();
+-   }
+-
+-   public int shiftStartGroupToGround(int spawn) {
+-      if (!this.isRigid(0)) {
++   public int shiftRigidGroupToGround(int piece, int spawn) {
++      if (!this.isRigid(piece)) {
+          return 0;
+       } else {
+-         int delta = spawn - this.groundOf(0);
+-         int startGroup = find(this.rigidId, 0);
++         int delta = spawn - this.groundOf(piece);
++         int group = find(this.rigidId, piece);
+ 
+          for (int i = 0; i < this.pieces.size(); i++) {
+-            if (this.isRigid(i) && find(this.rigidId, i) == startGroup) {
++            if (this.isRigid(i) && find(this.rigidId, i) == group) {
+                this.pieces.get(i).m_6324_(0, delta, 0);
+             }
+          }
+ 
+          return delta;
+       }
++   }
++
++   public int shiftStartGroupToGround(int spawn) {
++      return this.shiftRigidGroupToGround(0, spawn);
++   }
++
++   public static ResourceLocation templateId(StructurePoolElement element) {
++      return element instanceof SinglePoolElement single ? (ResourceLocation)single.f_210411_.left().orElse(null) : null;
++   }
++
++   public int findPiece(ResourceLocation id) {
++      for (int i = 0; i < this.pieces.size(); i++) {
++         if (id.equals(templateId(this.pieces.get(i).m_209918_()))) {
++            return i;
++         }
++      }
++
++      return -1;
+    }
+ 
+    public Collection<Set<Integer>> flexJointGrounds() {

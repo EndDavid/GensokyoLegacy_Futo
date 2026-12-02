@@ -1,0 +1,68 @@
+--- old
++++ new
+@@ -6,20 +6,13 @@
+ import dev.xkmc.gensokyolegacy.content.entity.youkai.renderer.YoukaiHeldItemLayer;
+ import dev.xkmc.gensokyolegacy.content.item.doll.DollSlot;
+ import dev.xkmc.gensokyolegacy.init.registrate.GLItems;
+-import dev.xkmc.gensokyolegacy.init.registrate.GLParticles;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.renderer.MultiBufferSource;
+ import net.minecraft.client.renderer.RenderType;
+-import net.minecraft.client.renderer.entity.ItemRenderer;
+-import net.minecraft.client.resources.model.BakedModel;
+-import net.minecraft.core.particles.ParticleOptions;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+-import net.minecraft.world.phys.Vec3;
+-import net.minecraftforge.client.ForgeHooksClient;
+ import org.jetbrains.annotations.Nullable;
+-import org.joml.Vector3f;
+ import software.bernie.geckolib.cache.object.GeoBone;
+ import software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer;
+ import software.bernie.geckolib.util.RenderUtils;
+@@ -86,23 +79,7 @@
+       poseStack.m_85841_(0.8F, 0.8F, 0.8F);
+       poseStack.m_85837_(0.0, 0.0, -0.2);
+       if (!left && stack.m_150930_((Item)GLItems.DOLL_LANCE.get())) {
+-         DollHeldItemLayer.SpearPose spear = this.spearPose(poseStack, bone, stack, doll, partialTick);
+-         this.dollRenderer.stabilizeSpearPose(doll, poseStack, spear.direction());
+-         if (this.dollRenderer.consumeSpearParticle(doll)) {
+-            spear = this.spearPose(poseStack, bone, stack, doll, partialTick);
+-            Vec3 tip = spear.tip();
+-            Vec3 direction = spear.direction();
+-            doll.m_9236_()
+-               .m_7106_(
+-                  (ParticleOptions)GLParticles.SPEAR.get(),
+-                  tip.f_82479_,
+-                  tip.f_82480_,
+-                  tip.f_82481_,
+-                  direction.f_82479_,
+-                  direction.f_82480_,
+-                  direction.f_82481_
+-               );
+-         }
++         this.dollRenderer.renderLance(doll, poseStack, stack, this.getTransformTypeForStack(bone, stack, doll), partialTick);
+       }
+ 
+       Minecraft.m_91087_()
+@@ -121,19 +98,4 @@
+          );
+       poseStack.m_85849_();
+    }
+-
+-   private DollHeldItemLayer.SpearPose spearPose(PoseStack poseStack, GeoBone bone, ItemStack stack, DollEntity doll, float partialTick) {
+-      poseStack.m_85836_();
+-      ItemRenderer itemRenderer = Minecraft.m_91087_().m_91291_();
+-      BakedModel model = itemRenderer.m_174264_(stack, doll.m_9236_(), doll, doll.m_19879_());
+-      ForgeHooksClient.handleCameraTransforms(poseStack, model, this.getTransformTypeForStack(bone, stack, doll), false);
+-      poseStack.m_252880_(-0.5F, -0.5F, -0.5F);
+-      Vec3 tip = this.dollRenderer.itemPointToWorld(doll, poseStack, new Vector3f(0.5F, 0.15625F, -0.6875F), partialTick);
+-      Vec3 shaft = this.dollRenderer.itemPointToWorld(doll, poseStack, new Vector3f(0.5F, 0.15625F, 1.0625F), partialTick);
+-      poseStack.m_85849_();
+-      return new DollHeldItemLayer.SpearPose(tip, tip.m_82546_(shaft).m_82541_());
+-   }
+-
+-   private static record SpearPose(Vec3 tip, Vec3 direction) {
+-   }
+ }
