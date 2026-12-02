@@ -33,6 +33,15 @@ import net.minecraftforge.common.util.LazyOptional;
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
+import java.util.Collections;
+import java.util.Iterator;
 
 import java.util.List;
 
@@ -173,6 +182,69 @@ public class WaterPistolItem extends DanmakuItem {
 	public void appendHoverText(ItemStack stack, Level level, List<Component> list, TooltipFlag flag) {
 		super.appendHoverText(stack, level, list, flag);
 		list.add(GLLang.ItemCommon.WATER_TANK.get(getWater(stack), CAPACITY));
+	}
+	/**
+	 * Fabric's item fluid storage, the portable counterpart of Forge's item capability. Forge mods
+	 * query the item capability; Fabric mods query {@link FluidStorage#ITEM}. The tank itself is the
+	 * same {@code WATER_PISTOL_TANK} component.
+	 */
+	public static void registerFluidStorage() {
+		FluidStorage.ITEM.registerForItems((stack, context) -> new Storage<FluidVariant>() {
+			@Override
+			public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+				if (resource.getFluid() != Fluids.WATER) return 0;
+				int current = getWater(stack);
+				long amount = Math.min(maxAmount, CAPACITY - current);
+				if (amount <= 0) return 0;
+				transaction.addCloseCallback((tx, result) -> {
+					if (result.wasCommitted()) setWater(stack, (int) (current + amount));
+				});
+				return amount;
+			}
+
+			@Override
+			public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+				if (resource.getFluid() != Fluids.WATER) return 0;
+				int current = getWater(stack);
+				long amount = Math.min(maxAmount, current);
+				if (amount <= 0) return 0;
+				transaction.addCloseCallback((tx, result) -> {
+					if (result.wasCommitted()) setWater(stack, (int) (current - amount));
+				});
+				return amount;
+			}
+
+			@Override
+			public Iterator<StorageView<FluidVariant>> iterator() {
+				Storage<FluidVariant> self = this;
+				return Collections.singletonList((StorageView<FluidVariant>) new StorageView<FluidVariant>() {
+					@Override
+					public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+						return self.extract(resource, maxAmount, transaction);
+					}
+
+					@Override
+					public boolean isResourceBlank() {
+						return getWater(stack) <= 0;
+					}
+
+					@Override
+					public FluidVariant getResource() {
+						return getWater(stack) > 0 ? FluidVariant.of(Fluids.WATER) : FluidVariant.blank();
+					}
+
+					@Override
+					public long getAmount() {
+						return getWater(stack);
+					}
+
+					@Override
+					public long getCapacity() {
+						return CAPACITY;
+					}
+				}).iterator();
+			}
+		}, GLItems.WATER_PISTOL.get());
 	}
 
 }

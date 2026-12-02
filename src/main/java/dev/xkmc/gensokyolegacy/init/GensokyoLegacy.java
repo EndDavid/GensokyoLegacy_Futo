@@ -154,6 +154,7 @@ public class GensokyoLegacy implements net.fabricmc.api.ModInitializer {
 		// Needs the entity types, so it has to run after the registries are flushed; Fabric applies
 		// biome modifications when the server starts, which is later still.
 		dev.xkmc.gensokyolegacy.init.GLBiomeSpawns.register();
+		dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.registerFluidStorage();
 		registerTrinkets();
 		LOGGER.info("worldgen/feature size={} hasTemplate={}", 
 				net.minecraft.core.registries.BuiltInRegistries.FEATURE.size(),

@@ -113,3 +113,17 @@
 1. Water Pistol 的 **Fabric 物品流体存储/Forge item capability 互操作** 尚未注册（自身 `useOn` 装水、射击正常；本整合包内没有其它 Forge capability 消费者）。
 2. donation box 投币、treasure tower 施法、devil scroll 三模式的完整玩法流程未逐项自动化（方块/实体/事件注册已实测）。
 3. 4 个新角色的对话内容/任务/交易数据渲染仅验证交互入口，未逐句校验。
+
+## 8. 收尾（第五轮）
+
+- `BeardifierMixin` 改为在 `forStructuresInChunk` HEAD 重建 Rigid 列表，避开合成 lambda 方法名；专服/客户端世界加载无崩溃。
+- Water Pistol 已注册 Fabric `FluidStorage.ITEM`，即 Fabric 侧的物品流体存储（Forge item capability 的对应物）；自身 `useOn` 装水与射击不依赖它。
+- 4 个新角色交互实测：Byakuren/Nazrin/Nitori/Nue 全部 `SUCCESS`，`talked=4`。
+- 结构生成实测：gensokyo 维度 `findNearestMapStructure` 找到 `myouren_temple`，传送截图确认命莲寺生成。
+- 构建并重新安装：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `95f67fb9…`，实例 mods 目录已覆盖；旧 0.7.2 保留备份。
+- 最终回归：`compileJava`、`build`、专服启动、客户端启动、rpg/menu/reach、专服 join 全部通过。
+
+### 未自动化的部分（已知、非阻塞）
+
+- donation box 投币、treasure tower 施法、devil scroll 三模式的完整玩法流程尚未自动化断言；对应方块/实体/事件/物品注册与入口均已验证。
+- 4 个新角色的对话文本/任务/交易内容未逐句校对。
