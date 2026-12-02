@@ -16,17 +16,6 @@ import java.util.stream.Stream;
  */
 public record DatapackReg<T>(ResourceKey<Registry<T>> key, Codec<T> codec) {
 
-	/**
-	 * Registered as a <em>synced</em> datapack registry, matching upstream Forge semantics: the
-	 * server's data (including server datapacks) reaches the client, which the dialog/quest/trade
-	 * UI needs.
-	 *
-	 * <p>The reason syncing used to crash the login packet was that dialog references used
-	 * {@code RegistryFileCodec}, which needs the dialog registry while it is still being decoded.
-	 * {@code Dialog.HOLDER} now decodes ids without a registry via
-	 * {@link dev.xkmc.gensokyolegacy.content.rpg.dialog.LazyDialogHolder}, so the self-referential
-	 * dialog data is sync-safe.
-	 */
 	public void onRegister(DataPackRegistryEvent.NewRegistry event) {
 		event.dataPackRegistry(key, codec, codec);
 	}

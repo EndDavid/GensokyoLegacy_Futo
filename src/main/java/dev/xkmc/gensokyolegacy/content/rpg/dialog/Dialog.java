@@ -2,10 +2,9 @@ package dev.xkmc.gensokyolegacy.content.rpg.dialog;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.mojang.datafixers.util.Either;
 import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
+import dev.xkmc.gensokyolegacy.content.rpg.core.LenientRegistryFileCodec;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
@@ -22,18 +21,10 @@ public record Dialog(
 	).apply(i, Dialog::new));
 
 	/**
-	 * A dialog written where it is used, or named by a registry key: inline dialogs are written as
-	 * objects, registry references as ids.
-	 *
-	 * <p>Deliberately not {@code RegistryFileCodec}: that codec needs the dialog registry to exist at
-	 * decode time, and dialog JSON is self-referential (options point at other dialogs), so the
-	 * synced datapack registry could not be decoded in the vanilla login packet. See
-	 * {@link LazyDialogHolder} — ids decode without a registry and resolve on first use.
+	 * A dialog written where it is used, or named by a registry key: the codec inlines a direct holder
+	 * and writes a registry reference as its id. Chats and quests inline; only what must be named later
+	 * is registered.
 	 */
-	public static final Codec<Holder<Dialog>> HOLDER = Codec.either(CODEC, ResourceLocation.CODEC)
-			.xmap(either -> either.map(LazyDialogHolder::of, LazyDialogHolder::of),
-					holder -> holder.unwrapKey()
-							.<Either<Dialog, ResourceLocation>>map(key -> Either.right(key.location()))
-							.orElseGet(() -> Either.left(holder.value())));
+	public static final Codec<Holder<Dialog>> HOLDER = LenientRegistryFileCodec.create(CodecRegistry.Keys.DIALOG, CODEC);
 
 }

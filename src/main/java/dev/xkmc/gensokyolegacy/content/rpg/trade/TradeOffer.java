@@ -33,11 +33,7 @@ public record TradeOffer(
 			IngredientEntry.CODEC.listOf().fieldOf("ingredients").forGetter(TradeOffer::ingredients)
 	).apply(i, TradeOffer::new));
 
-	/**
-	 * Registry reference for a trade offer. <b>Not used inside any registry element codec</b>; see
-	 * {@link dev.xkmc.gensokyolegacy.content.rpg.dialog.LazyDialogHolder} for the decode-safe
-	 * reference pattern.
-	 */
+	/** Registry reference for a trade offer (strict lookup: trade data is not self-referential). */
 	public static final Codec<Holder<TradeOffer>> HOLDER = RegistryFileCodec.create(CodecRegistry.Keys.TRADE, CODEC);
 
 	public boolean isSellOffer() {
