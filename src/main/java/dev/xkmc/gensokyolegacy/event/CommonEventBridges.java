@@ -18,7 +18,12 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
+import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 
 import java.util.UUID;
 
@@ -182,6 +187,44 @@ public final class CommonEventBridges {
 		BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(state, level, pos, player);
 		MinecraftForge.EVENT_BUS.post(event);
 		return event.isCanceled();
+	}
+	/** {@code LivingFallEvent}: fired when a living entity is about to take fall damage. */
+	public static boolean postFall(LivingEntity entity, float distance) {
+		LivingFallEvent event = new LivingFallEvent(entity, distance);
+		MinecraftForge.EVENT_BUS.post(event);
+		return event.isCanceled();
+	}
+
+	/** {@code LivingKnockBackEvent}: fired before knockback is applied. */
+	public static boolean postKnockback(LivingEntity entity, double strength, double ratioX, double ratioZ) {
+		LivingKnockBackEvent event = new LivingKnockBackEvent(entity, ratioX, ratioZ, strength);
+		MinecraftForge.EVENT_BUS.post(event);
+		return event.isCanceled();
+	}
+
+	/** {@code LivingVisibilityEvent}: returns the multiplier listeners applied to visibility. */
+	public static double postVisibility(LivingEntity entity, Entity lookingEntity, double visibility) {
+		LivingEvent.LivingVisibilityEvent event = new LivingEvent.LivingVisibilityEvent(
+				entity, lookingEntity instanceof LivingEntity le ? le : null, visibility);
+		MinecraftForge.EVENT_BUS.post(event);
+		return event.getVisibilityModifier();
+	}
+
+	/** {@code FurnaceFuelBurnTimeEvent}: returns the burn time after listeners. */
+	public static int postFuel(ItemStack stack, int burnTime) {
+		FurnaceFuelBurnTimeEvent event = new FurnaceFuelBurnTimeEvent(stack, burnTime);
+		MinecraftForge.EVENT_BUS.post(event);
+		return event.getBurnTime();
+	}
+
+	/** {@code TagsUpdatedEvent} for the server data load / reload. */
+	public static void postTagsUpdated(net.minecraft.core.RegistryAccess access) {
+		MinecraftForge.EVENT_BUS.post(new TagsUpdatedEvent(access, false));
+	}
+
+	/** {@code ServerStoppedEvent}, fired once the server has stopped. */
+	public static void postServerStopped(net.minecraft.server.MinecraftServer server) {
+		MinecraftForge.EVENT_BUS.post(new ServerStoppedEvent(server));
 	}
 
 }

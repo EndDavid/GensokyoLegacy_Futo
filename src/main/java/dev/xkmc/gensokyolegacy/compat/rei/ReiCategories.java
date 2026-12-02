@@ -63,6 +63,16 @@ public final class ReiCategories {
 				EntryStacks.of(dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.SHELF.asStack()));
 	}
 
+	public static DisplayCategory<ReiDisplay> questReward() {
+		return new Simple(GensokyoLegacyIds.QUEST_REWARD, Component.translatable("jei.gensokyolegacy.quest_reward"),
+				EntryStacks.of(dev.xkmc.gensokyolegacy.init.registrate.GLItems.MAGIC_BOOK.asStack()));
+	}
+
+	public static DisplayCategory<ReiDisplay> treasureTower() {
+		return new Simple(GensokyoLegacyIds.TREASURE_TOWER, Component.translatable("jei.gensokyolegacy.treasure_tower"),
+				EntryStacks.of(dev.xkmc.gensokyolegacy.init.registrate.GLItems.TREASURE_TOWER.asStack()));
+	}
+
 	private static final class Simple implements DisplayCategory<ReiDisplay> {
 
 		private final CategoryIdentifier<ReiDisplay> id;

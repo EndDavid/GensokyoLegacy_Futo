@@ -1828,5 +1828,6 @@
   "patchouli.gensokyolegacy.landing": "This volume documents the working side of Gensokyo Legacy: brewing in the Alchemy Pot, paper talismans, combat dolls and their glove, special and everyday tools, and the decoration blocks you can sit on, cover and slide.",
   "patchouli.gensokyolegacy.title": "Gensokyo Tools Guide",
   "item.gensokyolegacy.koishi_hat_head": "Koishi Hat (Head)",
-  "item.gensokyolegacy.strange_glasses_head": "Strange Glasses (Head)"
+  "item.gensokyolegacy.strange_glasses_head": "Strange Glasses (Head)",
+  "jei.gensokyolegacy.quest_reward": "Quest Rewards"
 }

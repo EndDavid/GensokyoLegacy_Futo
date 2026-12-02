@@ -1,6 +1,7 @@
 package dev.xkmc.gensokyolegacy.init;
 
 import dev.xkmc.gensokyolegacy.init.data.biome.GLBiomeGen;
+import dev.xkmc.gensokyolegacy.init.data.biome.biomes.MagicalForestBiomeGen;
 import dev.xkmc.gensokyolegacy.init.data.biome.biomes.MyourenTempleBarrensBiomeGen;
 import dev.xkmc.gensokyolegacy.init.registrate.GLEntities;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -27,6 +28,11 @@ public final class GLBiomeSpawns {
 		BiomeModifications.addSpawn(
 				context -> context.getBiomeKey().equals(MyourenTempleBarrensBiomeGen.KEY),
 				MobCategory.CREATURE, GLEntities.STRAY_GHOST.get(), 10, 1, 1);
+
+		// upstream 1.0.8.3 forge:add_spawns biome modifier: stray dolls in the magical forest
+		BiomeModifications.addSpawn(
+				context -> context.getBiomeKey().equals(MagicalForestBiomeGen.KEY),
+				MobCategory.CREATURE, GLEntities.STRAY_DOLL.get(), 10, 3, 5);
 	}
 
 }

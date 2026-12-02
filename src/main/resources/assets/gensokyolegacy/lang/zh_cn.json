@@ -1851,5 +1851,6 @@
   "gensokyolegacy/minamitsu/gift/dialog/return": "给——这是我以前捞上来的，送你了。",
   "gensokyolegacy/minamitsu/gift/option/return/take": "你客气了",
   "item.gensokyolegacy.koishi_hat_head": "帽子先生（头部）",
-  "item.gensokyolegacy.strange_glasses_head": "奇怪的眼镜（头部）"
+  "item.gensokyolegacy.strange_glasses_head": "奇怪的眼镜（头部）",
+  "jei.gensokyolegacy.quest_reward": "任务奖励"
 }

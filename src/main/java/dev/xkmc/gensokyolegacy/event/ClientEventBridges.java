@@ -26,7 +26,7 @@ public final class ClientEventBridges {
 	}
 
 	/** Dev counters read by the {@code -Pglevent} harness; never used in gameplay code. */
-	public static int firedInteraction, firedScroll, firedRenderHand, firedScreenEffect, firedRenderFog, firedFov;
+	public static int firedInteraction, firedScroll, firedRenderHand, firedScreenEffect, firedRenderFog, firedFov, firedCameraAngles;
 
 	/**
 	 * {@code InputEvent.InteractionKeyMappingTriggered}. Forge fired it from the patched
@@ -92,6 +92,14 @@ public final class ClientEventBridges {
 		MinecraftForge.EVENT_BUS.post(event);
 		firedFov++;
 		return event.getFovModifier();
+	}
+	/** {@code ViewportEvent.ComputeCameraAngles}: lets listeners override yaw/pitch for the frame. */
+	public static ViewportEvent.ComputeCameraAngles postCameraAngles(Camera camera, float partialTick) {
+		ViewportEvent.ComputeCameraAngles event = new ViewportEvent.ComputeCameraAngles(
+				camera, partialTick, camera.getYRot(), camera.getXRot(), 0);
+		MinecraftForge.EVENT_BUS.post(event);
+		firedCameraAngles++;
+		return event;
 	}
 
 }

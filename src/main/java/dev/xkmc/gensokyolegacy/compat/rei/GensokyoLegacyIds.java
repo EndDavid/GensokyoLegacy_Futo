@@ -18,6 +18,10 @@ public final class GensokyoLegacyIds {
 			CategoryIdentifier.of(GensokyoLegacy.loc("interaction"));
 	public static final CategoryIdentifier<ReiDisplay> SHELF_OFFER =
 			CategoryIdentifier.of(GensokyoLegacy.loc("shelf_offer"));
+	public static final CategoryIdentifier<ReiDisplay> QUEST_REWARD =
+			CategoryIdentifier.of(GensokyoLegacy.loc("quest_reward"));
+	public static final CategoryIdentifier<ReiDisplay> TREASURE_TOWER =
+			CategoryIdentifier.of(GensokyoLegacy.loc("treasure_tower"));
 
 	private GensokyoLegacyIds() {
 	}

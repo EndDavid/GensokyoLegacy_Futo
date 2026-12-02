@@ -11,6 +11,7 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.ChunkWatchEvent;
 import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -59,7 +60,16 @@ public final class P2Bridges {
 
 		// Forge fired one unload per level; Fabric only tells us the server is stopping, so replay it
 		// for every level it still holds (the party ticker / area effects only need the clear call).
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
+			if (server != null) dev.xkmc.gensokyolegacy.event.CommonEventBridges.postTagsUpdated(server.registryAccess());
+		});
+
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			dev.xkmc.gensokyolegacy.event.CommonEventBridges.postTagsUpdated(server.registryAccess());
+		});
+
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			dev.xkmc.gensokyolegacy.event.CommonEventBridges.postServerStopped(server);
 			for (var level : server.getAllLevels()) {
 				levelUnload++;
 				MinecraftForge.EVENT_BUS.post(new LevelEvent.Unload(level));

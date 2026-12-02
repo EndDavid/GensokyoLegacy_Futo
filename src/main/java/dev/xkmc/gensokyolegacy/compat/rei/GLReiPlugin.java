@@ -4,6 +4,10 @@ import dev.xkmc.gensokyolegacy.content.block.functional.alchemypot.recipe.Alchem
 import dev.xkmc.gensokyolegacy.content.entity.behavior.module.EntityInteractions;
 import dev.xkmc.gensokyolegacy.content.rpg.core.CodecRegistry;
 import dev.xkmc.gensokyolegacy.content.rpg.quest.Quest;
+import dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerClient;
+import dev.xkmc.gensokyolegacy.content.rpg.network.QuestLootToClient;
+import dev.xkmc.gensokyolegacy.content.rpg.reward.LootDrop;
+import dev.xkmc.gensokyolegacy.content.rpg.reward.QuestLoot;
 import dev.xkmc.gensokyolegacy.content.rpg.trade.TradeOffer;
 import dev.xkmc.gensokyolegacy.init.data.GLTagGen;
 import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
@@ -66,6 +70,8 @@ public class GLReiPlugin implements REIClientPlugin {
 		registry.add(ReiCategories.gift());
 		registry.add(ReiCategories.interaction());
 		registry.add(ReiCategories.shelfOffer());
+		registry.add(ReiCategories.questReward());
+		registry.add(ReiCategories.treasureTower());
 
 		registry.addWorkstations(GensokyoLegacyIds.ALCHEMY,
 				stack(dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.ALCHEMY_POT.asStack()));
@@ -77,6 +83,10 @@ public class GLReiPlugin implements REIClientPlugin {
 		registry.addWorkstations(GensokyoLegacyIds.INTERACTION, stack(net.minecraft.world.item.Items.COOKIE));
 		registry.addWorkstations(GensokyoLegacyIds.SHELF_OFFER,
 				stack(dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.SHELF.asStack()));
+		registry.addWorkstations(GensokyoLegacyIds.QUEST_REWARD,
+				stack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.MAGIC_BOOK.asStack()));
+		registry.addWorkstations(GensokyoLegacyIds.TREASURE_TOWER,
+				stack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.TREASURE_TOWER.asStack()));
 		org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy").info(
 				"reitest: registered 6 categories, total={}", registry.size());
 	}
@@ -175,6 +185,31 @@ public class GLReiPlugin implements REIClientPlugin {
 						List.of(stack(item)), List.of(), lines));
 			}
 		}
+
+		// quest reward: one page per quest, with the sampled loot-table drops
+		for (Holder<Quest> holder : CodecRegistry.QUEST.getAll(access).toList()) {
+			var id = holder.unwrapKey().orElseThrow().location();
+			QuestLoot loot = QuestLootToClient.ClientHandler.get(id);
+			if (loot.drops().isEmpty()) continue;
+			List<EntryIngredient> out = new ArrayList<>();
+			for (LootDrop drop : loot.drops()) out.add(stack(drop.slotStack()));
+			List<Component> lines = List.of(
+					Component.literal(holder.value().title()),
+					Component.literal(holder.value().description()),
+					Component.literal("Rewards: " + loot.rule().name() + " / " + loot.drops().size()));
+			registry.add(new ReiDisplay(GensokyoLegacyIds.QUEST_REWARD,
+					List.of(stack(egg(holder.value().character()))), out, lines, holder.value().character()));
+		}
+
+		// treasure tower: gem + stone -> ore, one page per derived recipe (synced by TreasureTowerToClient)
+		for (var recipe : TreasureTowerClient.get().recipes()) {
+			List<EntryIngredient> in = List.of(stack(recipe.gem()));
+			List<EntryIngredient> out = List.of(stack(recipe.ore().asItem()));
+			List<Component> lines = List.of(Component.literal("Stones: " + recipe.stones().size()
+					+ " / tags: " + recipe.tags().size()));
+			registry.add(new ReiDisplay(GensokyoLegacyIds.TREASURE_TOWER, in, out, lines));
+		}
+
 		org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy").info(
 				"reitest: registered {} displays (was {})", registry.displaySize() - before, before);
 	}

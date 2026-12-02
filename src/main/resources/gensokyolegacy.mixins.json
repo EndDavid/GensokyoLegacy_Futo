@@ -23,6 +23,10 @@
 		"LevelChunkMixin",
 		"LivingEntityDamageMixin",
 		"LivingEntityEffectMixin",
+		"LivingEntityVisibilityMixin",
+		"LivingEntityKnockbackMixin",
+		"LivingEntityFallMixin",
+		"FurnaceFuelMixin",
 		"LivingEntityJumpingAccessor",
 		"LivingEntityMixin",
 		"LivingEntityShieldMixin",
@@ -43,6 +47,7 @@
 	],
 	"client": [
 		"AbstractClientPlayerMixin",
+		"CameraMixin",
 		"AbstractContainerScreenMixin",
 		"CustomHeadLayerMixin",
 		"DowserItemInHandLayerMixin",

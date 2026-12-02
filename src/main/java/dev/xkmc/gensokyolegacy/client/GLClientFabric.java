@@ -1752,6 +1752,84 @@ public class GLClientFabric implements ClientModInitializer {
 
 
 	/** Registry lookup instead of item fields: some of these are block items, not GLItems entries. */
+	private static int contentTicks = 0;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::contentHarness);
+	}
+
+	/**
+	 * Dev harness: -Dgl.content=true spawns every new 1.0.8.3 entity, gives the new items, places the
+	 * new blocks, opens the treasure-basket menu, photographs the result and exits.
+	 */
+	private static void contentHarness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.content") == null || client.player == null) return;
+		contentTicks++;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		if (contentTicks == 30) srv.execute(() -> {
+			try {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				var level = sp.serverLevel();
+				var base = sp.blockPosition();
+				int spawned = 0;
+				for (var entry : java.util.List.of(
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.HIJIRI_BYAKUREN,
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.NAZRIN,
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.KAWASHIRO_NITORI,
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.HOUJUU_NUE,
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.TREASURE_TOWER,
+						dev.xkmc.gensokyolegacy.init.registrate.GLEntities.MISSING_TOWER)) {
+					var entity = entry.get().create(level);
+					if (entity == null) continue;
+					entity.moveTo(base.getX() + 2 + spawned, base.getY(), base.getZ() + 2, 0, 0);
+					level.addFreshEntity(entity);
+					spawned++;
+				}
+				log.info("contenttest: spawned {} new entities", spawned);
+				int given = 0;
+				for (var item : java.util.List.of(
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.DEVILS_SCROLL,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.WATER_PISTOL,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.NITORI_WRENCH,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.GIFT_BOX,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.TREASURE_TOWER,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.MYSTICAL_THREAD,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.INTERIOR_WAND,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.STRUCTURE_MIRROR_STICK,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.BLUE_UFO,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.RED_UFO,
+						dev.xkmc.gensokyolegacy.init.registrate.GLItems.GREEN_UFO)) {
+					sp.getInventory().add(new net.minecraft.world.item.ItemStack(item.get()));
+					given++;
+				}
+				log.info("contenttest: gave {} new items", given);
+				var box = base.offset(-3, 0, -3);
+				var basket = box.offset(1, 0, 0);
+				level.setBlock(box, dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.MYOUREN_DONATION_BOX
+						.get().defaultBlockState(), 3);
+				level.setBlock(basket, dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.TREASURE_BASKET
+						.get().defaultBlockState(), 3);
+				var state = level.getBlockState(basket);
+				state.use(level, sp, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+						net.minecraft.world.phys.Vec3.atCenterOf(basket), net.minecraft.core.Direction.UP, basket, false));
+				log.info("contenttest: placed donation box={} basket={}", box, basket);
+			} catch (Throwable t) {
+				log.error("contenttest: setup failed", t);
+			}
+		});
+		if (contentTicks == 55) {
+			log.info("contenttest: screen={} player={}",
+					client.screen == null ? "null" : client.screen.getClass().getSimpleName(),
+					client.player == null ? "null" : client.player.getName().getString());
+			net.minecraft.client.Screenshot.grab(client.gameDirectory, client.getMainRenderTarget(), c -> {
+			});
+		} else if (contentTicks == 80) {
+			client.stop();
+		}
+	}
+
 	private static net.minecraft.world.item.ItemStack modelItem(String id) {
 		return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
 				new net.minecraft.resources.ResourceLocation("gensokyolegacy", id)));
