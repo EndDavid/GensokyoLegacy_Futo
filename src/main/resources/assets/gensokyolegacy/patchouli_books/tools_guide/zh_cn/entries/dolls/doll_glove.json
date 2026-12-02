@@ -1,0 +1,23 @@
+{
+  "name": "七色人偶手套",
+  "icon": "gensokyolegacy:doll_glove",
+  "category": "gensokyolegacy:dolls",
+  "advancement": "gensokyolegacy:main/obtain_doll_glove",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "gensokyolegacy:doll_glove",
+      "title": "指挥家",
+      "text": "七色人偶手套可以远程指挥你的人偶。按住选择键打开模式轮（默认X），再用手套左右键下达命令。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "集结$(br2)召出所有收起的人偶，或召回所有正在活动的人偶。$(br2)攻击$(br2)命令所有装备武器的人偶依次射击一次。$(br2)道具$(br2)随机选择一个人偶使用消耗品。只有当有人偶持有消耗品时才会显示该模式。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "自爆$(br2)命令一个随机人偶冲向敌人并引爆。只有当有人偶携带TNT时才会显示该模式。$(br2)装备配置$(br2)在任意模式下右键自己的人偶，即可远程打开它的装备配置。"
+    }
+  ]
+}

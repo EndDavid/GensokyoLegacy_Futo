@@ -1,0 +1,31 @@
+{
+  "type": "gensokyolegacy:template",
+  "config": {
+    "footprint_radius": 0,
+    "ground": "#minecraft:dirt",
+    "max_slope": 0,
+    "root_depth": 3,
+    "templates": [
+      {
+        "data": "gensokyolegacy:magical_forest/tree/locust_1",
+        "weight": 1
+      },
+      {
+        "data": "gensokyolegacy:magical_forest/tree/locust_2",
+        "weight": 1
+      },
+      {
+        "data": "gensokyolegacy:magical_forest/tree/locust_3",
+        "weight": 1
+      },
+      {
+        "data": "gensokyolegacy:magical_forest/tree/locust_4",
+        "weight": 1
+      },
+      {
+        "data": "gensokyolegacy:magical_forest/tree/locust_5",
+        "weight": 1
+      }
+    ]
+  }
+}

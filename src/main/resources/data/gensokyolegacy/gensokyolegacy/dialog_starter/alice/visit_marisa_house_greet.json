@@ -1,0 +1,25 @@
+{
+  "character": "gensokyolegacy:alice_margatroid",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:visit_structure",
+      "structure": "gensokyolegacy:marisa_house"
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_agree"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "text": "gensokyolegacy/alice/visit_marisa_house/option/greet/end"
+      }
+    ],
+    "text": "gensokyolegacy/alice/visit_marisa_house/dialog/alice/visit_marisa_house/greet"
+  },
+  "text": "gensokyolegacy/alice/visit_marisa_house/starter/greet",
+  "weight": 30
+}

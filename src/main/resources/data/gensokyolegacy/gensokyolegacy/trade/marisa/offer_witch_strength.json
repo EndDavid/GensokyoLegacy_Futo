@@ -1,0 +1,43 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/brewing"
+    }
+  ],
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "gensokyolegacy:coin"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 16,
+    "restockTime": 12000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:witch_hexbrew_bottle",
+    "tag": {
+      "CustomPotionColor": 16762624,
+      "CustomPotionEffects": [
+        {
+          "Ambient": 0,
+          "Amplifier": 1,
+          "CurativeItems": [
+            {
+              "Count": 1,
+              "id": "minecraft:milk_bucket"
+            }
+          ],
+          "Duration": 3600,
+          "Id": 5,
+          "ShowIcon": 1,
+          "ShowParticles": 1,
+          "forge:id": "minecraft:strength"
+        }
+      ]
+    }
+  }
+}

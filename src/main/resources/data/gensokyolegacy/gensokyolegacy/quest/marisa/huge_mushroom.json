@@ -1,0 +1,169 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_05"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/huge_mushroom/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/huge_mushroom/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/huge_mushroom/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/first_mushroom"
+    }
+  ],
+  "description": "gensokyolegacy/marisa/huge_mushroom/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_04"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/huge_mushroom/option/follow_up/end/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/huge_mushroom/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/huge_mushroom/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_05"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/huge_mushroom/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/huge_mushroom/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/huge_mushroom/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/huge_mushroom/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/huge_mushroom/dialog/marisa/huge_mushroom/start/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/huge_mushroom/option/start"
+  },
+  "requirements": {
+    "a-huge": {
+      "type": "gensokyolegacy:submit_item",
+      "ingredients": [
+        {
+          "count": 8,
+          "tag": "gensokyolegacy:huge_mushroom"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 100
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 0,
+      "max_cap": 300,
+      "reputation": 10,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:marisa/huge_mushroom"
+    }
+  ],
+  "title": "gensokyolegacy/marisa/huge_mushroom/quest/title"
+}

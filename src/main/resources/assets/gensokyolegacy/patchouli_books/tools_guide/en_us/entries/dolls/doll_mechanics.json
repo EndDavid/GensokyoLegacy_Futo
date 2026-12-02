@@ -1,0 +1,17 @@
+{
+  "name": "Mechanics Primer",
+  "icon": "gensokyolegacy:doll",
+  "category": "gensokyolegacy:dolls",
+  "advancement": "gensokyolegacy:main/obtain_doll_glove",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Your little army$(br2)A doll has 20 health and is bound to you. You can have up to 8 dolls active at once. They follow you, fight using the equipment in their loadouts, and heal their own allies when they are holding a talisman."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They won't be lost$(br2)If you log out or die, your active dolls are safely put away and restored with you later."
+    }
+  ]
+}

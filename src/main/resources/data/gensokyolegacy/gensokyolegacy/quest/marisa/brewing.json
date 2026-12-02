@@ -1,0 +1,177 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_agree"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_05"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/brewing/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/brewing/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/brewing/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/shroomlight"
+    },
+    {
+      "type": "gensokyolegacy:has_advancement",
+      "advancement": "minecraft:nether/find_fortress"
+    }
+  ],
+  "description": "gensokyolegacy/marisa/brewing/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_think"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/brewing/option/follow_up/end/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/brewing/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/brewing/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_decline"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/brewing/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/brewing/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/brewing/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/brewing/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/brewing/dialog/marisa/brewing/start/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/brewing/option/start"
+  },
+  "requirements": {
+    "a-brewing": {
+      "type": "gensokyolegacy:submit_item",
+      "ingredients": [
+        {
+          "count": 4,
+          "item": "minecraft:blaze_rod"
+        },
+        {
+          "count": 12,
+          "item": "minecraft:nether_wart"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 200
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 10,
+      "max_cap": 300,
+      "reputation": 20,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:marisa/brewing"
+    }
+  ],
+  "title": "gensokyolegacy/marisa/brewing/quest/title"
+}

@@ -1,0 +1,177 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_04"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/first_mushroom"
+    },
+    {
+      "type": "gensokyolegacy:has_advancement",
+      "advancement": "minecraft:nether/root"
+    }
+  ],
+  "description": "gensokyolegacy/marisa/nether_mushroom_prep/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_02"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_greet"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up/end/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_decline"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/nether_mushroom_prep/dialog/marisa/nether_mushroom_prep/start/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/nether_mushroom_prep/option/start"
+  },
+  "requirements": {
+    "a-fungi": {
+      "type": "gensokyolegacy:submit_item",
+      "ingredients": [
+        {
+          "count": 4,
+          "item": "minecraft:crimson_fungus"
+        },
+        {
+          "count": 4,
+          "item": "minecraft:warped_fungus"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 150
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 10,
+      "max_cap": 300,
+      "reputation": 20,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:marisa/nether_mushroom_prep"
+    }
+  ],
+  "title": "gensokyolegacy/marisa/nether_mushroom_prep/quest/title"
+}

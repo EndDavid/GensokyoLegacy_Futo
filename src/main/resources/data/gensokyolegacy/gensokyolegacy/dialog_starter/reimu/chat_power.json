@@ -1,0 +1,28 @@
+{
+  "character": "gensokyolegacy:hakurei_reimu",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:home_bound"
+    },
+    {
+      "type": "gensokyolegacy:self_reputation",
+      "reputation": 100
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_confused"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "text": "gensokyolegacy/reimu/chat_power/option/bye"
+      }
+    ],
+    "text": "gensokyolegacy/reimu/chat_power/dialog/reimu/chat_power/talk"
+  },
+  "text": "gensokyolegacy/reimu/chat_power/starter/start",
+  "weight": 30
+}

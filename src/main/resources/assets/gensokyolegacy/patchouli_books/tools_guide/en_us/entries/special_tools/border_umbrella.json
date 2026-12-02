@@ -1,0 +1,27 @@
+{
+  "name": "Border Umbrella",
+  "icon": "gensokyolegacy:border_umbrella",
+  "category": "gensokyolegacy:special_tools",
+  "advancement": "gensokyolegacy:main/obtain_border_umbrella",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "gensokyolegacy:border_umbrella",
+      "title": "A Gap-Walking Umbrella",
+      "text": "The Border Umbrella offers several ways to bend distance. Use its item wheel to choose a mode, a saved position, and—where applicable—a travel distance. Hold the wheel key while carrying the umbrella to change these settings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Record$()$(br)Right-click a block to save its position in the selected slot.$(br)$(bold)Waypoint$()$(br)Right-click to teleport yourself to the selected position.$(br2)You can rename, delete, and reorder saved positions from the umbrella's management screen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Travel$()$(br)Hold use to charge, then teleport forward through the Border by the selected distance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Capture$()$(br)Use the umbrella on a creature to send it to your selected position. This can be useful for moving villagers, animals, or containing youkai."
+    }
+  ]
+}

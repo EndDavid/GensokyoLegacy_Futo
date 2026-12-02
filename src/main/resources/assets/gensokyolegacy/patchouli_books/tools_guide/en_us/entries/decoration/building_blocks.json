@@ -1,0 +1,80 @@
+{
+  "name": "Other Building Blocks",
+  "icon": "gensokyolegacy:cyan_tiles",
+  "category": "gensokyolegacy:decoration",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"tag": "gensokyolegacy:noren"},
+        {"tag": "gensokyolegacy:striped_noren"},
+        {"tag": "gensokyolegacy:wavy_noren"},
+        {"tag": "gensokyolegacy:long_noren"}
+      ],
+      "title": "Noren Curtains",
+      "text": "Noren are the split curtains that hang in doorways. Four patterns exist — plain, striped, wavy and long — in all 16 wool colors."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"item": "gensokyolegacy:red_lantern"},
+        {"item": "gensokyolegacy:white_lantern"},
+        {"item": "gensokyolegacy:lettered_red_lantern"},
+        {"item": "gensokyolegacy:lettered_white_lantern"}
+      ],
+      "title": "Lanterns",
+      "text": "Four paper lanterns, red and white, plain or lettered, each bright enough on its own to light a whole room."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "gensokyolegacy:stone_lantern",
+      "title": "Stone Lantern",
+      "text": "A garden lantern cut from stone, two blocks tall. It is solid stone all the way through, so it gives out no light of its own."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"item": "gensokyolegacy:wrought_iron_bars"},
+        {"item": "gensokyolegacy:wrought_iron_pillar"},
+        {"item": "gensokyolegacy:candlestick"}
+      ],
+      "title": "Wrought Iron Railings",
+      "text": "Blackened ironwork, which lends a room some weight."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"item": "gensokyolegacy:shoji_frame"},
+        {"item": "gensokyolegacy:shoji_frame_pane"},
+        {"item": "gensokyolegacy:paper_window"},
+        {"item": "gensokyolegacy:paper_window_pane"}
+      ],
+      "title": "Paper Goods",
+      "text": "Two paper-made building blocks, each in a solid and a thin pane form."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:plank_wall",
+      "title": "Plank Walls",
+      "text": "Plank walls come in every wood type"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:tile_variants",
+      "title": "Tiles",
+      "text": "Tiles come in seven colors: cyan, orange, yellow, brown, blue, black and gray. Every color has stairs, slabs and wall panels."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": [
+        {"item": "gensokyolegacy:ice_bricks"},
+        {"item": "gensokyolegacy:ice_brick_stairs"},
+        {"item": "gensokyolegacy:ice_brick_slab"},
+        {"item": "gensokyolegacy:ice_brick_vertical_slab"}
+      ],
+      "title": "Ice Bricks",
+      "text": "Thematic bricks made from packed ice, with stairs, slabs and vertical slabs. Suitable for snowy environments."
+    }
+  ]
+}

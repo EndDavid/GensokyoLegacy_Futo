@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gensokyolegacy:block/wood/crimson_plank_wall_top",
+    "side": "gensokyolegacy:block/wood/crimson_plank_wall"
+  }
+}

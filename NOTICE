@@ -1,0 +1,48 @@
+Gensokyo Legacy: Futo (东方幻想绮谈：布都)
+==========================================
+
+This repository is a Fabric 1.20.1 port of the Minecraft mod "Gensokyo Legacy"
+(gensokyolegacy), whose upstream source is the original Forge 1.20.1 project.
+
+Licence
+-------
+
+The port is distributed under the **GNU Lesser General Public License, version 2.1
+(LGPL-2.1)**, the same licence as the upstream mod. The full text is in the file
+`LICENSE` in this directory, and a copy is packaged inside the built mod jar as
+`LICENSE-gensokyolegacy`.
+
+Because this is a derivative work, the original copyright notices and the upstream
+licence apply to the ported code and to the assets (models, textures, language files,
+recipes, worldgen data) that come from upstream. See `NOTICE` for the details.
+
+Embedded and required third-party components
+--------------------------------------------
+
+The built jar bundles the following libraries under `META-INF/jars/`. Each keeps its
+own licence, and each jar carries its own `LICENSE` file:
+
+| Component | Licence |
+|---|---|
+| Porting Lib (all modules) | LGPL |
+| Forge Config API Port | MPL-2.0 (bundles Night Config, LGPL-3.0) |
+| Reach Entity Attributes | MIT |
+| MixinExtras | MIT |
+
+Required at runtime but not bundled (installed by the user):
+
+| Component | Licence |
+|---|---|
+| Fabric API / Fabric Loader | Apache-2.0 |
+| Minecraft | Mojang EULA |
+| TerraBlender | LGPL-3.0 |
+| Patchouli | CC BY-NC-SA 3.0 |
+| GeckoLib 4 | MIT |
+| Trinkets, Cardinal Components | MIT |
+| Architectury, Cloth Config | LGPL-3.0 |
+
+No warranty
+-----------
+
+The software is provided "as is", without warranty of any kind, as stated in the
+LGPL-2.1 text.

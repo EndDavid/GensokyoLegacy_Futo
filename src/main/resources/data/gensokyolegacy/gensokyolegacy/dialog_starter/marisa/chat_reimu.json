@@ -1,0 +1,47 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:home_bound"
+    },
+    {
+      "type": "gensokyolegacy:has_advancement",
+      "advancement": "gensokyolegacy:main/enter_hakurei_shrine",
+      "invert": true
+    },
+    {
+      "type": "gensokyolegacy:self_reputation",
+      "reputation": 50
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_think"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "next": {
+          "animations": [
+            "dialog_talk_03"
+          ],
+          "options": [
+            {
+              "type": "gensokyolegacy:simple",
+              "actions": [],
+              "conditions": [],
+              "text": "gensokyolegacy/marisa/chat_reimu/option/where/end"
+            }
+          ],
+          "text": "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/where_ans"
+        },
+        "text": "gensokyolegacy/marisa/chat_reimu/option/where"
+      }
+    ],
+    "text": "gensokyolegacy/marisa/chat_reimu/dialog/marisa/chat_reimu/talk"
+  },
+  "text": "gensokyolegacy/marisa/chat_reimu/starter/start",
+  "weight": 100
+}

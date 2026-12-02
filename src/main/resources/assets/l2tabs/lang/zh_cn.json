@@ -1,0 +1,12 @@
+{
+  "menu.tabs.inventory": "物品栏",
+  "menu.tabs.attribute": "属性",
+  "menu.tabs.curios": "饰品",
+  "menu.tabs.attribute.detail": "按住 Shift 查看详情",
+  "menu.tabs.attribute.base": "基础值：%s",
+  "menu.tabs.attribute.add": "附加值：%s",
+  "menu.tabs.attribute.mult_base": "基础倍率：%s",
+  "menu.tabs.attribute.mult_all": "总倍率：%s",
+  "menu.tabs.attribute.format": "(%s%s)x(1%s)x%s=%s",
+  "menu.tabs.attribute.intrinsic": "固有值：%s"
+}

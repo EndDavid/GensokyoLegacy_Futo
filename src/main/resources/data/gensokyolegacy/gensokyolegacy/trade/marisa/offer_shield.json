@@ -1,0 +1,23 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:self_reputation",
+      "reputation": 50
+    }
+  ],
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "gensokyolegacy:coin"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 8,
+    "restockTime": 24000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:shield_hexbrew_bottle"
+  }
+}

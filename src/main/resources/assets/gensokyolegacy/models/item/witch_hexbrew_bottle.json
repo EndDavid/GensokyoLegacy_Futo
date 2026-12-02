@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gensokyolegacy:item/hexbrew/witch_hexbrew",
+    "layer1": "gensokyolegacy:item/hexbrew/potion_content"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Seats & Seat Cloths",
+  "icon": "gensokyolegacy:cushion",
+  "category": "gensokyolegacy:decoration",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:cushions",
+      "title": "Not A Vehicle!",
+      "text": "Cushions are stuffed with wool and come in all 16 wool colors. Right-click a seat to sit down."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:chair",
+      "text": "They only fit where there are two blocks of headroom.$(br2)Chairs can be decorated just like tables: right-click with a carpet or tatami to lay down a seat cloth in any color. Shears take the cloth off again and hand it back to you."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:stool",
+      "text": "Stools are one block tall."
+    }
+  ]
+}

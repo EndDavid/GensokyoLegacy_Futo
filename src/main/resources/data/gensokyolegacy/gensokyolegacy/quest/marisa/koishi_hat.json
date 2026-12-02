@@ -1,0 +1,133 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_agree"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_05"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/koishi_hat/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/koishi_hat/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/koishi_hat/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/brewing"
+    },
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:reimu/ominous_banner"
+    }
+  ],
+  "description": "gensokyolegacy/marisa/koishi_hat/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_confused"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/koishi_hat/option/follow_up/end/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/koishi_hat/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/koishi_hat/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [
+      {
+        "type": "gensokyolegacy:start_quest"
+      }
+    ],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_01"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "text": "gensokyolegacy/marisa/koishi_hat/option/start/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/koishi_hat/dialog/marisa/koishi_hat/start/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/koishi_hat/option/start"
+  },
+  "requirements": {
+    "b-proof": {
+      "type": "gensokyolegacy:koishi_hat"
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 300
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 10,
+      "max_cap": 300,
+      "reputation": 20,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:marisa/koishi_hat"
+    }
+  ],
+  "title": "gensokyolegacy/marisa/koishi_hat/quest/title"
+}

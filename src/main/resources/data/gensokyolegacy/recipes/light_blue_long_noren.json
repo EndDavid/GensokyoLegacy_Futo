@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "gensokyolegacy:long_noren"
+    },
+    {
+      "tag": "c:light_blue_dyes"
+    }
+  ],
+  "result": {
+    "item": "gensokyolegacy:light_blue_long_noren"
+  }
+}

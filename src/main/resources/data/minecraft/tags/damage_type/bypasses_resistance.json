@@ -1,0 +1,11 @@
+{
+  "values": [
+    "danmaku_api:abyssal_danmaku",
+    "gensokyolegacy:koishi_attack",
+    "gensokyolegacy:rumia_attack",
+    "l2damagetracker:mob_attack-bypass_magic",
+    "l2damagetracker:mob_attack-bypass_armor-bypass_magic",
+    "l2damagetracker:player_attack-bypass_magic",
+    "l2damagetracker:player_attack-bypass_armor-bypass_magic"
+  ]
+}

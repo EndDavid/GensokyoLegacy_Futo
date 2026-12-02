@@ -1,0 +1,12 @@
+{
+  "type": "patchouli:shapeless_book_recipe",
+  "book": "gensokyolegacy:tools_guide",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "gensokyolegacy:magic_book"
+    }
+  ]
+}

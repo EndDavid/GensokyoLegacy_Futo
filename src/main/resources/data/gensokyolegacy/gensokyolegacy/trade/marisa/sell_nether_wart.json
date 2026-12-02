@@ -1,0 +1,23 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/brewing"
+    }
+  ],
+  "ingredients": [
+    {
+      "count": 8,
+      "item": "minecraft:nether_wart"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 4,
+    "restockTime": 24000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:coin"
+  }
+}

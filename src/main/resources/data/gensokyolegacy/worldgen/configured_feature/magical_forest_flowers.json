@@ -1,0 +1,115 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "gensokyolegacy:star_flower"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:broom_grass"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:bracken"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:eugune_red",
+                  "Properties": {
+                    "facing": "north"
+                  }
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:eugune_brown",
+                  "Properties": {
+                    "facing": "north"
+                  }
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:eugune_ghost_fire",
+                  "Properties": {
+                    "facing": "north"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:flame_cattail",
+                  "Properties": {
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:ghost_fire_mushroom"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:dream_mushroom"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "gensokyolegacy:demonic_miasma_mushroom"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:air"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ],
+                "tag": "minecraft:dirt"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 32,
+    "xz_spread": 7,
+    "y_spread": 3
+  }
+}

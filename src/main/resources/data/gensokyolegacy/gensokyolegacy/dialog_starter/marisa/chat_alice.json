@@ -1,0 +1,44 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_advancement",
+      "advancement": "gensokyolegacy:main/enter_alice_house",
+      "invert": true
+    },
+    {
+      "type": "gensokyolegacy:self_reputation",
+      "reputation": 50
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_talk_02"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "next": {
+          "animations": [
+            "dialog_decline"
+          ],
+          "options": [
+            {
+              "type": "gensokyolegacy:simple",
+              "actions": [],
+              "conditions": [],
+              "text": "gensokyolegacy/marisa/chat_alice/option/where/end"
+            }
+          ],
+          "text": "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/where_ans"
+        },
+        "text": "gensokyolegacy/marisa/chat_alice/option/where"
+      }
+    ],
+    "text": "gensokyolegacy/marisa/chat_alice/dialog/marisa/chat_alice/talk"
+  },
+  "text": "gensokyolegacy/marisa/chat_alice/starter/start",
+  "weight": 100
+}

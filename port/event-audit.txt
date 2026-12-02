@@ -1,0 +1,59 @@
+⚠️ 历史记录，2026-11-30 现状以 docs/07-progress-20261130.md + docs/audit/ 为准，已知过时点见 07 §4
+
+listened event types : 77
+never posted         : 55
+   AddReloadListenerEvent                                   GeneralEventHandler.java
+   AnvilUpdateEvent                                         DollEventHandlers.java, MiscEventHandlers.java
+   AttackEntityEvent                                        AnchorEventHandlers.java, AttackEventHandler.java, StunEventHandlers.java
+   BlockEvent.EntityPlaceEvent                              StunEventHandlers.java
+   ChunkEvent.Load                                          GLMetaEventHandlers.java
+   ChunkWatchEvent.UnWatch                                  GLMetaEventHandlers.java
+   ChunkWatchEvent.Watch                                    GLMetaEventHandlers.java
+   ClientPlayerNetworkEvent.Clone                           ClientGeneralEventHandler.java
+   ClientPlayerNetworkEvent.LoggingOut                      GLClientEventHandlers.java
+   ComputeFovModifierEvent                                  GLClientEventHandlers.java
+   CriticalHitEvent                                         AttackEventHandler.java
+   EntityItemPickupEvent                                    GeneralEventHandler.java, ItemConvertor.java
+   EntityJoinLevelEvent                                     AttackEventHandler.java, DollEventHandlers.java
+   EntityTravelToDimensionEvent                             MiscEventHandlers.java
+   ExplosionEvent.Detonate                                  GeneralEventHandler.java
+   GatherDataEvent                                          DanmakuAPI.java, GensokyoLegacy.java, L2ItemSelector.java
+   InputEvent.InteractionKeyMappingTriggered                GLClientEventHandlers.java
+   InputEvent.MouseScrollingEvent                           ClientGeneralEventHandler.java
+   ItemTooltipEvent                                         GLClientEventHandlers.java, SlotClickEventHandler.java
+   LevelEvent.Unload                                        GLClientEventHandlers.java, GLMetaEventHandlers.java
+   LivingDamageEvent                                        AttackEventHandler.java, MobEffectEventHandlers.java
+   LivingEntityUseItemEvent.Start                           StunEventHandlers.java
+   LivingEntityUseItemEvent.Tick                            MobEffectEventHandlers.java, StunEventHandlers.java
+   LivingEvent.LivingJumpEvent                              StunEventHandlers.java
+   LivingEvent.LivingTickEvent                              MiscEventHandlers.java
+   LivingExperienceDropEvent                                GhostEventHandlers.java
+   LivingHurtEvent                                          AttackEventHandler.java
+   MobEffectEvent.Applicable                                GeneralEventHandler.java
+   MobEffectEvent.Expired                                   EffectSyncEvents.java
+   Object                                                   FMLJavaModLoadingContext.java, SimpleEventBus.java
+   OnDatapackSyncEvent                                      GLMetaEventHandlers.java, GeneralEventHandler.java
+   PlayerEvent.PlayerLoggedInEvent                          DollEventHandlers.java, EffectSyncEvents.java
+   PlayerEvent.PlayerLoggedOutEvent                         DollEventHandlers.java, EffectSyncEvents.java
+   PlayerEvent.PlayerRespawnEvent                           DollEventHandlers.java
+   PlayerEvent.StartTracking                                DanmakuTrackHandler.java, EffectSyncEvents.java, MiscEventHandlers.java
+   PlayerEvent.StopTracking                                 EffectSyncEvents.java
+   PlayerInteractEvent.EntityInteract                       MiscEventHandlers.java, StunEventHandlers.java
+   PlayerInteractEvent.EntityInteractSpecific               StunEventHandlers.java
+   PlayerInteractEvent.LeftClickBlock                       DollEventHandlers.java, StunEventHandlers.java
+   PlayerInteractEvent.LeftClickEmpty                       AnchorEventHandlers.java, DollEventHandlers.java
+   PlayerInteractEvent.RightClickBlock                      StunEventHandlers.java
+   PlayerInteractEvent.RightClickItem                       StunEventHandlers.java
+   RegisterCapabilitiesEvent                                L2Library.java
+   RegisterClientReloadListenersEvent                       BulletTextureLoader.java, DanmakuClient.java, L2TabsClient.java
+   RegisterEvent                                            L2Library.java
+   RegisterGuiOverlaysEvent                                 GLClient.java, L2ItemSelectorClient.java
+   RegisterItemDecorationsEvent                             DanmakuClient.java
+   RegisterParticleProvidersEvent                           DanmakuClient.java
+   RenderBlockScreenEffectEvent                             GLClientEventHandlers.java
+   RenderHandEvent                                          GLClientEventHandlers.java
+   ShieldBlockEvent                                         MiscEventHandlers.java
+   TickEvent.ClientTickEvent                                ClientEffectRenderEvents.java, ClientGeneralEventHandler.java, GLClientEventHandlers.java
+   TickEvent.PlayerTickEvent                                GLClientEventHandlers.java, GLMetaEventHandlers.java, MiscEventHandlers.java
+   TickEvent.ServerTickEvent                                AttackEventHandler.java, GeneralEventHandler.java, SchedulerHandler.java
+   ViewportEvent.RenderFog                                  GLClientEventHandlers.java

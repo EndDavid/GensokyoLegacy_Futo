@@ -1,0 +1,17 @@
+{
+  "name": "机制简介",
+  "icon": "gensokyolegacy:doll",
+  "category": "gensokyolegacy:dolls",
+  "advancement": "gensokyolegacy:main/obtain_doll_glove",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "童子军$(br2)每个人偶拥有 20 点生命值，并与你绑定。最多可以同时活动 8 个人偶。它们会跟随你，使用自己的装备战斗，也可以在持有符纸时自行治疗友方。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "不用担心弄丢$(br2)登出或死亡时，活动中的人偶会自动安全收起，之后可以随你一起恢复。"
+    }
+  ]
+}

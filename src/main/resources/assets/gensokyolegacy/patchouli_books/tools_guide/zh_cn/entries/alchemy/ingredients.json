@@ -1,0 +1,18 @@
+{
+  "name": "炼金材料",
+  "icon": "gensokyolegacy:ghost_fire_mushroom",
+  "category": "gensokyolegacy:alchemy",
+  "advancement": "gensokyolegacy:main/alchemy",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "幻想乡的植物",
+      "text": "许多炼金配方都依赖幻想乡特有的植物：产自魔法森林的鬼火菇、梦华菇和妖瘴菇，以及星星花和燃蒲。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "最好储备多种材料，许多配方会组合数种植物，有些还需要粉末、怪物掉落物等熟悉的材料。每种炼金锅配方的准确材料，都可以在 JEI 中查看。"
+    }
+  ]
+}

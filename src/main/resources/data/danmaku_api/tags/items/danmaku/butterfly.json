@@ -1,0 +1,22 @@
+{
+  "values": [
+    "danmaku_api:white_butterfly_danmaku",
+    "danmaku_api:orange_butterfly_danmaku",
+    "danmaku_api:magenta_butterfly_danmaku",
+    "danmaku_api:light_blue_butterfly_danmaku",
+    "danmaku_api:yellow_butterfly_danmaku",
+    "danmaku_api:lime_butterfly_danmaku",
+    "danmaku_api:pink_butterfly_danmaku",
+    "danmaku_api:gray_butterfly_danmaku",
+    "danmaku_api:light_gray_butterfly_danmaku",
+    "danmaku_api:cyan_butterfly_danmaku",
+    "danmaku_api:purple_butterfly_danmaku",
+    "danmaku_api:blue_butterfly_danmaku",
+    "danmaku_api:brown_butterfly_danmaku",
+    "danmaku_api:green_butterfly_danmaku",
+    "danmaku_api:red_butterfly_danmaku",
+    "danmaku_api:black_butterfly_danmaku",
+    "gensokyolegacy:pink_butterfly_danmaku",
+    "gensokyolegacy:blue_butterfly_danmaku"
+  ]
+}

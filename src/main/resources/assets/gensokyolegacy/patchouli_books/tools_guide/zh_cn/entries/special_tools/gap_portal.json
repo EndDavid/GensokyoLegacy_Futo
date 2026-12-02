@@ -1,0 +1,19 @@
+{
+  "name": "隙间传送门",
+  "icon": "gensokyolegacy:gap_portal",
+  "category": "gensokyolegacy:special_tools",
+  "advancement": "gensokyolegacy:main/obtain_gap_portal",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "gensokyolegacy:gap_portal",
+      "title": "快捷通道",
+      "text": "可以把走进去的生物送往与之配对的另一座传送门；放下第一座传送门后，你会得到与之连接的传送门，用来建立另一端。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "隙间可以传送生物、部分弹射物、掉落物、点燃的tnt等，更多用途尚待发掘。"
+    }
+  ]
+}

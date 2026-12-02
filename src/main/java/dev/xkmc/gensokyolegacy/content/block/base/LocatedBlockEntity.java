@@ -1,0 +1,65 @@
+package dev.xkmc.gensokyolegacy.content.block.base;
+
+import dev.xkmc.gensokyolegacy.content.attachment.home.core.IHomeHolder;
+import dev.xkmc.gensokyolegacy.content.attachment.home.datamap.BedData;
+import dev.xkmc.gensokyolegacy.content.attachment.index.StructureKey;
+import dev.xkmc.l2library.base.tile.BaseBlockEntity;
+import dev.xkmc.l2modularblock.tile_api.TickableBlockEntity;
+import dev.xkmc.l2serial.serialization.SerialClass;
+import dev.xkmc.l2serial.serialization.SerialClass.SerialField;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+@SerialClass
+public class LocatedBlockEntity extends BaseBlockEntity implements TickableBlockEntity {
+
+	@SerialField
+	protected StructureKey key;
+	@SerialField
+	protected boolean located = false;
+
+	public LocatedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	@Override
+	public void tick() {
+		if (System.getProperty("gl.bedtick") != null) {
+			org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy")
+					.info("bedtick {} at {}", getClass().getSimpleName(), getBlockPos());
+		}
+		if (level instanceof ServerLevel sl) {
+			// retry while unlinked: template-placed beds carry baked `located=1, key=null` BE data,
+			// so a one-shot locate would leave them unlinked and they would never spawn
+			if (!located || key == null && sl.getGameTime() % 100 == 0) {
+				located = true;
+				var home = IHomeHolder.find(sl, getBlockPos());
+				var bed = BedData.of(getBlockState().getBlock());
+				if (System.getProperty("gl.linktest") != null) {
+					org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy").info(
+							"linkassign {}: home={} bed={} supported={}", getBlockPos(),
+							home == null ? "null" : home.key(),
+							bed == null ? "null" : bed.type(),
+							home != null && bed != null && home.supportEntity(bed.type()));
+				}
+				if (home != null && bed != null && home.supportEntity(bed.type())) {
+					key = home.key();
+					setChanged();
+				}
+			}
+		}
+	}
+
+	public boolean linked() {
+		return key != null;
+	}
+
+	public void setLink(StructureKey key) {
+		this.key = key;
+		setChanged();
+		sync();
+	}
+
+}

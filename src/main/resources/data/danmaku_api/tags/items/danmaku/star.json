@@ -1,0 +1,21 @@
+{
+  "values": [
+    "danmaku_api:white_star_danmaku",
+    "danmaku_api:orange_star_danmaku",
+    "danmaku_api:magenta_star_danmaku",
+    "danmaku_api:light_blue_star_danmaku",
+    "danmaku_api:yellow_star_danmaku",
+    "danmaku_api:lime_star_danmaku",
+    "danmaku_api:pink_star_danmaku",
+    "danmaku_api:gray_star_danmaku",
+    "danmaku_api:light_gray_star_danmaku",
+    "danmaku_api:cyan_star_danmaku",
+    "danmaku_api:purple_star_danmaku",
+    "danmaku_api:blue_star_danmaku",
+    "danmaku_api:brown_star_danmaku",
+    "danmaku_api:green_star_danmaku",
+    "danmaku_api:red_star_danmaku",
+    "danmaku_api:black_star_danmaku",
+    "gensokyolegacy:star_danmaku"
+  ]
+}

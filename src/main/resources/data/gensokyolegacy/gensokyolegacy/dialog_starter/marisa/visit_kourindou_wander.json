@@ -1,0 +1,39 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:visit_structure",
+      "structure": "gensokyolegacy:morichika_shop"
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_talk_01"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "next": {
+          "animations": [
+            "dialog_decline"
+          ],
+          "options": [
+            {
+              "type": "gensokyolegacy:simple",
+              "actions": [],
+              "conditions": [],
+              "text": "gensokyolegacy/marisa/visit_kourindou/option/stay/end"
+            }
+          ],
+          "text": "gensokyolegacy/marisa/visit_kourindou/dialog/marisa/visit_kourindou/stay_ans"
+        },
+        "text": "gensokyolegacy/marisa/visit_kourindou/option/stay"
+      }
+    ],
+    "text": "gensokyolegacy/marisa/visit_kourindou/dialog/marisa/visit_kourindou/wander"
+  },
+  "text": "gensokyolegacy/marisa/visit_kourindou/starter/wander",
+  "weight": 30
+}

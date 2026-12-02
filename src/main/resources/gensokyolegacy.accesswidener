@@ -1,0 +1,116 @@
+accessWidener v2 named
+
+# Forge un-finaled this class so mods can extend it; the port keeps the same freedom.
+extendable class net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+
+# Forge widened the tag-appender plumbing so datagen helpers outside the package can chain on it.
+accessible class net/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender
+accessible method net/minecraft/data/tags/IntrinsicHolderTagsProvider tag (Lnet/minecraft/tags/TagKey;)Lnet/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender;
+accessible class net/minecraft/data/tags/TagsProvider$TagAppender
+accessible method net/minecraft/data/tags/TagsProvider$TagAppender add (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/data/tags/TagsProvider$TagAppender;
+accessible method net/minecraft/data/tags/TagsProvider$TagAppender add ([Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/data/tags/TagsProvider$TagAppender;
+
+# Forge exposed the particle type constructor so mods can declare simple particles.
+accessible method net/minecraft/core/particles/SimpleParticleType <init> (Z)V
+
+# Forge exposed the recipe builders' private state so mods can extend the builder DSL.
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder advancement Lnet/minecraft/advancements/Advancement$Builder;
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder group Ljava/lang/String;
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder result Lnet/minecraft/world/item/Item;
+accessible field net/minecraft/data/recipes/ShapelessRecipeBuilder advancement Lnet/minecraft/advancements/Advancement$Builder;
+accessible field net/minecraft/data/recipes/ShapelessRecipeBuilder group Ljava/lang/String;
+accessible field net/minecraft/data/recipes/ShapelessRecipeBuilder result Lnet/minecraft/world/item/Item;
+
+# Generated from the last scan by port/aw-from-wall.py
+accessible field net/minecraft/world/entity/ai/attributes/AttributeModifier nameGetter Ljava/util/function/Supplier;
+accessible field net/minecraft/commands/CommandSourceStack source Lnet/minecraft/commands/CommandSource;
+accessible field net/minecraft/world/level/storage/loot/entries/CompositeEntryBase children [Lnet/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer;
+accessible field net/minecraft/world/level/storage/loot/providers/number/ConstantValue value F
+accessible field net/minecraft/world/entity/Entity blockPosition Lnet/minecraft/core/BlockPos;
+accessible field net/minecraft/world/entity/Entity position Lnet/minecraft/world/phys/Vec3;
+accessible field net/minecraft/client/renderer/LevelRenderer entityRenderDispatcher Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+accessible field net/minecraft/world/level/storage/loot/entries/LootItem item Lnet/minecraft/world/item/Item;
+accessible field net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer functions [Lnet/minecraft/world/level/storage/loot/functions/LootItemFunction;
+accessible field net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer weight I
+accessible field net/minecraft/world/effect/MobEffectInstance ambient Z
+accessible field net/minecraft/world/effect/MobEffectInstance amplifier I
+accessible field net/minecraft/world/effect/MobEffectInstance duration I
+accessible field net/minecraft/world/effect/MobEffectInstance showIcon Z
+accessible field net/minecraft/world/effect/MobEffectInstance visible Z
+accessible field net/minecraft/client/MouseHandler xpos D
+accessible field net/minecraft/client/MouseHandler ypos D
+accessible field net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator globalFluidPicker Ljava/util/function/Supplier;
+accessible field net/minecraft/world/level/block/entity/RandomizableContainerBlockEntity lootTable Lnet/minecraft/resources/ResourceLocation;
+accessible field net/minecraft/world/entity/ai/sensing/Sensor timeToTick J
+accessible field net/minecraft/world/level/storage/loot/functions/SetItemCountFunction add Z
+accessible field net/minecraft/world/level/storage/loot/functions/SetItemCountFunction value Lnet/minecraft/world/level/storage/loot/providers/number/NumberProvider;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe result Lnet/minecraft/world/item/ItemStack;
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder count I
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder rows Ljava/util/List;
+accessible field net/minecraft/world/item/crafting/ShapelessRecipe result Lnet/minecraft/world/item/ItemStack;
+accessible field net/minecraft/data/recipes/ShapelessRecipeBuilder count I
+accessible field net/minecraft/data/recipes/ShapelessRecipeBuilder ingredients Ljava/util/List;
+accessible field net/minecraft/world/item/crafting/SmithingTransformRecipe addition Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/world/item/crafting/SmithingTransformRecipe base Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/world/item/crafting/SmithingTransformRecipe result Lnet/minecraft/world/item/ItemStack;
+accessible field net/minecraft/world/item/crafting/SmithingTransformRecipe template Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/data/recipes/SmithingTransformRecipeBuilder addition Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/data/recipes/SmithingTransformRecipeBuilder advancement Lnet/minecraft/advancements/Advancement$Builder;
+accessible field net/minecraft/data/recipes/SmithingTransformRecipeBuilder base Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/data/recipes/SmithingTransformRecipeBuilder result Lnet/minecraft/world/item/Item;
+accessible field net/minecraft/data/recipes/SmithingTransformRecipeBuilder template Lnet/minecraft/world/item/crafting/Ingredient;
+accessible field net/minecraft/world/level/storage/loot/providers/number/UniformGenerator max Lnet/minecraft/world/level/storage/loot/providers/number/NumberProvider;
+accessible field net/minecraft/world/level/storage/loot/providers/number/UniformGenerator min Lnet/minecraft/world/level/storage/loot/providers/number/NumberProvider;
+
+# Generated from the last scan by port/aw-from-wall.py
+accessible method net/minecraft/world/inventory/AbstractContainerMenu addDataSlot (Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+accessible method net/minecraft/world/entity/player/Inventory hasRemainingSpaceForItem (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+accessible method net/minecraft/world/level/Level getDestroyType (Lnet/minecraft/world/level/GameRules$Key;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+accessible method net/minecraft/world/entity/LivingEntity onEffectAdded (Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/LivingEntity onEffectRemoved (Lnet/minecraft/world/effect/MobEffectInstance;)V
+accessible method net/minecraft/world/entity/LivingEntity onEffectUpdated (Lnet/minecraft/world/effect/MobEffectInstance;ZLnet/minecraft/world/entity/Entity;)V
+
+# Forge exposed the container screen's geometry through getters; vanilla keeps the fields protected.
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageWidth I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageHeight I
+
+# Forge exposed the shaped-recipe builder's Result holder and pattern map to subclasses.
+accessible class net/minecraft/data/recipes/ShapedRecipeBuilder$Result
+accessible field net/minecraft/data/recipes/ShapedRecipeBuilder key Ljava/util/Map;
+
+# Forge exposed these brain internals to subclasses outside the package.
+accessible field net/minecraft/world/entity/ai/behavior/GateBehavior behaviors Lnet/minecraft/world/entity/ai/behavior/ShufflingList;
+accessible field net/minecraft/world/entity/ai/behavior/Behavior entryCondition Ljava/util/Map;
+
+# Forge exposed these to subclasses/helpers outside their package.
+accessible field net/minecraft/world/entity/LivingEntity activeEffects Ljava/util/Map;
+accessible field net/minecraft/advancements/critereon/StatePropertiesPredicate$Builder matchers Ljava/util/List;
+accessible class net/minecraft/advancements/critereon/StatePropertiesPredicate$RangedPropertyMatcher
+
+# The custom chunk generator copies the fluid picker the superclass built (final, so mutable).
+mutable field net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator globalFluidPicker Ljava/util/function/Supplier;
+
+# Forge un-finaled Sensor#tick so custom sensors can throttle their scan rate.
+extendable method net/minecraft/world/entity/ai/sensing/Sensor tick (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V
+
+# Forge exposed the bound key and the hovered slot to mods.
+accessible field net/minecraft/client/KeyMapping key Lcom/mojang/blaze3d/platform/InputConstants$Key;
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen hoveredSlot Lnet/minecraft/world/inventory/Slot;
+
+# Forge let mods register their own criterion triggers.
+accessible field net/minecraft/advancements/CriteriaTriggers CRITERIA Ljava/util/Map;
+
+# Forge exposed Screen#addRenderableWidget so tabs can add buttons from outside the screen.
+accessible method net/minecraft/client/gui/screens/Screen addRenderableWidget (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+
+# Forge let mods attach render layers to an existing living entity renderer.
+accessible method net/minecraft/client/renderer/entity/LivingEntityRenderer addLayer (Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+
+# Diagnostic: list the layers attached to a living entity renderer.
+accessible field net/minecraft/client/renderer/entity/LivingEntityRenderer layers Ljava/util/List;
+
+# Forge patched KeyMapping so every mapping sharing a key receives the state change.
+accessible method net/minecraft/client/KeyMapping setDown (Z)V
+accessible field net/minecraft/client/KeyMapping ALL Ljava/util/Map;

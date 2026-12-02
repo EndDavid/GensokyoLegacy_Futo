@@ -1,0 +1,57 @@
+{
+  "feature": "gensokyolegacy:magical_forest/mushroom_medium",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "gensokyolegacy:noise_band",
+      "max": -0.4,
+      "noise": "gensokyolegacy:magical_forest_type"
+    },
+    {
+      "type": "gensokyolegacy:grid_exclusion",
+      "layers": [
+        {
+          "distance": 5,
+          "layer": {
+            "cell": 28,
+            "chance": 0.85,
+            "margin": 5,
+            "salt": 7310001
+          }
+        },
+        {
+          "distance": 4,
+          "layer": {
+            "cell": 18,
+            "chance": 0.95,
+            "margin": 3,
+            "salt": 7310002
+          }
+        }
+      ]
+    },
+    {
+      "type": "gensokyolegacy:avoid_structures",
+      "margin": 4,
+      "structures": [
+        "gensokyolegacy:marisa_house",
+        "gensokyolegacy:morichika_shop",
+        "gensokyolegacy:hakurei_shrine",
+        "gensokyolegacy:alice_house"
+      ]
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

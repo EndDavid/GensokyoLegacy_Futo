@@ -1,0 +1,18 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [],
+  "ingredients": [
+    {
+      "count": 8,
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 4,
+    "restockTime": 24000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:coin"
+  }
+}

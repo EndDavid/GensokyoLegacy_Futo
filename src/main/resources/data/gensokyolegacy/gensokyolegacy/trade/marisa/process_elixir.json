@@ -1,0 +1,26 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:home_bound"
+    },
+    {
+      "type": "gensokyolegacy:self_reputation",
+      "reputation": 80
+    }
+  ],
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "gensokyolegacy:mundane_hexbrew_bottle"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 16,
+    "restockTime": 24000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:hexbrew_elixir_bottle"
+  }
+}

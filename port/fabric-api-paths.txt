@@ -1,0 +1,3 @@
+HudRenderCallback=D:\codename_EndDavid\hello java\GensokyoLegacy_Futo\.gradle\loom-cache\remapped_mods\remapped\net\fabricmc\fabric-api\fabric-rendering-v1-c2d2b86c\3.0.8+1802ada577\fabric-rendering-v1-c2d2b86c-3.0.8+1802ada577.jar
+KeyBindingHelper=D:\codename_EndDavid\hello java\GensokyoLegacy_Futo\.gradle\loom-cache\remapped_mods\remapped\net\fabricmc\fabric-api\fabric-key-binding-api-v1-c2d2b86c\1.0.37+1802ada577\fabric-key-binding-api-v1-c2d2b86c-1.0.37+1802ada577.jar
+ResourceManagerHelper=D:\codename_EndDavid\hello java\GensokyoLegacy_Futo\.gradle\loom-cache\remapped_mods\remapped\net\fabricmc\fabric-api\fabric-resource-loader-v0-c2d2b86c\0.11.10+1802ada577\fabric-resource-loader-v0-c2d2b86c-0.11.10+1802ada577.jar

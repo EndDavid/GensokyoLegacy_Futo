@@ -1,0 +1,38 @@
+package dev.xkmc.l2library.base.effects;
+
+import dev.xkmc.l2library.init.events.ClientEffectRenderEvents;
+import dev.xkmc.l2serial.network.SerialPacketBase;
+import dev.xkmc.l2serial.serialization.SerialClass;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraftforge.network.NetworkEvent;
+
+import java.util.UUID;
+
+@SerialClass
+public class EffectToClient extends SerialPacketBase {
+
+	@SerialClass.SerialField
+	public int entity;
+	@SerialClass.SerialField
+	public MobEffect effect;
+	@SerialClass.SerialField
+	public boolean exist;
+	@SerialClass.SerialField
+	public int level;
+
+	public EffectToClient(int entity, MobEffect effect, boolean exist, int level) {
+		this.entity = entity;
+		this.effect = effect;
+		this.exist = exist;
+		this.level = level;
+	}
+
+	@Deprecated
+	public EffectToClient() {
+	}
+
+	@Override
+	public void handle(NetworkEvent.Context context) {
+		ClientEffectRenderEvents.sync(this);
+	}
+}

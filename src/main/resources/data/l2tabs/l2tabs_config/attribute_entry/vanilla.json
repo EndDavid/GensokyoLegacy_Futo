@@ -1,0 +1,19 @@
+{
+  "list": [
+    { "id": "minecraft:generic.max_health", "usePercent": false, "order": 1000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.armor", "usePercent": false, "order": 2000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.armor_toughness", "usePercent": false, "order": 3000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.knockback_resistance", "usePercent": false, "order": 4000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.movement_speed", "usePercent": false, "order": 5000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.attack_damage", "usePercent": false, "order": 6000, "intrinsic": 0.0 },
+    { "id": "minecraft:generic.attack_speed", "usePercent": false, "order": 7000, "intrinsic": 0.0 },
+    { "id": "reach-entity-attributes:reach", "usePercent": false, "order": 8000, "intrinsic": 4.5 },
+    { "id": "reach-entity-attributes:attack_range", "usePercent": false, "order": 9000, "intrinsic": 3.0 },
+    { "id": "minecraft:generic.luck", "usePercent": false, "order": 10000, "intrinsic": 0.0 },
+    { "id": "l2damagetracker:crit_rate", "usePercent": true, "order": 11000, "intrinsic": 0.0 },
+    { "id": "l2damagetracker:crit_damage", "usePercent": true, "order": 12000, "intrinsic": 0.0 },
+    { "id": "l2damagetracker:bow_strength", "usePercent": true, "order": 13000, "intrinsic": 0.0 },
+    { "id": "l2damagetracker:explosion_damage", "usePercent": true, "order": 14000, "intrinsic": 0.0 },
+    { "id": "l2damagetracker:fire_damage", "usePercent": true, "order": 15000, "intrinsic": 0.0 }
+  ]
+}

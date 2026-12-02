@@ -1,0 +1,69 @@
+_ref+lib_mods/
+
+# prompt custom
+.github/copilot-instructions.md
+
+# build
+build/
+.gradle/
+.loom-cache/
+out/
+bin/
+*.class
+
+# run
+run/
+
+# logs
+*.log
+*.log.gz
+hs_err_pid*
+replay_pid*
+*.hprof
+crash-reports/
+
+# scratch
+/*.err
+/*.args
+/*.txt
+/*.jar
+/*.psd
+/javac.*.args
+/scan*.txt
+/wall*.err
+
+port/_*
+port_check_status.txt
+port/client.pid
+port/*.pid
+port/crash/
+port/crash2/
+port/jarcheck/
+__pycache__/
+*.pyc
+
+# tmps
+tmp_*
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+
+# IDE / OS
+.idea/*
+!.idea/vcs.xml
+!.idea/modules.xml
+!.idea/misc.xml
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.code-workspace
+Thumbs.db
+Desktop.ini
+.DS_Store

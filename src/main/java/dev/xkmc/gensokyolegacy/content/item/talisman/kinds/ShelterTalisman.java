@@ -1,0 +1,38 @@
+package dev.xkmc.gensokyolegacy.content.item.talisman.kinds;
+
+import dev.xkmc.gensokyolegacy.content.item.talisman.core.TalismanContext;
+import dev.xkmc.gensokyolegacy.content.item.talisman.core.TalismanPaperItem;
+import dev.xkmc.gensokyolegacy.init.data.GLLang;
+import dev.xkmc.l2damagetracker.contents.attack.AttackCache;
+import dev.xkmc.l2damagetracker.contents.attack.DamageModifier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+
+public class ShelterTalisman extends TalismanPaperItem {
+
+	public ShelterTalisman(Properties p, int durability, int color, GLLang.LangEntry name) {
+		super(p, durability, color, name);
+	}
+
+	@Override
+	public void onDamaged(TalismanContext ctx, AttackCache event) {
+		if (ctx.isOnCooldown()) return;
+		event.addDealtModifier(DamageModifier.nonlinearFinal(614, f -> {
+			if (f >= event.getAttackTarget().getHealth() * 0.2) {
+				ctx.addCooldown(100);
+				ctx.hurtItem();
+				return f * 0.5f;
+			}
+			return f;
+		}));
+	}
+
+	@Override
+	protected void appendTalismanDesc(ItemStack stack, List<Component> list) {
+		list.add(GLLang.Talisman.SHELTER.get());
+		list.add(GLLang.Talisman.EQUIP.get());
+	}
+
+}

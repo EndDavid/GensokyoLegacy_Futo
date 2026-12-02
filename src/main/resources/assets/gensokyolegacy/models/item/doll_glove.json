@@ -1,0 +1,86 @@
+{
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "gensokyolegacy:item/doll_glove/doll_glove"
+    }
+  },
+  "gui_light": "front",
+  "loader": "gensokyolegacy:separate_transforms",
+  "overrides": [
+    {
+      "model": "gensokyolegacy:item/glove_summon",
+      "predicate": {
+        "gensokyolegacy:glove_display": 1.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_volley",
+      "predicate": {
+        "gensokyolegacy:glove_display": 2.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_super",
+      "predicate": {
+        "gensokyolegacy:glove_display": 3.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_suicide",
+      "predicate": {
+        "gensokyolegacy:glove_display": 4.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_icon_summon",
+      "predicate": {
+        "gensokyolegacy:glove_display": 5.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_icon_volley",
+      "predicate": {
+        "gensokyolegacy:glove_display": 6.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_icon_super",
+      "predicate": {
+        "gensokyolegacy:glove_display": 7.0
+      }
+    },
+    {
+      "model": "gensokyolegacy:item/glove_icon_suicide",
+      "predicate": {
+        "gensokyolegacy:glove_display": 8.0
+      }
+    }
+  ],
+  "perspectives": {
+    "firstperson_lefthand": {
+      "parent": "gensokyolegacy:custom/doll_glove_hand",
+      "textures": {
+        "0": "gensokyolegacy:item/doll_glove/glove_hand"
+      }
+    },
+    "firstperson_righthand": {
+      "parent": "gensokyolegacy:custom/doll_glove_hand",
+      "textures": {
+        "0": "gensokyolegacy:item/doll_glove/glove_hand"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "gensokyolegacy:custom/doll_glove_hand",
+      "textures": {
+        "0": "gensokyolegacy:item/doll_glove/glove_hand"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "gensokyolegacy:custom/doll_glove_hand",
+      "textures": {
+        "0": "gensokyolegacy:item/doll_glove/glove_hand"
+      }
+    }
+  }
+}

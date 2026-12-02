@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "gensokyolegacy:multi_spread",
+    "attempts": 24,
+    "salt": 893231697,
+    "spacing": 32
+  },
+  "structures": [
+    {
+      "structure": "gensokyolegacy:hakurei_shrine",
+      "weight": 1
+    }
+  ]
+}

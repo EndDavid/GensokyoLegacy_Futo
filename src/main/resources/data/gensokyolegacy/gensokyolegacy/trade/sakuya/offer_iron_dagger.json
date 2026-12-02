@@ -1,0 +1,18 @@
+{
+  "character": "gensokyolegacy:izayoi_sakuya",
+  "conditions": [],
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "recurrence": {
+    "maxStock": 16,
+    "restockTime": 24000
+  },
+  "result": {
+    "Count": 1,
+    "id": "gensokyolegacy:iron_dagger"
+  }
+}

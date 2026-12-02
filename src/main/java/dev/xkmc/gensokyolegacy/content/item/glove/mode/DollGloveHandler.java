@@ -1,0 +1,111 @@
+package dev.xkmc.gensokyolegacy.content.item.glove.mode;
+
+import dev.xkmc.gensokyolegacy.content.attachment.doll.DollAttachment;
+import dev.xkmc.gensokyolegacy.content.entity.dolls.DollEntity;
+import dev.xkmc.gensokyolegacy.content.entity.dolls.menu.DollLoadoutProvider;
+import dev.xkmc.gensokyolegacy.content.item.glove.DollGloveItem;
+import dev.xkmc.gensokyolegacy.init.registrate.GLMeta;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.*;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Per-mode behavior behind the {@link DollGloveMode} enum, mirroring {@code UmbrellaMode}. Server-side.
+ *
+ * @see "doc/design/doll/glove.md"
+ */
+public abstract class DollGloveHandler {
+
+	/**
+	 * Editor-open reach for doll right-click, in blocks (glove.md §2b).
+	 */
+	public static final double EDITOR_RANGE = 16;
+
+	public abstract ItemStack icon();
+
+	public abstract Component displayName();
+
+	public abstract Component description();
+
+	public InteractionResultHolder<ItemStack> handleUse(Level level, Player player, InteractionHand hand, ItemStack stack, DollGloveItem item) {
+		return InteractionResultHolder.pass(stack);
+	}
+
+	/**
+	 * Whether left-click issues this mode's command. Attack modes only — the
+	 * editor open stays right-click only so fighting never pops a menu.
+	 */
+	public boolean isAttackCommand() {
+		return false;
+	}
+
+	/**
+	 * Left-click path (server-side): the attack-mode command at the cached
+	 * ray-trace target, without the editor check.
+	 */
+	public void performAttack(ServerPlayer sp, InteractionHand hand, ItemStack stack, DollGloveItem item) {
+		performAttackOn(sp, GLMeta.GLOVE_TARGET.type().getOrCreate(sp).resolve(sp, stack), hand, stack, item);
+	}
+
+	/**
+	 * Attack-mode command at an explicit target (server-side): validity, feedback and cooldown mirror
+	 * the right-click path, minus the editor check. Non-attack modes ignore the call.
+	 */
+	public void performAttackOn(ServerPlayer sp, @Nullable LivingEntity target, InteractionHand hand, ItemStack stack, DollGloveItem item) {
+	}
+
+	protected static DollAttachment attachment(ServerPlayer sp) {
+		return GLMeta.DOLL.type().getOrCreate(sp);
+	}
+
+	/**
+	 * Right-click editor shortcut: an owned doll under the crosshair — or any doll if the holder is in
+	 * creative — opens its loadout instead of the mode action. Unlike attack commands, it re-traces
+	 * fresh and never consults the cached target.
+	 */
+	protected static boolean tryOpenEditor(ServerPlayer sp, DollGloveItem item) {
+		DollEntity doll = rayTraceDoll(sp);
+		// loadoutCapable rather than "has an empty loadout": a summon and a gadget have no
+		// editor to open, so the crosshair falls through to the mode action (summon.md §2)
+		if (doll != null && doll.nature().loadoutCapable() && (doll.isOwner(sp) || sp.getAbilities().instabuild)) {
+			DollLoadoutProvider.open(sp, doll);
+			cooldown(sp, item);
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * The doll under the holder's crosshair right now (server-side, occluded by blocks), or null.
+	 * Fresh trace every call — no cache, no TTL.
+	 */
+	@Nullable
+	private static DollEntity rayTraceDoll(ServerPlayer sp) {
+		Level level = sp.level();
+		Vec3 from = sp.getEyePosition();
+		Vec3 dir = sp.getViewVector(1.0F);
+		Vec3 to = from.add(dir.scale(EDITOR_RANGE));
+		BlockHitResult block = level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, sp));
+		double blockDist = block.getType() == HitResult.Type.MISS ? EDITOR_RANGE : from.distanceTo(block.getLocation());
+		AABB box = sp.getBoundingBox().expandTowards(dir.scale(EDITOR_RANGE)).inflate(1);
+		EntityHitResult hit = ProjectileUtil.getEntityHitResult(sp, from, to, box,
+				e -> e instanceof DollEntity doll && doll.isAlive() && doll.isPickable(),
+				EDITOR_RANGE * EDITOR_RANGE);
+		if (hit == null || from.distanceTo(hit.getLocation()) > blockDist) return null;
+		return (DollEntity) hit.getEntity();
+	}
+
+	protected static void cooldown(ServerPlayer sp, DollGloveItem item) {
+		if (!sp.isCreative()) sp.getCooldowns().addCooldown(item, 10);
+	}
+
+}

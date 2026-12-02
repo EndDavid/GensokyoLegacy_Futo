@@ -1,0 +1,172 @@
+{
+  "character": "gensokyolegacy:hakurei_reimu",
+  "completionDialog": {
+    "type": "gensokyolegacy:group",
+    "actions": [],
+    "group": "gensokyolegacy/reimu/shared/option/daily_group",
+    "next": {
+      "animations": [
+        "dialog_agree"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_02"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/daily_hunt/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/shared/option/daily_handover"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/shared/dialog/daily_gotem"
+    },
+    "text": "gensokyolegacy/reimu/shared/option/daily_complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:reimu/hostile_loot"
+    }
+  ],
+  "description": "gensokyolegacy/reimu/daily_hunt/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:group",
+    "actions": [],
+    "group": "gensokyolegacy/reimu/shared/option/daily_group",
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_greet"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/daily_hunt/option/follow_up/end/leave"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/daily_hunt/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/reimu/shared/option/daily_follow"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:group",
+    "actions": [],
+    "group": "gensokyolegacy/reimu/shared/option/daily_group",
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_think"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/daily_hunt/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/daily_hunt/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/daily_hunt/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/daily_hunt/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/daily_hunt/dialog/reimu/daily_hunt/start/dialog_1"
+    },
+    "text": "gensokyolegacy/reimu/shared/option/daily_start"
+  },
+  "recurrence": {
+    "cooldown": 24000
+  },
+  "requirements": {
+    "a-kill": {
+      "type": "gensokyolegacy:kill_enemy",
+      "count": 12,
+      "text": "gensokyolegacy/reimu/daily_hunt/requirement/kill"
+    },
+    "b-loot": {
+      "type": "gensokyolegacy:roll_item",
+      "table": "gensokyolegacy:quest_req/reimu/daily_hunt/daily_hunt"
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 80
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 5,
+      "max_cap": 120,
+      "reputation": 10,
+      "soft_cap": 150
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:reimu/daily_hunt"
+    }
+  ],
+  "title": "gensokyolegacy/reimu/daily_hunt/quest/title"
+}

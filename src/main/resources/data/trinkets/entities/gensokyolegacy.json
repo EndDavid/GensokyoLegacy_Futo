@@ -1,0 +1,11 @@
+{
+  "slots": [
+    "head/hat",
+    "chest/back",
+    "hand/ring",
+    "head/face"
+  ],
+  "entities": [
+    "minecraft:player"
+  ]
+}

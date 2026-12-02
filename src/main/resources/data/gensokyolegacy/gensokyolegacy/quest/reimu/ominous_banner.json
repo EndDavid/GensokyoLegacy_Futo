@@ -1,0 +1,192 @@
+{
+  "character": "gensokyolegacy:hakurei_reimu",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_agree"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_decline"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/ominous_banner/option/complete/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/complete/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/ominous_banner/option/complete/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/ominous_banner/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/ominous_banner/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/reimu/ominous_banner/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:reimu/hostile_loot"
+    }
+  ],
+  "description": "gensokyolegacy/reimu/ominous_banner/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_02"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/ominous_banner/option/follow_up/end/leave"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/ominous_banner/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/reimu/ominous_banner/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_think"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_03"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/ominous_banner/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/ominous_banner/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_talk_04"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/reimu/ominous_banner/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/reimu/ominous_banner/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/reimu/ominous_banner/dialog/reimu/ominous_banner/start/dialog_1"
+    },
+    "text": "gensokyolegacy/reimu/ominous_banner/option/start"
+  },
+  "requirements": {
+    "a-banner": {
+      "type": "gensokyolegacy:submit_item",
+      "ingredients": [
+        {
+          "type": "forge:nbt",
+          "count": 1,
+          "item": "minecraft:white_banner",
+          "nbt": "{BlockEntityTag:{Patterns:[{Color:9,Pattern:\"mr\"},{Color:8,Pattern:\"bs\"},{Color:7,Pattern:\"cs\"},{Color:8,Pattern:\"bo\"},{Color:15,Pattern:\"ms\"},{Color:8,Pattern:\"hh\"},{Color:8,Pattern:\"mc\"},{Color:15,Pattern:\"bo\"}],id:\"minecraft:banner\"},HideFlags:32,display:{Name:'{\"color\":\"gold\",\"translate\":\"block.minecraft.ominous_banner\"}'}}",
+          "text": "Ominous Banner"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 200
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 10,
+      "max_cap": 300,
+      "reputation": 20,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:reimu/ominous_banner"
+    }
+  ],
+  "title": "gensokyolegacy/reimu/ominous_banner/quest/title"
+}

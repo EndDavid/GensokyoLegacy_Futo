@@ -1,0 +1,25 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "conditions": [
+    {
+      "type": "gensokyolegacy:visit_structure",
+      "structure": "gensokyolegacy:hakurei_shrine"
+    }
+  ],
+  "dialog": {
+    "animations": [
+      "dialog_agree"
+    ],
+    "options": [
+      {
+        "type": "gensokyolegacy:simple",
+        "actions": [],
+        "conditions": [],
+        "text": "gensokyolegacy/marisa/visit_shrine/option/bye"
+      }
+    ],
+    "text": "gensokyolegacy/marisa/visit_shrine/dialog/marisa/visit_shrine/calm"
+  },
+  "text": "gensokyolegacy/marisa/visit_shrine/starter/calm",
+  "weight": 30
+}

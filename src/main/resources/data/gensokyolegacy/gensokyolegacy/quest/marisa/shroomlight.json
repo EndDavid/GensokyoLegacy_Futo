@@ -1,0 +1,169 @@
+{
+  "character": "gensokyolegacy:kirisame_marisa",
+  "completionDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_02"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:complete_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/shroomlight/option/complete/handover/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/handover/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/shroomlight/option/complete/handover"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/complete/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/shroomlight/option/complete"
+  },
+  "conditions": [
+    {
+      "type": "gensokyolegacy:has_quest_completed",
+      "quest": "gensokyolegacy:marisa/nether_mushroom_prep"
+    }
+  ],
+  "description": "gensokyolegacy/marisa/shroomlight/quest/desc",
+  "followUpDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_04"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_think"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/shroomlight/option/follow_up/end/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/follow_up/end/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/shroomlight/option/follow_up/end"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/follow_up/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/shroomlight/option/follow_up"
+  },
+  "initialDialog": {
+    "type": "gensokyolegacy:simple",
+    "actions": [],
+    "conditions": [],
+    "next": {
+      "animations": [
+        "dialog_talk_05"
+      ],
+      "options": [
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_decline"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/shroomlight/option/start/reject/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/reject/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/shroomlight/option/start/reject"
+        },
+        {
+          "type": "gensokyolegacy:simple",
+          "actions": [
+            {
+              "type": "gensokyolegacy:start_quest"
+            }
+          ],
+          "conditions": [],
+          "next": {
+            "animations": [
+              "dialog_agree"
+            ],
+            "options": [
+              {
+                "type": "gensokyolegacy:simple",
+                "actions": [],
+                "conditions": [],
+                "text": "gensokyolegacy/marisa/shroomlight/option/start/accept/end"
+              }
+            ],
+            "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/accept/dialog_1"
+          },
+          "text": "gensokyolegacy/marisa/shroomlight/option/start/accept"
+        }
+      ],
+      "text": "gensokyolegacy/marisa/shroomlight/dialog/marisa/shroomlight/start/dialog_1"
+    },
+    "text": "gensokyolegacy/marisa/shroomlight/option/start"
+  },
+  "requirements": {
+    "a-light": {
+      "type": "gensokyolegacy:submit_item",
+      "ingredients": [
+        {
+          "count": 8,
+          "item": "minecraft:shroomlight"
+        }
+      ]
+    }
+  },
+  "rewards": [
+    {
+      "type": "gensokyolegacy:exp",
+      "point": 150
+    },
+    {
+      "type": "gensokyolegacy:reputation",
+      "cap_increase": 0,
+      "max_cap": 300,
+      "reputation": 10,
+      "soft_cap": 300
+    },
+    {
+      "type": "gensokyolegacy:loot_table",
+      "table": "gensokyolegacy:marisa/shroomlight"
+    }
+  ],
+  "title": "gensokyolegacy/marisa/shroomlight/quest/title"
+}

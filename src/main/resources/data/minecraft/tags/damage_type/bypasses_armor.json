@@ -1,0 +1,11 @@
+{
+  "values": [
+    "danmaku_api:danmaku",
+    "danmaku_api:abyssal_danmaku",
+    "gensokyolegacy:drowning",
+    "l2damagetracker:mob_attack-bypass_armor",
+    "l2damagetracker:mob_attack-bypass_armor-bypass_magic",
+    "l2damagetracker:player_attack-bypass_armor",
+    "l2damagetracker:player_attack-bypass_armor-bypass_magic"
+  ]
+}

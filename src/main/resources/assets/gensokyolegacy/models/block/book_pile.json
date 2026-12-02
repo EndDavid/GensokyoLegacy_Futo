@@ -1,0 +1,6 @@
+{
+  "parent": "gensokyolegacy:custom/book/books_0",
+  "textures": {
+    "books": "gensokyolegacy:block/book/pile"
+  }
+}

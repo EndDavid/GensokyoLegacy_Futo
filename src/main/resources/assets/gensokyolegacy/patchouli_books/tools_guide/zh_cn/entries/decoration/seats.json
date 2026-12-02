@@ -1,0 +1,30 @@
+{
+  "name": "座椅与坐垫",
+  "icon": "gensokyolegacy:cushion",
+  "category": "gensokyolegacy:decoration",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:cushions",
+      "title": "不是交通工具！",
+      "text": "软垫用羊毛絮制，拥有全部 16 种羊毛颜色。对着座椅右键即可入座。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:chair",
+      "title": "靠背椅",
+      "text": "只能放在两格高的空间。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "tag:gensokyolegacy:stool",
+      "title": "木凳",
+      "text": "木凳只有一格高。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "靠背椅也能像桌子一样装饰：手持地毯或榻榻米右键即可铺上各种颜色的坐垫布。用剪刀可以取下坐垫布，并把它收回来。"
+    }
+  ]
+}
