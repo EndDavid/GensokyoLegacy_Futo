@@ -1,5 +1,7 @@
 package dev.xkmc.gensokyolegacy.init.registrate;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.nbt.CompoundTag;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraftforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
@@ -229,8 +231,19 @@ public class GLItems {
 			DC.enumVal("dowser_half", EnumCodec.of(DowserHalf.class, DowserHalf.values()));
 	public static final DCVal<DCStack> UFO_CONTENT = DC.stack("ufo_content");
 	public static final DCVal<ResourceLocation> UFO_LOOT = DC.loc("ufo_loot");
+	/**
+	 * Porting Lib's {@code FluidStack.CODEC} uses an optional {@code VariantTag} default of null;
+	 * decoding the NBT written by that same codec can throw {@code Either.Left.left(null)} on a
+	 * stack without variant data (water), which crashed the item tooltip. Store the PL NBT form
+	 * ({@code Variant/Amount/Tag}) instead, and use its own loader/saver so encode/decode mirror
+	 * each other exactly.
+	 */
+	private static final Codec<FluidStack> WATER_TANK_CODEC = CompoundTag.CODEC.xmap(
+			FluidStack::loadFluidStackFromNBT,
+			stack -> stack.writeToNBT(new CompoundTag()));
+
 	public static final DCVal<FluidStack> WATER_PISTOL_TANK =
-			DC.reg("water_pistol_tank", FluidStack.CODEC, false);
+			DC.reg("water_pistol_tank", WATER_TANK_CODEC, false);
 	public static final DCVal<PartyWandData> PARTY_WAND_DATA = DC.reg("party_wand", PartyWandData.CODEC, false);
 	public static final DCVal<StructureMirrorData> STRUCTURE_MIRROR = DC.reg("structure_mirror", StructureMirrorData.CODEC, false);
 	public static final DCVal<InteriorWandData> INTERIOR_WAND_DATA = DC.reg("interior_wand", InteriorWandData.CODEC, false);

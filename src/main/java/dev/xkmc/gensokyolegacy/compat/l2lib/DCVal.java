@@ -37,7 +37,14 @@ public final class DCVal<T> {
 	public T get(ItemStack stack) {
 		CompoundTag tag = stack.getTag();
 		if (tag == null || !tag.contains(name)) return null;
-		return ser.read(tag.get(name));
+		try {
+			return ser.read(tag.get(name));
+		} catch (RuntimeException ex) {
+			// A malformed/old component must not crash the item tooltip or renderer; drop it.
+			org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy")
+					.warn("Discarding malformed item data {} on {}", name, stack.getItem(), ex);
+			return null;
+		}
 	}
 
 	public T getOrDefault(ItemStack stack, T def) {
@@ -55,7 +62,14 @@ public final class DCVal<T> {
 			remove(stack);
 			return stack;
 		}
-		stack.getOrCreateTag().put(name, ser.write(val));
+		try {
+			stack.getOrCreateTag().put(name, ser.write(val));
+		} catch (RuntimeException ex) {
+			// Never let a broken/legacy value crash an item interaction; drop the value instead.
+			org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy")
+					.warn("Could not write item data {} on {}", name, stack.getItem(), ex);
+			remove(stack);
+		}
 		return stack;
 	}
 

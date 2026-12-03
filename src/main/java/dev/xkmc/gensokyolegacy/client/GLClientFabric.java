@@ -2049,6 +2049,26 @@ public class GLClientFabric implements ClientModInitializer {
 					given++;
 				}
 				log.info("contenttest: gave {} new items", given);
+				try {
+					var pistol = new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.WATER_PISTOL.get());
+					dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.setWater(pistol, 500);
+					log.info("watertest: roundtrip nbt={} water={}", pistol.getTag(),
+							dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.getWater(pistol));
+					var legacy = new net.minecraft.nbt.CompoundTag();
+					legacy.putString("FluidName", "minecraft:water");
+					legacy.putLong("Amount", 1000L);
+					pistol.getOrCreateTag().put("water_pistol_tank", legacy);
+					log.info("watertest: legacy nbt water={}",
+							dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.getWater(pistol));
+					pistol.getOrCreateTag().put("water_pistol_tank", new net.minecraft.nbt.CompoundTag());
+					log.info("watertest: malformed nbt water={} tag={}",
+							dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.getWater(pistol), pistol.getTag());
+					dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.setWater(pistol, 500);
+					var lines = pistol.getTooltipLines(null, net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+					log.info("watertest: tooltip lines={}", lines.size());
+				} catch (Throwable t) {
+					log.error("watertest: failed", t);
+				}
 				var box = base.offset(-3, 0, -3);
 				var basket = box.offset(1, 0, 0);
 				contentBasket = basket;

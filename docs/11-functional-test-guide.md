@@ -142,7 +142,7 @@
 | 物品 | 命令 | 检查点 |
 |---|---|---|
 | Devil Scroll | `/give @s gensokyolegacy:devils_scroll` | 三种模式显示/切换、瞄准镜头锁定、落地免伤、击退规则、激光反击 |
-| Water Pistol | `/give @s gensokyolegacy:water_pistol` | 右键水源装水、右键射击水滴、HUD/耐久/冷却 |
+| Water Pistol | `/give @s gensokyolegacy:water_pistol` | 右键水源装水、右键射击水滴、HUD/耐久/冷却；装水后 tooltip 不应崩溃（已修） |
 | Nitori Wrench | `/give @s gensokyolegacy:nitori_wrench` | 右键损坏铁砧修复、修复掉落装备 |
 | Gift Box | `/give @s gensokyolegacy:gift_box` | 右键打开、随机礼物 |
 | Treasure Tower | `/give @s gensokyolegacy:treasure_tower` | 对矿石/宝石使用、施法动画、 Spiritual Power 消耗 |

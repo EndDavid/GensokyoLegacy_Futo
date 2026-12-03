@@ -163,3 +163,31 @@
 ### 注意
 - 如果玩家在 **portal cooldown** 期间被直接塞进另一扇门，`BasePortalBlock` 会刷新 cooldown（与上游逻辑一致），需要先离开门/等待冷却；正常走路穿过不受影响。
 - 最新 jar：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `29d1d662…`，已安装到实例。
+
+## 11. 水枪右键水源崩溃修复（2026-12-03）
+
+### 崩溃
+`WaterPistolItem.getFluid` -> `DCVal.get` -> `DCReg$1.read` -> Porting Lib `FluidStack.CODEC` 解码时
+`NullPointerException: Either.Left.left(null)`，发生在右键水源装水后客户端渲染物品 tooltip。
+
+### 根因
+PL 2.3.8 的 `FluidStack.CODEC` 第 3 个字段是 `optionalFieldOf("VariantTag", null)`；装水后的 NBT 没有
+`VariantTag` 时，解码会得到一个 null 字段值，`RecordCodecBuilder` 内部 `Either.Left.left(null)` 抛 NPE。
+这是 **编码器/解码器自身不自洽**，不是测试环境问题。
+
+### 修复
+1. `WATER_PISTOL_TANK` 改用 **PL 自己的 NBT 格式**：
+   `CompoundTag.CODEC.xmap(FluidStack::loadFluidStackFromNBT, stack -> stack.writeToNBT(new CompoundTag()))`
+   （格式 `Variant/Amount/Tag`，编码解码严格镜像）。
+2. `DCVal.get/set` 增加异常兜底：坏/旧的 item data 只记录 WARN 并丢弃，不再让 tooltip/交互崩溃。
+3. 兼容旧 NBT：`loadFluidStackFromNBT` 同时支持 `FluidName/Amount` 旧格式，已测。
+
+### 验证
+- 新写水枪 NBT：`{water_pistol_tank:{Amount:500L,Variant:{fluid:"minecraft:water"}}}`，读回 `water=500` ✅
+- 旧 `FluidName/Amount` 格式：读回 `water=1000` ✅
+- 空/畸形 NBT：读回 `water=0`，不崩 ✅
+- 最新 jar：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `f3a38532…`，已安装。
+
+### 代码阶段的教训
+- 凡是 **Codec 编码后再解码** 的组件/NBT，必须保证 encode/decode 同一路径可 roundtrip；只测“写”不测“读”会漏。
+- 对 item component 的读取一律加防御性兜底，避免旧存档/半写入数据在 tooltip 渲染线程崩溃。
