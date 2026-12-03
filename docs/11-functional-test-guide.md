@@ -133,7 +133,7 @@ Treasure Basket 快速测试：
 - [ ] 分类中条目能显示物品/任务/矿石配方，点击不崩
 
 #### G. FCAP 配置
-- [ ] `run/config/gensokyolegacy-common.toml` 中出现 4 个新键：
+- [ ] `run/config/l2configs/gensokyolegacy-server.toml` 中出现 4 个新键：
   - `blocks.treasureBasketRadius`
   - `blocks.treasureBasketExpirySpeed`
   - `blocks.donationEffectDuration`
