@@ -79,6 +79,13 @@ public class GLClient {
 					GensokyoLegacy.loc("yuyuko_fan_mode"), YuyukoFanItem::modePredicate);
 			ItemProperties.register(GLItems.YUYUKO_FAN.get(),
 					GensokyoLegacy.loc("yuyuko_fan_display"), YuyukoFanItem::displayPredicate);
+			ItemProperties.register(GLItems.DEVILS_SCROLL.get(),
+					GensokyoLegacy.loc("devils_scroll_mode"), DevilScrollItem::displayPredicate);
+			ItemProperties.register(GLItems.DOWSER.get(),
+					GensokyoLegacy.loc("dowser_half"), Dowser::halfPredicate);
+			ItemProperties.register(dev.xkmc.gensokyolegacy.init.registrate.block.GLDecoBlocks.LOCUST_PLAQUE.asItem(),
+					PlaqueItem.ALTERNATE_MODEL, (stack, level, entity, seed) ->
+							PlaqueItem.isAlternate(stack) ? 1.0F : 0.0F);
 
 			GLItems.STAR.get().getTypeForRender();
 			GLItems.PINK_BUTTERFLY.get().getTypeForRender();

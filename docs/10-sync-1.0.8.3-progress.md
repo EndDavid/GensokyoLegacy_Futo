@@ -127,3 +127,14 @@
 
 - donation box 投币、treasure tower 施法、devil scroll 三模式的完整玩法流程尚未自动化断言；对应方块/实体/事件/物品注册与入口均已验证。
 - 4 个新角色的对话文本/任务/交易内容未逐句校对。
+
+## 9. 内容可用性硬化首轮（2026-12-03）
+
+- 修复一个实际内容缺口：上游 1.0.8.3 新增的 3 个 item property 之前只加了 import、未注册——`devils_scroll_mode`、`dowser_half`、`locust_plaque` alternate；现已补到 `client/GLClient`，否则新物品模型会始终使用默认模型。
+- 新增 [docs/11-functional-test-guide.md](11-functional-test-guide.md)：按“可自动验证/需手动/已知限制”列出完整手动测试流程与命令。
+- 新增 [docs/12-interface-audit-fcap-portinglib.md](12-interface-audit-fcap-portinglib.md)：FCAP / Porting Lib 逐接口审计与手动检查表。
+- 静态完整性检查：上游 1.0.8.3 jar 的 **4374 个 assets/data 资源在 port 中 0 缺失**；源码缺失项均为 datagen/JEI/Curios/无 Fabric 构建的可选兼容（已记录在 docs/12）。
+- 构建通过：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（11.6MB）。
+- 新 jar 尚未重新安装到实例（仅构建）；手动测试前请确认实例 mods 中 jar 时间戳/版本。
+
+> 进程规范：后续测试只启动并终止**自己记录 PID** 的 java 进程，不再按进程名清理。
