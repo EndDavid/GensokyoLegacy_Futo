@@ -53,6 +53,9 @@ loom {
 			if (project.hasProperty('glrpg')) {
 				vmArg "-Dgl.rpg=${project.property('glrpg')}"
 			}
+			if (project.hasProperty('glwaterdamage')) {
+				vmArg "-Dgl.waterdamage=${project.property('glwaterdamage')}"
+			}
 			if (project.hasProperty('glvoidtest')) {
 				vmArg "-Dgl.voidtest=${project.property('glvoidtest')}"
 			}

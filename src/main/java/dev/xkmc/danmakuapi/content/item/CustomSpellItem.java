@@ -1,5 +1,6 @@
 package dev.xkmc.danmakuapi.content.item;
 
+import dev.xkmc.danmakuapi.api.DanmakuTargetEvent;
 import dev.xkmc.danmakuapi.content.custom.data.ISpellFormData;
 import dev.xkmc.danmakuapi.content.custom.screen.ClientCustomSpellHandler;
 import dev.xkmc.danmakuapi.content.spell.item.SpellContainer;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.MinecraftForge;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -54,6 +56,11 @@ public class CustomSpellItem extends Item implements IGlowingTarget {
 			}
 		} else {
 			LivingEntity target = RayTraceUtil.serverGetTarget(player);
+			var event = new DanmakuTargetEvent(player, target, requireTarget);
+			MinecraftForge.EVENT_BUS.post(event);
+			if (event.isCanceled())
+				return InteractionResultHolder.fail(stack);
+			target = event.getTarget();
 			if (requireTarget && target == null)
 				return InteractionResultHolder.fail(stack);
 			if (!player.getAbilities().instabuild) {

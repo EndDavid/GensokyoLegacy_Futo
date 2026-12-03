@@ -84,6 +84,17 @@
 
 > 说明：上表是“模块存在且被整体打包”的状态；个别接口的具体行为由下方测试确认。
 
+## 2b. 内嵌库与上游版本对齐
+
+| 内嵌库 | 上游版本 | 状态 |
+|---|---|---|
+| danmaku_api | 3.0.6.2 | 已同步缺失文件与功能；剩余差异仅为 Fabric/PL 适配 |
+| fast_projectile_api | 3.1.2 | 文件一致；5 个差异均为适配 |
+| l2damagetracker | 0.4.4 | 缺 Curios/Ars 兼容文件属预期；其余为适配 |
+| l2library / l2serial / l2itemselector | 上游同版本 | 以适配为主，逐接口审计 |
+
+danmaku_api 的 graze/target 事件、`GrazeHandler`、`MoverOwner`、`DanmakuUseEvent.hand`、`sendErasure` 已按 3.0.6.2 接回；这些是 3.0.6 到 3.0.6.2 的真实功能变化。
+
 ## 3. 本模组直接使用的 Porting Lib 接口 → 本移植落点
 
 | PL 接口/类 | 用途 | 移植实现 | 状态 |

@@ -57,7 +57,7 @@ public class LaserItem extends Item {
 		if (GrazeHelper.forbidDanmaku(player))
 			return InteractionResultHolder.fail(stack);
 
-		var event = new DanmakuUseEvent(player, stack, cooldown());
+		var event = new DanmakuUseEvent(player, stack, cooldown(), hand);
 		MinecraftForge.EVENT_BUS.post(event);
 		if (event.isCanceled()) {
 			return InteractionResultHolder.fail(stack);

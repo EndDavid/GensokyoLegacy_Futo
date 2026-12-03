@@ -1,5 +1,6 @@
 package dev.xkmc.danmakuapi.content.item;
 
+import dev.xkmc.danmakuapi.api.DanmakuTargetEvent;
 import dev.xkmc.danmakuapi.content.spell.item.ItemSpell;
 import dev.xkmc.danmakuapi.content.spell.item.SpellContainer;
 import dev.xkmc.danmakuapi.init.data.DanmakuConfig;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.MinecraftForge;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +51,11 @@ public class SpellItem extends ProjectileWeaponItem implements IGlowingTarget {
 		ItemStack ammo = player.getProjectile(stack);
 		boolean canUse = !ammo.isEmpty();
 		LivingEntity target = RayTraceUtil.serverGetTarget(player);
+		var event = new DanmakuTargetEvent(player, target, requireTarget);
+		MinecraftForge.EVENT_BUS.post(event);
+		if (event.isCanceled())
+			return InteractionResultHolder.fail(stack);
+		target = event.getTarget();
 		if (target == null && requireTarget)
 			return InteractionResultHolder.fail(stack);
 		if (!player.getAbilities().instabuild && !canUse)

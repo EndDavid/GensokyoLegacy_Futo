@@ -1800,6 +1800,57 @@ public class GLClientFabric implements ClientModInitializer {
 		if (voidTicks == 130) client.stop();
 	}
 
+	private static int waterDamageTicks = 0;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::waterDamageHarness);
+	}
+
+	/** Dev harness: -Dgl.waterdamage=true shoots a no-AI zombie with a filled water pistol and
+	 *  logs the target health and live danmaku, so damage regressions are caught without manual play. */
+	private static void waterDamageHarness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.waterdamage") == null || client.player == null) return;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		waterDamageTicks++;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		if (waterDamageTicks == 30) srv.execute(() -> {
+			try {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				var ow = srv.overworld();
+				var spawn = ow.getSharedSpawnPos();
+				int y = ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, spawn.getX(), spawn.getZ()) + 1;
+				sp.teleportTo(ow, spawn.getX() + 0.5, y, spawn.getZ() + 0.5, 0, 0);
+				var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(ow);
+				zombie.setPos(spawn.getX() + 4.5, y, spawn.getZ() + 0.5);
+				zombie.setNoAi(true);
+				zombie.setPersistenceRequired();
+				ow.addFreshEntity(zombie);
+				var stack = new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.WATER_PISTOL.get());
+				dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.setWater(stack, 1000);
+				sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+				sp.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, zombie.position());
+				log.info("waterdamage: before zombie={} health={} water={} rot={}/{}", zombie.getUUID(), zombie.getHealth(),
+						dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.getWater(stack), sp.getYRot(), sp.getXRot());
+				var res = stack.use(ow, sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+				log.info("waterdamage: use result={} tank={} bullets={}", res.getResult(),
+						dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.getWater(stack),
+						ow.getEntitiesOfClass(dev.xkmc.danmakuapi.content.entity.ItemBulletEntity.class, sp.getBoundingBox().inflate(8)).size());
+			} catch (Throwable t) {
+				log.error("waterdamage: setup/use failed", t);
+			}
+		});
+		if (waterDamageTicks == 80) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			var ow = srv.overworld();
+			var bullets = ow.getEntitiesOfClass(dev.xkmc.danmakuapi.content.entity.ItemBulletEntity.class, sp.getBoundingBox().inflate(16));
+			var zombies = ow.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+			log.info("waterdamage: after bullets={} zombies={}", bullets.size(), zombies.size());
+			for (var z : zombies) log.info("waterdamage: zombie health={} alive={}", z.getHealth(), z.isAlive());
+		});
+		if (waterDamageTicks == 110) client.stop();
+	}
+
 	private static int portalTicks = 0;
 
 	private static net.minecraft.core.BlockPos portalCross = null;

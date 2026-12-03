@@ -1,5 +1,6 @@
 package dev.xkmc.danmakuapi.api;
 
+import dev.xkmc.danmakuapi.content.spell.mover.MoverOwner;
 import dev.xkmc.danmakuapi.content.spell.spellcard.CardHolder;
 import dev.xkmc.danmakuapi.init.data.DanmakuDamageTypes;
 import dev.xkmc.fastprojectileapi.entity.GrazingEntity;
@@ -16,7 +17,7 @@ import net.minecraftforge.common.MinecraftForge;
 import io.github.fabricators_of_create.porting_lib.entity.PartEntity;
 import org.jetbrains.annotations.Nullable;
 
-public interface IDanmakuEntity extends GrazingEntity {
+public interface IDanmakuEntity extends GrazingEntity, MoverOwner {
 
 	float GRAZE_RANGE = 1.5f;
 
@@ -39,7 +40,7 @@ public interface IDanmakuEntity extends GrazingEntity {
 		return (SimplifiedProjectile) this;
 	}
 
-	/** Forward direction in radians; added by danmaku API 3.0.6.2 and used by the ported movers. */
+	@Override
 	default Vec3 rot() {
 		return self().rot();
 	}

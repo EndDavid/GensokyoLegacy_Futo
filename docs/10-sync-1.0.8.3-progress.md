@@ -191,3 +191,37 @@ PL 2.3.8 的 `FluidStack.CODEC` 第 3 个字段是 `optionalFieldOf("VariantTag"
 ### 代码阶段的教训
 - 凡是 **Codec 编码后再解码** 的组件/NBT，必须保证 encode/decode 同一路径可 roundtrip；只测“写”不测“读”会漏。
 - 对 item component 的读取一律加防御性兜底，避免旧存档/半写入数据在 tooltip 渲染线程崩溃。
+
+## 12. danmaku_api 3.0.6.2 同步与功能对齐（2026-12-03）
+
+### 审计结果
+- 上游 1.0.8.3 使用 `danmaku_api-3.0.6.2+1.20.1`；port 内嵌的是 **3.0.6**，二者确有功能差异。
+- 缺少 4 个文件：`DanmakuGrazeEvent`、`DanmakuTargetEvent`、`GrazeHandler`、`MoverOwner`。
+- 21 个同名文件有差异，其中真实功能变化包括：
+  - 新增 graze/target 事件与 host 可安装的 `GrazeHandler`；
+  - `DanmakuUseEvent` 增加 `InteractionHand`；
+  - `IDanmakuEntity` / `MoverInfo` 改为 `MoverOwner`；
+  - `DanmakuBulletEntity` / `DanmakuLaserEntity` 恢复 `sendErasure`（虚拟弹幕擦除同步）；
+  - `SpellItem` / `CustomSpellItem` 的 `DanmakuTargetEvent` 目标替换/取消。
+
+### 处理
+已把上述 4 个文件补入，并按 3.0.6.2 源码同步 21 个文件的功能部分；保留 port 的 Fabric/PL 适配（`PartEntity`、`IEntityAdditionalSpawnData`、事件总线返回值、Registrate/模型 API 差异、Iris 适配、debug harness）。重新审计后：
+- 文件集合一致（125 = 125）；
+- 剩余 13 个差异全部是适配/debug，不是功能缺失。
+
+### 水枪伤害复测（同步后）
+dev harness 直接调用 `WaterPistolItem.use` 打无 AI 僵尸：
+```text
+before zombie health=20.0 water=1000
+use result=CONSUME tank=990 bullets=1
+after zombie health=15.200001 alive=true
+```
+说明核心伤害链路正常（4 点基础伤害经 l2damagetracker 结算为 4.8）。若游戏内仍无伤害，需要确认目标类型：`DamageClampEntity`（妖怪/角色）的 `shouldIgnore`/`damageFilter` 会过滤友方目标，水系弹幕对敌对生物才有意义；请把目标与坐标发我。
+
+### 其他内嵌库
+- `fast_projectile_api-3.1.2`：38 个文件一致，5 个差异均为 Fabric 适配。
+- `l2damagetracker-0.4.4`：缺 Curios/Ars 兼容文件属预期（Curios→Trinkets、Ars 可选），其余差异为适配。
+- `l2library/l2serial/l2itemselector` 同样以“上游版本 + Fabric 适配”审计。
+
+### 最新 jar
+`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `473e7e62…`，已安装。

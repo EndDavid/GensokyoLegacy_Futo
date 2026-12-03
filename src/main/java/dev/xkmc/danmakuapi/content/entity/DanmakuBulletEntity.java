@@ -1,6 +1,7 @@
 package dev.xkmc.danmakuapi.content.entity;
 
 import dev.xkmc.danmakuapi.api.IDanmakuEntity;
+import dev.xkmc.danmakuapi.content.virtual.DanmakuManager;
 import dev.xkmc.fastprojectileapi.entity.BaseProjectile;
 import dev.xkmc.fastprojectileapi.entity.ProjectileMovement;
 import dev.xkmc.l2serial.serialization.codec.PacketCodec;
@@ -104,10 +105,6 @@ public class DanmakuBulletEntity extends BaseProjectile implements IDanmakuEntit
 	public void readSpawnData(FriendlyByteBuf additionalData) {
 		super.readSpawnData(additionalData);
 		PacketCodec.from(additionalData, getClass(), Wrappers.cast(this));
-		if (System.getProperty("gl.cointest") != null) {
-			org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy").info(
-					"spawndata: id={} life={} life(f)={} ", getId(), life, lifetime());
-		}
 	}
 
 	@Override
@@ -140,6 +137,11 @@ public class DanmakuBulletEntity extends BaseProjectile implements IDanmakuEntit
 	@Override
 	public TraceableEntity asTraceable() {
 		return this;
+	}
+
+	@Override
+	protected void sendErasure(LivingEntity le, boolean kill) {
+		DanmakuManager.erase(le, this, kill);
 	}
 
 

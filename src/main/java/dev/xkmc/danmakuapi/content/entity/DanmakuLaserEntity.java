@@ -1,6 +1,7 @@
 package dev.xkmc.danmakuapi.content.entity;
 
 import dev.xkmc.danmakuapi.api.IDanmakuEntity;
+import dev.xkmc.danmakuapi.content.virtual.DanmakuManager;
 import dev.xkmc.danmakuapi.init.DanmakuAPI;
 import dev.xkmc.fastprojectileapi.collision.LaserHitHelper;
 import dev.xkmc.fastprojectileapi.entity.BaseLaser;
@@ -207,6 +208,11 @@ public class DanmakuLaserEntity extends BaseLaser implements IEntityAdditionalSp
 	@Override
 	public TraceableEntity asTraceable() {
 		return this;
+	}
+
+	@Override
+	protected void sendErasure(LivingEntity le, boolean kill) {
+		DanmakuManager.erase(le, this, kill);
 	}
 
 }
