@@ -55,6 +55,46 @@
 - REI 分类加载：mod 8 类，REI 共 31 categories / 190 displays
 - `PieceBeardifierModifier` 已接入 `Beardifier`；Water Pistol 已注册 Fabric `FluidStorage.ITEM`
 
+### 1.1b 如何进入 `gensokyolegacy:gensokyo`（以及为什么主世界也有这些结构）
+
+模组有两个自定义维度：
+
+| 维度 | 说明 |
+|---|---|
+| `gensokyolegacy:gap` | 间隙/过渡维度，正常生存要先到这里 |
+| `gensokyolegacy:gensokyo` | 幻想乡主维度，包含完整的幻想乡群系与结构 |
+
+**正常生存进入方式（Gap Portal）：**
+
+1. **获得 Gap Portal**
+   - 正常生存：完成灵梦任务 `reimu/talisman_materials` → `reimu/ender_materials`，然后与灵梦交易 `gensokyolegacy:reimu/gap_portal`：
+     2 紫色羊毛 + 2 末影之眼 + 2 末影珍珠 + 2 哭泣的黑曜石 → 1 `gap_portal`（库存 1，6000 tick 补货）。
+   - 测试/创造：`/give @s gensokyolegacy:gap_portal 4`（建议一次给 4 个，流程要两对门）。
+2. **主世界 → gap 维度**
+   - 把**没有 UUID**的 `gap_portal` 放在主世界（占两格高）。
+   - 放置后：地上的门是 ENTRY，手里会出现同一 UUID 的 EXIT 门物品。
+   - 用 EXIT 物品右键地上的 ENTRY 门：补全配对，在 `gensokyolegacy:gap` 生成出口门，物品消耗。
+   - 走进门 → 到达 gap 维度。
+3. **gap 维度 → gensokyo**
+   - 在 gap 维度里，**再拿一个新的、没有 UUID 的 gap_portal** 放下。
+   - 同样用生成的 EXIT 物品右键这个新 ENTRY 门：因为源维度是 GAP，这次配对会在 `gensokyolegacy:gensokyo` 生成出口门。
+   - 走进去 → 到达幻想乡。
+4. 右键空手可以取下门（返还带 UUID 的 portal 物品）；破坏/重新配对会清理旧端点。
+
+**调试/作弊快捷方式：**
+```mcfunction
+/execute in gensokyolegacy:gensokyo run tp @s 0 100 0
+```
+（`/execute in` 会切换执行维度；如果服务器权限/版本不允许，仍用上面的 Gap Portal 流程。）
+
+**为什么主世界也能找到这些结构？**
+- `myouren_temple_barrens` 这个群系同时也注册在 **overworld 的 TerraBlender region** 中，结构集又会按群系 tag 生成，所以主世界也能 `locate` 到命莲寺/小墓园。
+- `gensokyolegacy:gensokyo` 是额外的完整幻想乡维度，拥有自己的群系、地形和结构布局；两处都出现是预期行为，不是串维度 bug。
+- 想测试“纯幻想乡”版本时，用上面的 gap portal 进维度，再执行：
+```mcfunction
+/execute in gensokyolegacy:gensokyo run locate structure gensokyolegacy:myouren_temple
+```
+
 ### 1.2 需要你手动确认 🧪
 
 #### A. 新世界生成/群系
