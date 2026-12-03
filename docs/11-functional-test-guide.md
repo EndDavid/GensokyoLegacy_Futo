@@ -1,7 +1,8 @@
 # 11：1.0.8.3 功能测试指南（手动为主）
 
 > 目标：验证移植版 **内容可用、实现完整、不会因缺内容崩溃**。自动化已验证的部分标记 ✅；需要你实际进游戏判断的标 🧪；不确定/仅部分接线的标 ⚠。
-> 当前安装版本：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`。
+> 当前安装版本：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（sha1 `65bfb7a5…`）。
+> 开发环境配置在 `run/config/l2configs/`；你的正式实例在 `.minecraft/config/l2configs/`。
 > 测试前请**备份存档**；不要在主世界上直接测试会 `/kill`、`/setblock` 的步骤。
 
 ---
@@ -133,7 +134,7 @@ Treasure Basket 快速测试：
 - [ ] 分类中条目能显示物品/任务/矿石配方，点击不崩
 
 #### G. FCAP 配置
-- [ ] `run/config/l2configs/gensokyolegacy-server.toml` 中出现 4 个新键：
+- [ ] 开发环境 `run/config/l2configs/gensokyolegacy-server.toml`、正式实例 `.minecraft/config/l2configs/gensokyolegacy-server.toml` 中出现 4 个新键：
   - `blocks.treasureBasketRadius`
   - `blocks.treasureBasketExpirySpeed`
   - `blocks.donationEffectDuration`

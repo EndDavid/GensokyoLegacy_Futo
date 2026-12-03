@@ -29,7 +29,7 @@
 | `ConfigTracker` / `IConfigSpec` | L2 库读取配置 | shim + FCAP | ✅ |
 | 配置同步到客户端 | 服务端配置值 | FCAP 自动同步 | 🧪 见 §4 |
 
-**1.0.8.3 新增的 4 个键（必须出现在 `config/l2configs/gensokyolegacy-server.toml`）：**
+**1.0.8.3 新增的 4 个键（必须出现在 `config/l2configs/gensokyolegacy-server.toml`（开发环境为 `run/config/l2configs/…`））：**
 ```toml
 [blocks]
   treasureBasketRadius = 7
@@ -115,7 +115,7 @@
 ## 4. 接口级手动验证清单
 
 ### FCAP
-- [ ] 删除 `config/l2configs/gensokyolegacy-server.toml`，启动后文件包含 §1 的 4 个新键
+- [ ] 删除 `config/l2configs/gensokyolegacy-server.toml`（开发环境为 `run/config/l2configs/…`），启动后文件包含 §1 的 4 个新键
 - [ ] 把 `treasureBasketRadius` 改成 1，重启后篮子范围明显变小
 - [ ] 把 `treasureBasketExpirySpeed` 改成 1，物品老化不再加速
 - [ ] 把 `donationEffectDuration`/`donationRegenDuration` 改小，投币效果持续时间变化
