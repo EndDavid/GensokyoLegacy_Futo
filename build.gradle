@@ -53,6 +53,12 @@ loom {
 			if (project.hasProperty('glrpg')) {
 				vmArg "-Dgl.rpg=${project.property('glrpg')}"
 			}
+			if (project.hasProperty('glvoidtest')) {
+				vmArg "-Dgl.voidtest=${project.property('glvoidtest')}"
+			}
+			if (project.hasProperty('glportal')) {
+				vmArg "-Dgl.portal=${project.property('glportal')}"
+			}
 			if (project.hasProperty('glstruct183')) {
 				vmArg "-Dgl.struct183=${project.property('glstruct183')}"
 			}

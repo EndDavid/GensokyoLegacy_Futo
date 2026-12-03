@@ -1756,6 +1756,172 @@ public class GLClientFabric implements ClientModInitializer {
 
 
 	/** Registry lookup instead of item fields: some of these are block items, not GLItems entries. */
+	private static int voidTicks = 0;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::voidHarness);
+	}
+
+	/** Dev harness: -Dgl.voidtest=true puts a creative player in the gap dimension void and logs
+	 *  whether the void (and /kill) can actually kill them. */
+	private static void voidHarness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.voidtest") == null || client.player == null) return;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		voidTicks++;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		if (voidTicks == 30) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			var ow = srv.overworld();
+			var spawn = ow.getSharedSpawnPos();
+			int y = ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, spawn.getX(), spawn.getZ());
+			sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+			sp.setHealth(20.0F);
+			sp.teleportTo(ow, spawn.getX() + 0.5, y + 1, spawn.getZ() + 0.5, 0, 0);
+			var gap = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GLDimensionGen.GAP);
+			sp.setPortalCooldown(0);
+			sp.teleportTo(gap, 0.5, -100, 0.5, 0, 0);
+			log.info("voidtest: start alive={} health={} y={} dim={}", sp.isAlive(), sp.getHealth(), sp.getY(),
+					sp.level().dimension().location());
+		});
+		if (voidTicks == 80) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			log.info("voidtest: after 50 ticks alive={} health={} y={} dim={}", sp.isAlive(), sp.getHealth(), sp.getY(),
+					sp.level().dimension().location());
+		});
+		if (voidTicks == 90) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+			sp.setPortalCooldown(0);
+			log.info("voidtest: before kill alive={} health={}", sp.isAlive(), sp.getHealth());
+			sp.kill();
+			log.info("voidtest: after kill alive={} health={}", sp.isAlive(), sp.getHealth());
+		});
+		if (voidTicks == 130) client.stop();
+	}
+
+	private static int portalTicks = 0;
+
+	private static net.minecraft.core.BlockPos portalCross = null;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::portalHarness);
+	}
+
+	/** Dev harness: -Dgl.portal=true creates same-dimension and cross-dimension gap portal pairs
+	 *  and logs whether walking into them changes the player's dimension/position. */
+	private static void portalHarness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.portal") == null || client.player == null) return;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		portalTicks++;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		if (portalTicks == 30) srv.execute(() -> {
+			try {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				var ow = srv.overworld();
+				var gap = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GLDimensionGen.GAP);
+				var base = sp.blockPosition();
+				sp.teleportTo(ow, base.getX() + 0.5, base.getY(), base.getZ() + 0.5, 0, 0);
+				sp.setPortalCooldown(0);
+				// same-dimension pair in the overworld
+				var a = base.offset(6, 0, 0);
+				var b = base.offset(10, 0, 0);
+				var id1 = java.util.UUID.randomUUID();
+				dev.xkmc.gensokyolegacy.content.attachment.gap.GapMappingData.get(ow).set(id1,
+						new dev.xkmc.gensokyolegacy.content.attachment.gap.GapMapping(
+								a, ow.dimension().location(), b, ow.dimension().location()));
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						ow, a, id1, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.ENTRY);
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						ow, b, id1, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.EXIT);
+				log.info("portaltest: a state={} be={} b state={} be={} cooldown={}",
+						ow.getBlockState(a), ow.getBlockEntity(a), ow.getBlockState(b), ow.getBlockEntity(b), sp.getPortalCooldown());
+				sp.setPortalCooldown(0);
+				sp.teleportTo(ow, a.getX() + 0.5, a.getY() + 0.1, a.getZ() + 0.5, 0, 0);
+				log.info("portaltest: same-dim placed, player={} dim={}", sp.blockPosition(), sp.level().dimension().location());
+				// cross pair: overworld entry -> gap exit
+				var c = base.offset(14, 0, 0);
+				portalCross = c;
+				var d = new net.minecraft.core.BlockPos(base.getX(), 100, base.getZ());
+				gap.getChunk(d.getX() >> 4, d.getZ() >> 4);
+				var id2 = java.util.UUID.randomUUID();
+				dev.xkmc.gensokyolegacy.content.attachment.gap.GapMappingData.get(ow).set(id2,
+						new dev.xkmc.gensokyolegacy.content.attachment.gap.GapMapping(
+								c, ow.dimension().location(), d, gap.dimension().location()));
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						ow, c, id2, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.ENTRY);
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						gap, d, id2, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.EXIT);
+				log.info("portaltest: cross pair placed at {} -> {}", c, d);
+			} catch (Throwable t) {
+				log.error("portaltest: setup failed", t);
+			}
+		});
+		if (portalTicks == 45) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			var ow = srv.overworld();
+			var c = portalCross == null ? sp.blockPosition() : portalCross;
+			sp.setPortalCooldown(0);
+			sp.teleportTo(ow, c.getX() + 0.5, c.getY() + 0.1, c.getZ() + 0.5, 0, 0);
+			log.info("portaltest: entered cross portal at {} state={} be={} cooldown={} playerDim={}",
+					c, ow.getBlockState(c), ow.getBlockEntity(c), sp.getPortalCooldown(),
+					sp.level().dimension().location());
+		});
+		if (portalTicks == 40) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			log.info("portaltest: after 10 ticks same dim={} pos={} cooldown={}",
+					sp.level().dimension().location(), sp.blockPosition(), sp.getPortalCooldown());
+		});
+		if (portalTicks == 55) srv.execute(() -> {
+			try {
+				var sp = srv.getPlayerList().getPlayers().get(0);
+				var gap = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GLDimensionGen.GAP);
+				var gen = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GensokyoDimension.GENSOKYO);
+				if (gap == null || gen == null) {
+					log.warn("portaltest: missing gap/gen level");
+					return;
+				}
+				var e = new net.minecraft.core.BlockPos(-406, 100, -328);
+				var f = new net.minecraft.core.BlockPos(-406, 100, -336);
+				gen.getChunk(f.getX() >> 4, f.getZ() >> 4);
+				var id = java.util.UUID.randomUUID();
+				dev.xkmc.gensokyolegacy.content.attachment.gap.GapMappingData.get(gap).set(id,
+						new dev.xkmc.gensokyolegacy.content.attachment.gap.GapMapping(
+								e, gap.dimension().location(), f, gen.dimension().location()));
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						gap, e, id, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.ENTRY);
+				dev.xkmc.gensokyolegacy.content.block.functional.portal.GapPortalForcer.placePortal(
+						gen, f, id, dev.xkmc.gensokyolegacy.content.block.functional.portal.PortalSide.EXIT);
+				sp.setPortalCooldown(0);
+				sp.teleportTo(gap, e.getX() + 0.5, e.getY() + 0.1, e.getZ() + 0.5, 0, 0);
+				log.info("portaltest: gap->gen pair placed, playerDim={} pos={}", sp.level().dimension().location(), sp.blockPosition());
+			} catch (Throwable t) {
+				log.error("portaltest: gap->gen setup failed", t);
+			}
+		});
+		if (portalTicks == 80) {
+			var sp = client.player;
+			log.info("portaltest: after gap->gen dim={} pos={}", client.level == null ? "null" : client.level.dimension().location(),
+					sp == null ? "null" : sp.blockPosition());
+		}
+		if (portalTicks == 90) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			var gap = srv.getLevel(dev.xkmc.gensokyolegacy.content.dimension.GLDimensionGen.GAP);
+			sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+			sp.setHealth(20.0F);
+			sp.setPortalCooldown(0);
+			sp.teleportTo(gap, 0, -100, 0, 0, 0);
+			log.info("portaltest: creative void test start alive={} health={} y={}", sp.isAlive(), sp.getHealth(), sp.getY());
+		});
+		if (portalTicks == 140) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			log.info("portaltest: creative after void alive={} health={} y={} dim={}", sp.isAlive(), sp.getHealth(), sp.getY(),
+					sp.level().dimension().location());
+		});
+		if (portalTicks == 160) client.stop();
+	}
+
 	private static int struct183Ticks = 0;
 
 	static {

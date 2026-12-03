@@ -138,3 +138,28 @@
 - 新 jar 尚未重新安装到实例（仅构建）；手动测试前请确认实例 mods 中 jar 时间戳/版本。
 
 > 进程规范：后续测试只启动并终止**自己记录 PID** 的 java 进程，不再按进程名清理。
+
+## 10. 隙间传送 bug 修复（2026-12-03）
+
+### 根因
+`PortalDestination` 之前走 Porting Lib 的 `ITeleporter` + `Entity#changeDimension(ServerLevel, ITeleporter)`。在 Fabric 运行环境下这条路径对自定义 `PortalInfo` 的位置/速度处理不可靠：
+- 玩家落点没有严格按生成的平台上坐标；
+- 同维度传送、以及 `gap -> gensokyo` 的第二段传送未生效。
+
+### 修复
+`PortalDestination#teleport` 改为直接传送：
+- 玩家：`ServerPlayer#teleportTo(ServerLevel, x, y, z, yaw, pitch)`，并把 `deltaMovement` 清零；
+- 非玩家实体：同维度 `moveTo`；跨维度先 `changeDimension(level)` 再 `moveTo`；
+- 保留 `PortalDestination` 的精确目标位置（平台中心/门坐标）。
+- 保留 `BasePortalBlock` 原有 cooldown 逻辑。
+
+### 验证（dev harness）
+- 同维度一对门：进入 ENTRY 后玩家移动到 EXIT 位置 ✅
+- 主世界 → gap：进入后落在 gap 平台 `(-406,100,-336)`，不再掉到旁边虚空 ✅
+- gap → gensokyo：第二段门进入后 `dim=gensokyolegacy:gensokyo`，坐标为目标门 `(-406,100,-336)` ✅
+- 创造模式 gap 虚空：持续掉血并在 50 tick 左右死亡；`/kill` 生效 ✅
+- 相关日志：`run/evidence/sync-1.0.8.3/portal-fix.log`（若未保存则重跑 harness）
+
+### 注意
+- 如果玩家在 **portal cooldown** 期间被直接塞进另一扇门，`BasePortalBlock` 会刷新 cooldown（与上游逻辑一致），需要先离开门/等待冷却；正常走路穿过不受影响。
+- 最新 jar：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `29d1d662…`，已安装到实例。

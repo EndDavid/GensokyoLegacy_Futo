@@ -1,7 +1,7 @@
 # 11：1.0.8.3 功能测试指南（手动为主）
 
 > 目标：验证移植版 **内容可用、实现完整、不会因缺内容崩溃**。自动化已验证的部分标记 ✅；需要你实际进游戏判断的标 🧪；不确定/仅部分接线的标 ⚠。
-> 当前安装版本：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（sha1 `65bfb7a5…`）。
+> 当前安装版本：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`（sha1 `29d1d662…`；包含隙间传送修复）。
 > 开发环境配置在 `run/config/l2configs/`；你的正式实例在 `.minecraft/config/l2configs/`。
 > 测试前请**备份存档**；不要在主世界上直接测试会 `/kill`、`/setblock` 的步骤。
 
@@ -94,6 +94,17 @@
 ```mcfunction
 /execute in gensokyolegacy:gensokyo run locate structure gensokyolegacy:myouren_temple
 ```
+
+### 1.1c 隙间传送修复验证（本轮已修）
+
+按下面顺序测试（最新 jar）：
+1. 主世界放一个**无 UUID**的 `gap_portal`，用手里生成的 EXIT 物品右键它 → gap 维度出现出口门+黑曜石平台。
+2. 走进主世界门：应**站在 gap 平台中央**，不再掉旁边虚空。
+3. 在 gap 里用第二个新 `gap_portal` 重复配对 → 生成 gensokyo 出口。
+4. 走进 gap 门：应到达 `gensokyolegacy:gensokyo`（而不是原地/旁边）。
+5. 同维度两扇门（同一 UUID）应互通；创造模式在 gap 掉虚空会持续掉血，`/kill` 应死亡。
+
+若仍异常，记录：门坐标、目标维度、进入前后维度/坐标、`latest.log`。
 
 ### 1.2 需要你手动确认 🧪
 
