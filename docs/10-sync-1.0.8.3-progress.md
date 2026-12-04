@@ -236,3 +236,25 @@ after zombie health=15.200001 alive=true
 - `-Pglwaterdamage`：水枪打僵尸，校验装水、生成子弹、伤害；
 - `-Pglweapondamage`：逐一发射水枪/星杖/铁匕首/硬币/三叉戟，校验生成与瞄准；
 - 资源引用扫描脚本见本轮审计记录。
+
+## 13. 待办收敛与 14:00 暂停点（2026-12-04）
+
+用户指定：本轮完成“已知未接线/待办”，若 14:00 前未完成则暂停。当前时间接近 14:00，按约定暂停，状态如下：
+
+### 已收敛
+- #1 事件接线：Fall/Knockback/Visibility/Fuel/TagsUpdated/ServerStopped/ComputeCameraAngles 已 post；`ItemExpireEvent` + `ItemEntityMixin` 已生效（Treasure Basket 实测 `expired=1`）。
+- #2 `PieceBeardifierModifier` → `BeardifierMixin` HEAD 重建 Rigid 列表，已接入；专服/客户端世界加载无崩溃。
+- #3 `WaterPistolItem` 已注册 Fabric `FluidStorage.ITEM`；自身装水/射击可用。
+- #4 `GLBiomeSpawns` 已手动加 stray doll 到 magical_forest；`NitoriWrenchItem` 已接 UseBlockCallback。
+- #5 REI 两个新分类（Quest Rewards / Treasure Tower）已实现。
+- #6 `WaterPistol` NBT codec 崩溃已修（PL `FluidStack.CODEC` 自洽性问题 + DCVal 防御）。
+- #7 `danmaku_api` 已同步 3.0.6.2（graze/target/MoverOwner/sendErasure）。
+- #8 资源引用审计：模型/贴图/blockstate 缺失 0。
+- #9 当前实例 jar：`gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `473e7e62…`，已安装。
+
+### 14:00 时仍待完成（下一轮继续）
+- 新内容逐项玩法验证：donation box 投币、treasure tower 施法、devil scroll 三模式、nitori trade、4 角色完整对话/交易/任务。
+- `TreasureTowerToClient` / `TagsUpdatedEvent` 的塔刷新数据断言；专服双端同步回归。
+- 手动测试反馈中的其它运行期问题。
+
+> 本轮按用户“14:00 前未完成则暂停”的指令停止；未终止任何非本轮自己启动的 java 进程。
