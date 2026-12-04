@@ -20,142 +20,142 @@ loom {
 			// -Pglhattest=true auto-equips a hat and logs every hat draw.
 			// -Pgljoin=host:port connects the dev client to a dedicated dev server, so the
 			// server-side player-join path (sync, capabilities, menus) is exercised too.
-			if (project.hasProperty('gljoin')) {
-				programArg '--quickPlayMultiplayer'
-				programArg project.property('gljoin').toString()
-				vmArg '-Dgl.join=true'
-			}
-			if (project.hasProperty('quickplay')) {
-				programArg '--quickPlaySingleplayer'
-				programArg project.property('quickplay').toString()
-			}
-			if (project.hasProperty('glhattest')) {
-				vmArg '-Dgl.hattest=true'
-			}
-			if (project.hasProperty('glshot')) {
-				vmArg '-Dgl.shot=true'
-			}
-			if (project.hasProperty('glchairtest')) {
-				vmArg '-Dgl.chairtest=true'
-			}
-			if (project.hasProperty('glpackettrace')) {
-				vmArg '-Dgl.packettrace=true'
-			}
-			if (project.hasProperty('glloottest')) {
-				vmArg '-Dgl.loottest=true'
-			}
-			if (project.hasProperty('glglassesscale')) {
-				vmArg '-Dgl.glassesscale=true'
-			}
-			if (project.hasProperty('glglassestest')) {
-				vmArg '-Dgl.glassestest=true'
-			}
-			if (project.hasProperty('glrpg')) {
-				vmArg "-Dgl.rpg=${project.property('glrpg')}"
-			}
-			if (project.hasProperty('glweapondamage')) {
-				vmArg "-Dgl.weapondamage=${project.property('glweapondamage')}"
-			}
-			if (project.hasProperty('glwaterdamage')) {
-				vmArg "-Dgl.waterdamage=${project.property('glwaterdamage')}"
-			}
-			if (project.hasProperty('glvoidtest')) {
-				vmArg "-Dgl.voidtest=${project.property('glvoidtest')}"
-			}
-			if (project.hasProperty('glportal')) {
-				vmArg "-Dgl.portal=${project.property('glportal')}"
-			}
-			if (project.hasProperty('glstruct183')) {
-				vmArg "-Dgl.struct183=${project.property('glstruct183')}"
-			}
-			if (project.hasProperty('glplace')) {
-				vmArg "-Dgl.place=${project.property('glplace')}"
-			}
-			if (project.hasProperty('glcontent')) {
-				vmArg "-Dgl.content=${project.property('glcontent')}"
-			}
-			if (project.hasProperty('glreach')) {
-				vmArg "-Dgl.reach=${project.property('glreach')}"
-			}
-			if (project.hasProperty('glevent')) {
-				vmArg "-Dgl.event=${project.property('glevent')}"
-			}
-			if (project.hasProperty('gllavaswim')) {
-				vmArg "-Dgl.lavaswim=${project.property('gllavaswim')}"
-			}
-			if (project.hasProperty('glmenu')) {
-				vmArg "-Dgl.menu=${project.property('glmenu')}"
-			}
-			if (project.hasProperty('glmodel3d')) {
-				vmArg "-Dgl.model3d=${project.property('glmodel3d')}"
-			}
-			if (project.hasProperty('glcaptest')) {
-				vmArg "-Dgl.captest=${project.property('glcaptest')}"
-			}
-			if (project.hasProperty('glfoodtest')) {
-				vmArg '-Dgl.foodtest=true'
-			}
-			if (project.hasProperty('glmodeltest')) {
-				vmArg '-Dgl.modeltest=true'
-			}
-			if (project.hasProperty('gltabtest')) {
-				vmArg '-Dgl.tabtest=true'
-			}
-			if (project.hasProperty('gltrinkettest')) {
-				vmArg '-Dgl.trinkettest=true'
-			}
-			if (project.hasProperty('glreishot')) {
-				vmArg '-Dgl.reishot=true'
-			}
-			if (project.hasProperty('glreicat')) {
-				vmArg "-Dgl.reicat=${project.property('glreicat')}"
-			}
-			if (project.hasProperty('glp2test')) {
-				vmArg '-Dgl.p2test=true'
-			}
-			if (project.hasProperty('glp1test')) {
-				vmArg '-Dgl.p1test=true'
-			}
-			if (project.hasProperty('glp0test')) {
-				vmArg '-Dgl.p0test=true'
-			}
-			if (project.hasProperty('glvisitcmd')) {
-				vmArg '-Dgl.visitcmd=true'
-			}
-			if (project.hasProperty('glcmdtest')) {
-				vmArg '-Dgl.cmdtest=true'
-			}
-			if (project.hasProperty('glcointest')) {
-				vmArg '-Dgl.cointest=true'
-			}
-			if (project.hasProperty('gldialogstruct')) {
-				vmArg '-Dgl.dialogatstructure=true'
-			}
-			if (project.hasProperty('gldialogtest')) {
-				vmArg '-Dgl.dialogtest=true'
-			}
-			if (project.hasProperty('glstructtest')) {
-				vmArg '-Dgl.structtest=true'
-			}
-			if (project.hasProperty('gllinktest')) {
-				vmArg '-Dgl.linktest=true'
-			}
-			if (project.hasProperty('glstructure')) {
-				vmArg "-Dgl.structure=${project.property('glstructure')}"
-			}
-			if (project.hasProperty('glbedtest')) {
-				vmArg '-Dgl.bedtest=true'
-				vmArg '-Dgl.bedtick=true'
-			}
-			if (project.hasProperty('glchairblock')) {
-				vmArg "-Dgl.chairblock=${project.property('glchairblock')}"
-			}
-			if (project.hasProperty('glkeytest')) {
-				vmArg '-Dgl.keytest=true'
-			}
-			if (project.hasProperty('glnohatlayer')) {
-				vmArg '-Dgl.nohatlayer=true'
-			}
+//			if (project.hasProperty('gljoin')) {
+//				programArg '--quickPlayMultiplayer'
+//				programArg project.property('gljoin').toString()
+//				vmArg '-Dgl.join=true'
+//			}
+//			if (project.hasProperty('quickplay')) {
+//				programArg '--quickPlaySingleplayer'
+//				programArg project.property('quickplay').toString()
+//			}
+//			if (project.hasProperty('glhattest')) {
+//				vmArg '-Dgl.hattest=true'
+//			}
+//			if (project.hasProperty('glshot')) {
+//				vmArg '-Dgl.shot=true'
+//			}
+//			if (project.hasProperty('glchairtest')) {
+//				vmArg '-Dgl.chairtest=true'
+//			}
+//			if (project.hasProperty('glpackettrace')) {
+//				vmArg '-Dgl.packettrace=true'
+//			}
+//			if (project.hasProperty('glloottest')) {
+//				vmArg '-Dgl.loottest=true'
+//			}
+//			if (project.hasProperty('glglassesscale')) {
+//				vmArg '-Dgl.glassesscale=true'
+//			}
+//			if (project.hasProperty('glglassestest')) {
+//				vmArg '-Dgl.glassestest=true'
+//			}
+//			if (project.hasProperty('glrpg')) {
+//				vmArg "-Dgl.rpg=${project.property('glrpg')}"
+//			}
+//			if (project.hasProperty('glweapondamage')) {
+//				vmArg "-Dgl.weapondamage=${project.property('glweapondamage')}"
+//			}
+//			if (project.hasProperty('glwaterdamage')) {
+//				vmArg "-Dgl.waterdamage=${project.property('glwaterdamage')}"
+//			}
+//			if (project.hasProperty('glvoidtest')) {
+//				vmArg "-Dgl.voidtest=${project.property('glvoidtest')}"
+//			}
+//			if (project.hasProperty('glportal')) {
+//				vmArg "-Dgl.portal=${project.property('glportal')}"
+//			}
+//			if (project.hasProperty('glstruct183')) {
+//				vmArg "-Dgl.struct183=${project.property('glstruct183')}"
+//			}
+//			if (project.hasProperty('glplace')) {
+//				vmArg "-Dgl.place=${project.property('glplace')}"
+//			}
+//			if (project.hasProperty('glcontent')) {
+//				vmArg "-Dgl.content=${project.property('glcontent')}"
+//			}
+//			if (project.hasProperty('glreach')) {
+//				vmArg "-Dgl.reach=${project.property('glreach')}"
+//			}
+//			if (project.hasProperty('glevent')) {
+//				vmArg "-Dgl.event=${project.property('glevent')}"
+//			}
+//			if (project.hasProperty('gllavaswim')) {
+//				vmArg "-Dgl.lavaswim=${project.property('gllavaswim')}"
+//			}
+//			if (project.hasProperty('glmenu')) {
+//				vmArg "-Dgl.menu=${project.property('glmenu')}"
+//			}
+//			if (project.hasProperty('glmodel3d')) {
+//				vmArg "-Dgl.model3d=${project.property('glmodel3d')}"
+//			}
+//			if (project.hasProperty('glcaptest')) {
+//				vmArg "-Dgl.captest=${project.property('glcaptest')}"
+//			}
+//			if (project.hasProperty('glfoodtest')) {
+//				vmArg '-Dgl.foodtest=true'
+//			}
+//			if (project.hasProperty('glmodeltest')) {
+//				vmArg '-Dgl.modeltest=true'
+//			}
+//			if (project.hasProperty('gltabtest')) {
+//				vmArg '-Dgl.tabtest=true'
+//			}
+//			if (project.hasProperty('gltrinkettest')) {
+//				vmArg '-Dgl.trinkettest=true'
+//			}
+//			if (project.hasProperty('glreishot')) {
+//				vmArg '-Dgl.reishot=true'
+//			}
+//			if (project.hasProperty('glreicat')) {
+//				vmArg "-Dgl.reicat=${project.property('glreicat')}"
+//			}
+//			if (project.hasProperty('glp2test')) {
+//				vmArg '-Dgl.p2test=true'
+//			}
+//			if (project.hasProperty('glp1test')) {
+//				vmArg '-Dgl.p1test=true'
+//			}
+//			if (project.hasProperty('glp0test')) {
+//				vmArg '-Dgl.p0test=true'
+//			}
+//			if (project.hasProperty('glvisitcmd')) {
+//				vmArg '-Dgl.visitcmd=true'
+//			}
+//			if (project.hasProperty('glcmdtest')) {
+//				vmArg '-Dgl.cmdtest=true'
+//			}
+//			if (project.hasProperty('glcointest')) {
+//				vmArg '-Dgl.cointest=true'
+//			}
+//			if (project.hasProperty('gldialogstruct')) {
+//				vmArg '-Dgl.dialogatstructure=true'
+//			}
+//			if (project.hasProperty('gldialogtest')) {
+//				vmArg '-Dgl.dialogtest=true'
+//			}
+//			if (project.hasProperty('glstructtest')) {
+//				vmArg '-Dgl.structtest=true'
+//			}
+//			if (project.hasProperty('gllinktest')) {
+//				vmArg '-Dgl.linktest=true'
+//			}
+//			if (project.hasProperty('glstructure')) {
+//				vmArg "-Dgl.structure=${project.property('glstructure')}"
+//			}
+//			if (project.hasProperty('glbedtest')) {
+//				vmArg '-Dgl.bedtest=true'
+//				vmArg '-Dgl.bedtick=true'
+//			}
+//			if (project.hasProperty('glchairblock')) {
+//				vmArg "-Dgl.chairblock=${project.property('glchairblock')}"
+//			}
+//			if (project.hasProperty('glkeytest')) {
+//				vmArg '-Dgl.keytest=true'
+//			}
+//			if (project.hasProperty('glnohatlayer')) {
+//				vmArg '-Dgl.nohatlayer=true'
+//			}
 		}
 	}
 }
