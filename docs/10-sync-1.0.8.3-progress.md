@@ -259,3 +259,29 @@ after zombie health=15.200001 alive=true
 - 手动测试反馈中的其它运行期问题。
 
 > 本轮按用户“14:00 前未完成则暂停”的指令停止；未终止任何非本轮自己启动的 java 进程。
+
+## 14. 材质异常修复与角色生成行为核对（2026-12-04）
+
+### 材质异常根因：加权 blockstate 变体未注册渲染层
+`BlockRenderTypeBridge.modelOf` 只处理 `variants` 中的 **JSON object**。`star_flower` / `ghost_fire_mushroom` 等方块使用 **加权数组**：
+```json
+"variants": { "": [ { "model": "..._1" }, { "model": "..._2" }, { "model": "..._3" } ] }
+```
+数组被直接跳过 → 这些方块没有注册 `cutout` 渲染层，透明贴图在 solid 层被画成不透明方块（游戏里表现为蓝/品红色大平面）。
+
+修复：`modelOf` 增加 JSON array 分支，取第一个 `model`；渲染层注册数 **203 → 207**（包含 star_flower/ghost_fire 等）。
+- 最新 jar：sha1 `3a47e8c2…`，已安装。
+
+### Nitori 等“无家、只作为客人出现”的行为
+- 上游与 port 的 `data/gensokyolegacy/gensokyolegacy_config/structure_config/main.json` **SHA1 完全一致**（`3e5f076d…`）。
+- `character_config/main.json`、`VisitScheduler`、`VisitTable` 源码与上游一致。
+- Nitori 没有自己的 bed/home 条目，只在结构配置里以 guest 权重出现；这是数据/上游行为，port 未改动。
+- 结论：无家角色按 guest 概率出现的行为应与上游一致，无法通过 port 代码差异“修成”有家。
+
+### Treasure Tower 充能方法
+- 手持宝塔右键 **地藏（jizo）**：消耗玩家经验按 `jizoXpRatio` 转为 spiritual power；
+- **Spiritual 效果**（击杀亡灵 / Stray Doll 奖励）会每秒给携带物品回灵力；
+- 测试快捷：`/give @s gensokyolegacy:treasure_tower{spiritual_power:1000}`（组件 NBT 名 `spiritual_power`）。
+
+### 已知上游行为（非 port bug）
+- Byakuren/Nue 右键不弹对话：上游 1.20.1 也如此；不纳入 port 修复。

@@ -2216,6 +2216,20 @@ public class GLClientFabric implements ClientModInitializer {
 						net.minecraft.world.phys.Vec3.atCenterOf(basket), net.minecraft.core.Direction.UP, basket, false));
 				log.info("contenttest: placed donation box={} basket={} donationBE={}", box, basket,
 						level.getBlockEntity(box));
+				for (var probeId : new String[]{"block/star_flower", "block/ghost_fire_mushroom_1", "block/ghost_fire_mushroom_block", "block/broom_grass"}) {
+					try {
+						var mm = net.minecraft.client.Minecraft.getInstance().getModelManager();
+						var loc = new net.minecraft.client.resources.model.ModelResourceLocation(
+								new net.minecraft.resources.ResourceLocation("gensokyolegacy", probeId), "");
+						var bm = mm.getModel(loc);
+						var quads = bm.getQuads(null, null, net.minecraft.util.RandomSource.create(0));
+						log.info("modelprobe: {} class={} quads={} particle={}", probeId,
+								bm.getClass().getSimpleName(), quads.size(),
+								quads.isEmpty() ? "-" : quads.get(0).getSprite().contents().name());
+					} catch (Throwable t) {
+						log.error("modelprobe: {} failed", probeId, t);
+					}
+				}
 				log.info("towertest: server recipes={} client recipes={}",
 						dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerManager.get(srv).recipes().size(),
 						dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerClient.get().recipes().size());

@@ -79,6 +79,17 @@ public final class BlockRenderTypeBridge {
 			var variants = state.getAsJsonObject("variants");
 			for (var key : variants.keySet()) {
 				var entry = variants.get(key);
+				// Weighted variants (flowers, mushrooms, grass) are JSON arrays, not objects.
+				// Missing this case left those blocks unregistered, so their transparent pixels
+				// were drawn in the solid layer as opaque quads.
+				if (entry.isJsonArray()) {
+					for (var candidate : entry.getAsJsonArray()) {
+						if (!candidate.isJsonObject()) continue;
+						var model = candidate.getAsJsonObject().get("model");
+						if (model != null && model.isJsonPrimitive())
+							return model.getAsString();
+					}
+				}
 				if (entry.isJsonObject() && entry.getAsJsonObject().has("model")) {
 					return entry.getAsJsonObject().get("model").getAsString();
 				}

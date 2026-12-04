@@ -145,7 +145,7 @@
 | Water Pistol | `/give @s gensokyolegacy:water_pistol` | 右键水源装水；对敌对生物射击应造成约 4 点基础伤害；装水后 tooltip 不应崩溃（已修） |
 | Nitori Wrench | `/give @s gensokyolegacy:nitori_wrench` | 右键损坏铁砧修复、修复掉落装备 |
 | Gift Box | `/give @s gensokyolegacy:gift_box` | 右键打开、随机礼物 |
-| Treasure Tower | `/give @s gensokyolegacy:treasure_tower` | 对矿石/宝石使用、施法动画、 Spiritual Power 消耗 |
+| Treasure Tower | `/give @s gensokyolegacy:treasure_tower` | 先充能：右键地藏消耗经验，或 `/give @s gensokyolegacy:treasure_tower{spiritual_power:1000}`；再对矿石+宝石使用 |
 | Mystical Thread | `/give @s gensokyolegacy:mystical_thread` | 修复 doll（`/give @s gensokyolegacy:doll` 后操作） |
 | Interior Wand / Structure Mirror | `/give @s gensokyolegacy:interior_wand` / `structure_mirror_stick` | 调试模式轮盘、结构轮廓、选中/保存 |
 | UFO ×3 | `/give @s gensokyolegacy:blue_ufo` / `red_ufo` / `green_ufo` | 三种颜色模型、骑乘/攻击行为 |
