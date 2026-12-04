@@ -3,7 +3,7 @@
 	"id": "gensokyolegacy",
 	"version": "${version}",
 	"name": "Gensokyo Legacy: Futo",
-	"description": "Gensokyo structures and characters — Fabric port.",
+	"description": "Gensokyo structures and characters. Unofficial Fabric port of Gensokyo Legacy.",
 	"authors": [
 		"lcy0x1",
 		"EndDavid_Iku (Fabric port)"
@@ -47,12 +47,6 @@
 	},
 	"accessWidener": "gensokyolegacy.accesswidener",
 	"suggests": {
-		"farmersdelight": "*",
-		"youkaisfeasts": "*",
-		"displaydelight": "*",
-		"kaleidoscope_cookery": "*",
-		"someassemblyrequired": "*",
-		"jei": "*",
-		"roughlyenoughitems": "*"
+
 	}
 }
