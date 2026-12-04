@@ -2195,8 +2195,15 @@ public class GLClientFabric implements ClientModInitializer {
 				var box = base.offset(-3, 0, -3);
 				var basket = box.offset(1, 0, 0);
 				contentBasket = basket;
-				level.setBlock(box, dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.MYOUREN_DONATION_BOX
-						.get().defaultBlockState(), 3);
+				var boxItem = new net.minecraft.world.item.ItemStack(
+						dev.xkmc.gensokyolegacy.init.registrate.block.GLFurniture.MYOUREN_DONATION_BOX.get().asItem());
+				var boxHit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(box),
+						net.minecraft.core.Direction.UP, box, false);
+				var boxCtx = new net.minecraft.world.item.context.UseOnContext(sp,
+						net.minecraft.world.InteractionHand.MAIN_HAND, boxHit);
+				var boxRes = boxItem.useOn(boxCtx);
+				log.info("contenttest: donation place result={} state={} be={}", boxRes,
+						level.getBlockState(box), level.getBlockEntity(box));
 				if (level.getBlockState(basket).is(dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.TREASURE_BASKET.get()))
 					level.setBlock(basket, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
 				level.setBlock(basket, dev.xkmc.gensokyolegacy.init.registrate.block.GLBlocks.TREASURE_BASKET
@@ -2209,6 +2216,9 @@ public class GLClientFabric implements ClientModInitializer {
 						net.minecraft.world.phys.Vec3.atCenterOf(basket), net.minecraft.core.Direction.UP, basket, false));
 				log.info("contenttest: placed donation box={} basket={} donationBE={}", box, basket,
 						level.getBlockEntity(box));
+				log.info("towertest: server recipes={} client recipes={}",
+						dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerManager.get(srv).recipes().size(),
+						dev.xkmc.gensokyolegacy.content.item.treasure.TreasureTowerClient.get().recipes().size());
 				// exercise the 1.0.8.3 event bridges
 				sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
 				sp.causeFallDamage(5.0F, 1.0F, sp.damageSources().fall());

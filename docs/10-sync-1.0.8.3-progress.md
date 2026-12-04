@@ -254,7 +254,8 @@ after zombie health=15.200001 alive=true
 
 ### 14:00 时仍待完成（下一轮继续）
 - 新内容逐项玩法验证：donation box 投币、treasure tower 施法、devil scroll 三模式、nitori trade、4 角色完整对话/交易/任务。
-- `TreasureTowerToClient` / `TagsUpdatedEvent` 的塔刷新数据断言；专服双端同步回归。
+- `TreasureTowerToClient` / `TagsUpdatedEvent` 的塔刷新数据断言：已验证 **server recipes=7 / client recipes=7**；专服双端同步回归待补。
+- donation box 的 dev harness 放置点落在实心方块内，`useOn=FAIL` 属于测试位置问题；实际玩法点位需在命莲寺内测试。
 - 手动测试反馈中的其它运行期问题。
 
 > 本轮按用户“14:00 前未完成则暂停”的指令停止；未终止任何非本轮自己启动的 java 进程。
