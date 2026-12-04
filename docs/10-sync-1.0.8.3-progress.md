@@ -225,3 +225,14 @@ after zombie health=15.200001 alive=true
 
 ### 最新 jar
 `gensokyolegacy-fabric-1.20.1-1.0.8.3-futo.jar`，sha1 `473e7e62…`，已安装。
+
+### 资源引用完整性审计（代码阶段）
+扫描 `assets/gensokyolegacy` 下所有 item/block 模型、blockstate 的 `parent`、`textures`、`model` 引用：
+- 缺失引用：**0**。
+- 结合此前 jar 资源对照（上游 4374 个 assets/data 全部存在），说明当前没有“缺模型/缺贴图”类内容缺口。
+
+### 代码阶段测试 harness
+新增（dev-only，默认不启用）：
+- `-Pglwaterdamage`：水枪打僵尸，校验装水、生成子弹、伤害；
+- `-Pglweapondamage`：逐一发射水枪/星杖/铁匕首/硬币/三叉戟，校验生成与瞄准；
+- 资源引用扫描脚本见本轮审计记录。
