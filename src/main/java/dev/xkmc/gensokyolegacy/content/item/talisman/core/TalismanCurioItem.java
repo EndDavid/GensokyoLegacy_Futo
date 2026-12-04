@@ -20,9 +20,12 @@ public abstract class TalismanCurioItem extends Item implements dev.emi.trinkets
 	 * Curios ({@link TalismanHolder}) — one list to an effect, so every hook ignores the slot.
 	 */
 	public static List<ItemStack> equippedTalismans(LivingEntity entity) {
-		// Curios charm slots are deferred; only talismans outside Curios are scanned for now.
-		List<ItemStack> ans = new java.util.ArrayList<>();
+		List<ItemStack> ans = new ArrayList<>();
+		// Dolls keep talismans outside any accessory slot; players wear them in Trinkets.
 		if (entity instanceof TalismanHolder holder) ans.addAll(holder.talismanStacks());
+		for (ItemStack stack : dev.xkmc.gensokyolegacy.compat.trinkets.GLTrinkets.equipped(entity)) {
+			if (stack.getItem() instanceof TalismanCurioItem) ans.add(stack);
+		}
 		return ans;
 	}
 

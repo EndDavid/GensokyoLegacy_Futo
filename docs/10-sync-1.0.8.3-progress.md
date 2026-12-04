@@ -285,3 +285,15 @@ after zombie health=15.200001 alive=true
 
 ### 已知上游行为（非 port bug）
 - Byakuren/Nue 右键不弹对话：上游 1.20.1 也如此；不纳入 port 修复。
+
+## 15. 饰品/护符与图示功能测试（2026-12-05）
+
+### 修复：Trinkets 中的护符没有参与伤害/效果扫描
+`TalismanCurioItem.equippedTalismans` 之前只扫描 `TalismanHolder`（玩偶核心），没有扫描玩家 Trinkets 槽；因此装备在戒指槽的 `folded_paper_talisman` / `talisman_pocket` 只有 tick 路径，伤害钩子看不到。已补上 `GLTrinkets.equipped` 扫描；现在玩家的护符与口袋护符都会进入 `activeTalismans`。
+- 构建通过；安装 jar sha1 `0b1f8e96…`（见下次构建记录）。
+
+### 图示功能测试要点
+- **Hexbrew**：药水瓶可堆叠，右键饮用或投掷；用炼药锅/配方把普通药水转为 hexbrew。
+- **Dolls**：`doll` 召唤；`doll_glove` 右键玩偶打开 loadout；X 轮盘切换模式，左键下达攻击/跟随/撤退命令；玩偶只在明确命令后攻击。
+- **Talisman**：`heal_talisman` 右键折叠；折叠符/口袋装备到 Trinkets 戒指槽；`talisman_pocket` 打开 7×2 槽位（折叠符+备用纸）。
+- **Border Umbrella**：X 轮盘选模式；Record 右键记录位置；Waypoint 右键传送；Travel 长按使用蓄力，侧轮盘调距离；Capture 与实体交互传送它到记录点。Travel/Capture 需先用 chorus fruit / echo shard 在铁砧解锁，或直接拿创造模式页签里已解锁的版本。
