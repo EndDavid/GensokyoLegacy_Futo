@@ -1800,6 +1800,78 @@ public class GLClientFabric implements ClientModInitializer {
 		if (voidTicks == 130) client.stop();
 	}
 
+	private static int weaponDamageTicks = 0;
+
+	static {
+		ClientTickEvents.END_CLIENT_TICK.register(GLClientFabric::weaponDamageHarness);
+	}
+
+	/** Dev harness: -Dgl.weapondamage=true fires every directly usable danmaku weapon at a
+	 *  no-AI zombie in turn and logs whether spawn + damage actually work. */
+	private static void weaponDamageHarness(net.minecraft.client.Minecraft client) {
+		if (System.getProperty("gl.weapondamage") == null || client.player == null) return;
+		var srv = client.getSingleplayerServer();
+		if (srv == null) return;
+		weaponDamageTicks++;
+		var log = org.apache.logging.log4j.LogManager.getLogger("gensokyolegacy");
+		int step = weaponDamageTicks - 30;
+		if (step >= 0 && step % 40 == 0 && step <= 160) {
+			int index = step / 40;
+			srv.execute(() -> {
+				try {
+					var sp = srv.getPlayerList().getPlayers().get(0);
+					var ow = srv.overworld();
+					var spawn = ow.getSharedSpawnPos();
+					int y = ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, spawn.getX(), spawn.getZ()) + 1;
+					sp.teleportTo(ow, spawn.getX() + 0.5, y, spawn.getZ() + 0.5, 0, 0);
+					for (var old : ow.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(24))) {
+						log.info("weapondamage: previous target uuid={} health={} alive={}", old.getUUID(), old.getHealth(), old.isAlive());
+						old.discard();
+					}
+					var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(ow);
+					zombie.setPos(spawn.getX() + 4.5, y + 1, spawn.getZ() + 0.5);
+					zombie.setNoAi(true);
+					zombie.setPersistenceRequired();
+					ow.addFreshEntity(zombie);
+					sp.setYRot(-90F);
+					sp.setXRot(0F);
+					sp.setYHeadRot(-90F);
+					log.info("weapondamage:   aim rot={}/{} eye={} target={}", sp.getYRot(), sp.getXRot(), sp.getEyePosition(), zombie.position());
+					net.minecraft.world.item.ItemStack stack = switch (index) {
+						case 0 -> new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.WATER_PISTOL.get());
+						case 1 -> new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.STAR_WAND.get());
+						case 2 -> new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.IRON_DAGGER.get());
+						case 3 -> new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.COIN.get());
+						default -> new net.minecraft.world.item.ItemStack(dev.xkmc.gensokyolegacy.init.registrate.GLItems.NUE_TRIDENT.get());
+					};
+					if (index == 0) dev.xkmc.gensokyolegacy.content.item.tool.WaterPistolItem.setWater(stack, 1000);
+					sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+					float before = zombie.getHealth();
+					var res = stack.use(ow, sp, net.minecraft.world.InteractionHand.MAIN_HAND);
+					if (index == 4) stack.releaseUsing(ow, sp, stack.getUseDuration() - 20);
+					float afterUse = zombie.getHealth();
+					log.info("weapondamage: index={} item={} use={} healthBefore={} afterUse={} bullets={}", index,
+							stack.getItem(), res.getResult(), before, afterUse,
+							ow.getEntitiesOfClass(dev.xkmc.danmakuapi.content.entity.ItemBulletEntity.class, sp.getBoundingBox().inflate(8)).size());
+					for (var b : ow.getEntitiesOfClass(dev.xkmc.danmakuapi.content.entity.ItemBulletEntity.class, sp.getBoundingBox().inflate(8))) {
+						log.info("weapondamage:   bullet damage={} stack={} pos={} motion={}", b.damage, b.getItem(), b.blockPosition(), b.getDeltaMovement());
+					}
+					log.info("weapondamage:   target uuid={} pos={} health={}", zombie.getUUID(), zombie.blockPosition(), zombie.getHealth());
+				} catch (Throwable t) {
+					log.error("weapondamage: index=" + index + " failed", t);
+				}
+			});
+		}
+		if (weaponDamageTicks == 40 * 5 + 30) srv.execute(() -> {
+			var sp = srv.getPlayerList().getPlayers().get(0);
+			var ow = srv.overworld();
+			for (var z : ow.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(24))) {
+				log.info("weapondamage: final target uuid={} pos={} health={} alive={}", z.getUUID(), z.blockPosition(), z.getHealth(), z.isAlive());
+			}
+		});
+		if (weaponDamageTicks == 40 * 5 + 50) client.stop();
+	}
+
 	private static int waterDamageTicks = 0;
 
 	static {
