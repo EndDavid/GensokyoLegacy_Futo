@@ -18,3 +18,5 @@ You can get the detail on the [Official Wiki](https://signifier-dollhouse.github
 If you encounter any issues, please open an issue in this repository instead of providing feedback to the original author.
 
 This mod additionally requires [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port).
+
+Specially thanks to [Fabricators-of-Create/Porting-Lib](https://github.com/Fabricators-of-Create/Porting-Lib).
