@@ -17,6 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
 
+	@Inject(at = @At("HEAD"), method = "onPress", cancellable = true)
+	private void gensokyolegacy$mousePress(long window, int button, int action, int modifiers, CallbackInfo ci) {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (window != minecraft.getWindow().getWindow()) return;
+		if (ClientEventBridges.postMouseButton(button, action, modifiers)) ci.cancel();
+	}
+
 	@Inject(at = @At("HEAD"), method = "onScroll", cancellable = true)
 	private void gensokyolegacy$mouseScroll(long window, double xOffset, double yOffset, CallbackInfo ci) {
 		Minecraft minecraft = Minecraft.getInstance();

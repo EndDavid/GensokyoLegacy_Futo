@@ -306,3 +306,25 @@ after zombie health=15.200001 alive=true
 
 已改为 `Component.translatable(...)`。最新 jar：sha1 `027211b9…`，已安装。
 `Rewards: ALL / 2` 是代码里写死的英文标签，不是缺失译名；后续可再本地化。
+
+## 17. 轮盘侧栏点击与护符槽设计（2026-12-05）
+
+### 轮盘侧栏点不进去：真实 bug，已修
+Forge 的鼠标按键/键盘事件没有桥接到 Fabric：`InputEvent.MouseScrollingEvent` 有 mixin，但
+`InputEvent.MouseButton.Pre` / `InputEvent.Key` 从未 post，导致 l2itemselector 的侧栏轮盘
+（Travel Distance / Slots / Edit）显示出来却点不动。
+
+修复：
+- `MouseHandlerMixin#onPress` → `ClientEventBridges.postMouseButton`；
+- 新增 `KeyboardHandlerMixin#keyPress` → `ClientEventBridges.postKey`；
+- `WheelHandler.handleClick` 的取消也会阻止原版点击。
+客户端启动验证：mixin 正常加载，无异常。
+
+### `heal_talisman` 不能直接放人偶槽：设计
+`DollLoadoutItemHandler.isItemValid`：CORE 槽只接受 `FoldedPaperTalisman`，手部槽只接受
+`usableInHand` 的物品。未折叠的 `heal_talisman` 是护符纸，不是成品；右键折叠后即可放 CORE/手部。
+
+### Border Umbrella 距离
+默认 1000 是上游默认；可选 10/100/1000/10000。修好后：按住 X 打开轮盘 → 鼠标移到左侧距离侧栏
+左键进入 → 滚轮/方向键选择距离。侧栏点击修复后应能进入。
+- 最新 jar：sha1 `33dd495a…`，已安装。

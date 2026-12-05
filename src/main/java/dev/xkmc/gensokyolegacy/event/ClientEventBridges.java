@@ -53,6 +53,21 @@ public final class ClientEventBridges {
 		return event.isCanceled();
 	}
 
+	/**
+	 * {@code InputEvent.MouseButton.Pre}. Forge fired this before the vanilla mouse button handling;
+	 * the selector wheel cancels it while it is open, so the click must not reach the hotbar.
+	 */
+	public static boolean postMouseButton(int button, int action, int modifiers) {
+		InputEvent.MouseButton.Pre event = new InputEvent.MouseButton.Pre(button, action, modifiers);
+		MinecraftForge.EVENT_BUS.post(event);
+		return event.isCanceled();
+	}
+
+	/** {@code InputEvent.Key}; the selector wheel listens for its arrow keys through this event. */
+	public static void postKey(int key, int scancode, int action, int modifiers) {
+		MinecraftForge.EVENT_BUS.post(new InputEvent.Key(key, scancode, action, modifiers));
+	}
+
 	/** {@code RenderHandEvent}. Forge fired it per hand before the first-person hand was drawn. */
 	public static boolean postRenderHand(InteractionHand hand, ItemStack stack) {
 		RenderHandEvent event = new RenderHandEvent(hand, stack);
