@@ -297,3 +297,12 @@ after zombie health=15.200001 alive=true
 - **Dolls**：`doll` 召唤；`doll_glove` 右键玩偶打开 loadout；X 轮盘切换模式，左键下达攻击/跟随/撤退命令；玩偶只在明确命令后攻击。
 - **Talisman**：`heal_talisman` 右键折叠；折叠符/口袋装备到 Trinkets 戒指槽；`talisman_pocket` 打开 7×2 槽位（折叠符+备用纸）。
 - **Border Umbrella**：X 轮盘选模式；Record 右键记录位置；Waypoint 右键传送；Travel 长按使用蓄力，侧轮盘调距离；Capture 与实体交互传送它到记录点。Travel/Capture 需先用 chorus fruit / echo shard 在铁砧解锁，或直接拿创造模式页签里已解锁的版本。
+
+## 16. REI 任务奖励页译名修复（2026-12-05）
+
+用户截图显示 `Quest Rewards` 页的任务标题/描述是原始 translation key。检查确认：
+- `en_us.json` / `zh_cn.json` 中这些 key **存在**（如 `巫术材料`、`下界蘑菇`）；
+- 问题在 `GLReiPlugin` 用了 `Component.literal(quest.title())`，把 translation key 当普通文本显示。
+
+已改为 `Component.translatable(...)`。最新 jar：sha1 `027211b9…`，已安装。
+`Rewards: ALL / 2` 是代码里写死的英文标签，不是缺失译名；后续可再本地化。

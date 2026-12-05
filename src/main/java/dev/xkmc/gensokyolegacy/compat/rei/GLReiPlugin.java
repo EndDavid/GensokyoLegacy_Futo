@@ -194,8 +194,8 @@ public class GLReiPlugin implements REIClientPlugin {
 			List<EntryIngredient> out = new ArrayList<>();
 			for (LootDrop drop : loot.drops()) out.add(stack(drop.slotStack()));
 			List<Component> lines = List.of(
-					Component.literal(holder.value().title()),
-					Component.literal(holder.value().description()),
+					Component.translatable(holder.value().title()),
+					Component.translatable(holder.value().description()),
 					Component.literal("Rewards: " + loot.rule().name() + " / " + loot.drops().size()));
 			registry.add(new ReiDisplay(GensokyoLegacyIds.QUEST_REWARD,
 					List.of(stack(egg(holder.value().character()))), out, lines, holder.value().character()));
